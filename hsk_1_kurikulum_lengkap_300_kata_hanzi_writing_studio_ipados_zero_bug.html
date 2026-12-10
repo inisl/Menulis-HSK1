@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSK 1 Kurikulum Lengkap (300 Kata) — Hanzi Writing Studio</title>
+  <style>
+    /* =========================================================================
+       1. 100% SELF-CONTAINED CSS (ZERO EXTERNAL CDN / FONT REQUESTS)
+       ========================================================================= */
+    :root {
+      --bg-page: #FAF9F6;
+      --bg-card: #FFFFFF;
+      --bg-canvas: #F1F5F9;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #94A3B8;
+      --border-light: #E2E8F0;
+      --border-med: #CBD5E1;
+      --primary: #16A34A;
+      --primary-dark: #15803D;
+      --primary-bg: #DCFCE7;
+      --primary-soft: #ECFDF5;
+      --amber: #F5B82E;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --red: #EF4444;
+      --red-bg: #FEE2E2;
+      --red-text: #B91C1C;
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
+      --hanzi-stack: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --ui-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--ui-stack);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 640px) {
+      body { padding: 18px; }
+    }
+
+    .hanzi-font { font-family: var(--hanzi-stack); }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      background: var(--bg-card);
+      border-radius: 26px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================================================
+       2. HEADER, NAVIGATION & CURRICULUM BAR
+       ========================================================================= */
+    .app-header {
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .app-header { padding: 16px 22px; }
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .header-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-family: var(--hanzi-stack);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; }
+    }
+
+    .badge-pill {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-bg);
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .main-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 16px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 38px;
+    }
+
+    @media (min-width: 640px) {
+      .nav-btn { font-size: 12px; padding: 8px 12px; }
+    }
+
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge-count {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .h-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .h-scroll::-webkit-scrollbar { height: 5px; }
+    .h-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+
+    .week-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+    }
+
+    .week-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .week-btn-stat {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--text-muted);
+    }
+
+    .week-btn.active .week-btn-stat {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    .filter-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-top-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .week-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mastery-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .search-box { width: 260px; }
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 7px 28px 7px 12px;
+      font-size: 12px;
+      font-family: inherit;
+      font-weight: 500;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .day-pill {
+      flex-shrink: 0;
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 30px;
+    }
+
+    .day-pill.active {
+      background: #1E293B;
+      color: #FFFFFF;
+    }
+
+    .grammar-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .grammar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .grammar-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--amber-text);
+    }
+
+    .grammar-range {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .grammar-desc {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .grammar-examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .example-chip {
+      border: 1px solid #FDE68A;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-align: left;
+    }
+
+    /* =========================================================================
+       3. TAB 1: PRACTICE WRITING STUDIO & IPAD TOUCH-LOCKED TIANZIGE CANVAS
+       ========================================================================= */
+    .practice-view {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .practice-view { padding: 22px; }
+    }
+
+    .word-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .word-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-info-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hanzi-badge-box {
+      min-width: 58px;
+      height: 58px;
+      padding: 0 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--hanzi-stack);
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+    }
+
+    .word-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .word-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+
+    .word-pinyin {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .word-pos {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: var(--text-muted);
+    }
+
+    .word-best-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-bg);
+      color: var(--primary-dark);
+    }
+
+    .word-meaning {
+      margin: 4px 0 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .word-meaning strong {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .audio-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-audio {
+      border: 1px solid #BBF7D0;
+      background: var(--primary-bg);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-audio-slow {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .word-card-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .char-tabs-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .char-tab-btn {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+    }
+
+    .char-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .char-tab-btn.done:not(.active) {
+      background: var(--primary-bg);
+      color: var(--primary-dark);
+      border-color: #86EFAC;
+    }
+
+    .mode-switch-pill {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .mode-opt-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      min-height: 28px;
+    }
+
+    .mode-opt-btn.active {
+      background: #FFFFFF;
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .mode-opt-btn.free-active {
+      background: var(--indigo);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Touch-Locked Canvas Container for iPad mini & Apple Pencil */
+    .canvas-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      overscroll-behavior: contain;
+    }
+
+    .canvas-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-canvas);
+      border-radius: 28px;
+      border: 2px solid var(--border-med);
+      box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      overscroll-behavior: contain;
+    }
+
+    .canvas-card.active-ink {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14), inset 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    #writingCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      overscroll-behavior: contain;
+      cursor: crosshair;
+    }
+
+    .canvas-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hud-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
+    }
+
+    .hud-pill.done {
+      background: var(--primary-bg);
+      color: var(--primary-dark);
+    }
+
+    .hud-pill-sub {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-muted);
+    }
+
+    .status-indicator-bar {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid var(--border-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .status-indicator-bar.writing {
+      background: var(--primary-soft);
+      border-color: #86EFAC;
+      color: var(--primary-dark);
+    }
+
+    .status-indicator-bar.warn {
+      background: var(--amber-bg);
+      border-color: #FCD34D;
+      color: var(--amber-text);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .status-indicator-bar.warn .status-dot {
+      background: #D97706;
+    }
+
+    .controls-stack {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tools-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--border-light);
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 10px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .tool-btn:active { transform: scale(0.97); }
+
+    .tool-btn.amber {
+      background: var(--amber-bg);
+      border-color: #FCD34D;
+      color: var(--amber-text);
+    }
+
+    .tool-btn.green {
+      background: var(--primary-soft);
+      border-color: #A7F3D0;
+      color: var(--primary-dark);
+    }
+
+    .free-done-btn {
+      width: 100%;
+      border: none;
+      background: var(--indigo);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      min-height: 46px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .nav-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .word-nav-btn {
+      border: none;
+      background: #F1F5F9;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .word-nav-btn.primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+
+    /* =========================================================================
+       4. TAB 2 & TAB 3: TABLES & SHEET RECAP
+       ========================================================================= */
+    .section-view {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .section-view { padding: 22px; }
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      margin: 3px 0 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .action-btn {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-btn.green {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .action-btn.soft-green {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #A7F3D0;
+    }
+
+    .action-btn.danger {
+      background: #FFF1F2;
+      color: var(--red-text);
+      border-color: #FECDD3;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+    }
+
+    .kpi-val {
+      margin: 4px 0 0 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .table-card {
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      max-height: 520px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: #F1F5F9;
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: #F8FAFC; }
+
+    .toast-banner {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid #A7F3D0;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .toast-banner.danger {
+      border-color: #FECACA;
+      background: var(--red-bg);
+      color: var(--red-text);
+    }
+
+    /* =========================================================================
+       5. AUTO-GRADING MODAL
+       ========================================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-score-box {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .modal-score-num {
+      display: block;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .modal-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .compare-panel {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-preview {
+      width: 100%;
+      height: 92px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <!-- =====================================================================
+         TOP HEADER & 6-WEEK HSK 1 CURRICULUM SELECTOR
+         ===================================================================== -->
+    <header class="app-header">
+      <div class="header-top-row">
+        <div class="brand-group">
+          <div class="brand-icon">一</div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">HSK 1 Kurikulum Lengkap</h1>
+              <span class="badge-pill">New HSK 3.0 · 300 Kata</span>
+            </div>
+            <p class="brand-sub">Latihan Menulis Hanzi (#1 爱 – #300 做饭) · iPad mini & Apple Pencil</p>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <button id="navTabPractice" type="button" class="nav-btn active">
+            <span>✍️</span><span>Latihan Menulis</span>
+          </button>
+          <button id="navTabVocab" type="button" class="nav-btn">
+            <span>📚</span><span>300 Kata</span>
+          </button>
+          <button id="navTabSheet" type="button" class="nav-btn">
+            <span>📊</span><span>Sheet Rekap</span>
+            <span id="sheetCountBadge" class="badge-count tabular-nums">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- 6-Week Curriculum Bar -->
+      <div id="weekSelectorBar" class="h-scroll"></div>
+
+      <!-- Daily Sub-Blocks, Search & Core Grammar Card -->
+      <div id="filterControlBar" class="filter-card">
+        <div class="filter-top-row">
+          <div class="week-title-wrap">
+            <span id="weekBadgeTitle" class="week-heading">Semua Kurikulum HSK 1 (#1–300)</span>
+            <span id="weekMasteryStats" class="mastery-pill tabular-nums">0 / 300 dikuasai</span>
+          </div>
+
+          <div class="search-box">
+            <input
+              id="wordSearchInput"
+              type="text"
+              class="search-input"
+              placeholder="Cari Hanzi, Pinyin, arti, atau #1–300..."
+            />
+            <button id="clearSearchBtn" type="button" class="clear-search-btn hidden" title="Hapus">✕</button>
+          </div>
+        </div>
+
+        <div id="dayPillsContainer" class="h-scroll"></div>
+
+        <div class="grammar-box">
+          <div class="grammar-head">
+            <span id="grammarCardTitle" class="grammar-title">📖 Pola Kalimat Inti HSK 1</span>
+            <span id="grammarCardRange" class="grammar-range">#1–300 · 6 Minggu</span>
+          </div>
+          <p id="grammarCardFocus" class="grammar-desc"></p>
+          <div id="grammarExamplesRow" class="grammar-examples"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         TAB 1: ✍️ LATIHAN MENULIS TIANZIGE (ZERO DEAD-ZONE FOR IPAD MINI)
+         ===================================================================== -->
+    <main id="viewPractice" class="practice-view">
+      <!-- Active Word Card -->
+      <div class="word-card">
+        <div class="word-card-top">
+          <div class="word-info-left">
+            <div id="wordCardHanzi" class="hanzi-badge-box">爱</div>
+            <div>
+              <div class="word-meta-row">
+                <span id="wordCardIndex" class="word-num tabular-nums">#1</span>
+                <span id="wordCardPinyin" class="word-pinyin">ài</span>
+                <span id="wordCardPos" class="word-pos">v.</span>
+                <span id="wordMasteredPill" class="word-best-pill hidden">✓</span>
+              </div>
+              <p id="wordCardMeaning" class="word-meaning">
+                to love · <strong>mencintai; menyukai</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="audio-btns">
+            <button id="audioNormalBtn" type="button" class="btn-audio" title="Suara Normal 1.0x">
+              <span>🔊</span><span>1.0x</span>
+            </button>
+            <button id="audioSlowBtn" type="button" class="btn-audio-slow" title="Suara Lambat 0.65x">
+              <span>🐢</span><span>0.65x</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="word-card-bottom">
+          <div id="multiCharTabs" class="char-tabs-wrap"></div>
+
+          <!-- One-tap switcher between Guided Stroke Mode and Free Trace Mode -->
+          <div class="mode-switch-pill" role="group" aria-label="Mode Menulis">
+            <button id="modeGuidedBtn" type="button" class="mode-opt-btn active">🎯 Mode Panduan</button>
+            <button id="modeFreeBtn" type="button" class="mode-opt-btn">✍️ Mode Bebas</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tianzige Canvas Stage (100% Touch-Locked & Zero Dead-Zone) -->
+      <div class="canvas-stage">
+        <div id="canvasCard" class="canvas-card">
+          <div class="canvas-hud-top">
+            <span id="strokeStatusPill" class="hud-pill tabular-nums">Goresan 1 / 10</span>
+            <span id="charStrokeSourcePill" class="hud-pill-sub">Vektor Presisi</span>
+          </div>
+          <canvas id="writingCanvas"></canvas>
+        </div>
+
+        <!-- Real-time Touch Status Indicator -->
+        <div id="statusIndicatorBar" class="status-indicator-bar">
+          <span class="status-dot"></span>
+          <span id="canvasFeedbackText">Siap menulis · Sentuh / Apple Pencil aktif</span>
+        </div>
+      </div>
+
+      <!-- Action Controls -->
+      <div class="controls-stack">
+        <div class="tools-grid-3">
+          <button id="watchStrokesBtn" type="button" class="tool-btn amber">
+            <span>▶</span><span>Lihat Urutan</span>
+          </button>
+          <button id="hintStrokeBtn" type="button" class="tool-btn green">
+            <span>💡</span><span>Petunjuk</span>
+          </button>
+          <button id="clearCharBtn" type="button" class="tool-btn">
+            <span>↺</span><span>Ulangi</span>
+          </button>
+        </div>
+
+        <button id="finishFreeTraceBtn" type="button" class="free-done-btn hidden">
+          ✓ Selesai & Nilai Karakter Ini
+        </button>
+
+        <div class="nav-grid-2">
+          <button id="prevWordBtn" type="button" class="word-nav-btn">
+            <span>◀</span><span>Kata Sebelumnya</span>
+          </button>
+          <button id="nextWordBtn" type="button" class="word-nav-btn primary">
+            <span>Kata Berikutnya</span><span>▶</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         TAB 2: 📚 KURIKULUM & 300 KATA TABLE
+         ===================================================================== -->
+    <section id="viewVocab" class="section-view hidden">
+      <div class="section-header-row">
+        <div>
+          <h2 id="vocabTableHeading" class="section-title">Kurikulum Lengkap HSK 1 (300 Kata)</h2>
+          <p class="section-sub">Ketuk <strong>"✍️ Latih"</strong> pada kata mana pun untuk langsung berlatih menulis.</p>
+        </div>
+        <span id="vocabFilteredCount" class="mastery-pill tabular-nums">Menampilkan 300 kata</span>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:52px;text-align:center;">#</th>
+                <th>Hanzi</th>
+                <th>Pinyin</th>
+                <th>Kelas</th>
+                <th>Arti (Inggris & Indonesia)</th>
+                <th>Jadwal</th>
+                <th style="text-align:center;">Skor</th>
+                <th style="text-align:right;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         TAB 3: 📊 SHEET REKAP & NILAI
+         ===================================================================== -->
+    <section id="viewSheet" class="section-view hidden">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title">Sheet Rekap & Penilaian HSK 1 (300 Kata)</h2>
+          <p class="section-sub">Hasil tulisan tangan asli Anda & nilai tersimpan otomatis.</p>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="exportCsvBtn" type="button" class="action-btn green">
+            <span>📥</span><span>Download Sheet (.CSV)</span>
+          </button>
+          <button id="copySummaryBtn" type="button" class="action-btn soft-green">
+            <span>📋</span><span>Salin Laporan</span>
+          </button>
+          <button id="resetSheetBtn" type="button" class="action-btn danger">
+            <span>Hapus Riwayat</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="sheetToastBanner" class="toast-banner hidden">
+        <span id="sheetToastText"></span>
+        <div id="sheetConfirmGroup" class="hidden" style="display:flex;gap:6px;">
+          <button id="confirmResetYesBtn" type="button" class="action-btn danger" style="padding:5px 10px;min-height:28px;">Ya, Hapus</button>
+          <button id="confirmResetNoBtn" type="button" class="action-btn" style="padding:5px 10px;min-height:28px;">Batal</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Progres HSK 1</span>
+          <p id="kpiUniqueMastered" class="kpi-val tabular-nums" style="color:var(--primary);">0 / 300</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Sesi Tersimpan</span>
+          <p id="kpiTotalPracticed" class="kpi-val tabular-nums">0</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Rata-Rata Skor</span>
+          <p id="kpiAvgScore" class="kpi-val tabular-nums" style="color:#D97706;">-</p>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Skor Tertinggi</span>
+          <p id="kpiMaxScore" class="kpi-val tabular-nums">-</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;text-align:center;">No</th>
+                <th>Jadwal</th>
+                <th>Kata & Pinyin</th>
+                <th style="text-align:center;">Hasil Tulisan Anda</th>
+                <th>Skor & Predikat</th>
+                <th>Evaluasi</th>
+                <th style="text-align:right;">Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="sheetRecapTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       AUTO-GRADING MODAL
+       ===================================================================== -->
+  <div id="autoGradeModalOverlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span id="modalWeekTag" class="badge-pill">HSK 1 · M1 · Hari 1</span>
+          <h3 style="margin:6px 0 0 0;font-size:18px;font-weight:900;">Hasil Penilaian Menulis</h3>
+        </div>
+        <div class="modal-score-box">
+          <span id="modalScoreNum" class="modal-score-num tabular-nums">96</span>
+          <span style="font-size:10px;font-weight:800;color:var(--primary-dark);">SKOR / 100</span>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg-page);border:1px solid var(--border-light);border-radius:14px;padding:9px 12px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="modalStars" style="font-size:15px;">⭐⭐⭐⭐⭐</span>
+          <span id="modalPredikatBadge" style="font-size:11px;font-weight:800;background:var(--primary);color:#fff;padding:2px 8px;border-radius:999px;">Predikat S</span>
+        </div>
+        <span id="modalWordLabel" style="font-size:12px;font-weight:800;">#1 爱 (ài)</span>
+      </div>
+
+      <div class="modal-compare-grid">
+        <div class="compare-panel">
+          <span style="font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Hasil Tulisan Anda</span>
+          <div class="compare-preview">
+            <img id="modalUserDrawingImg" alt="Tulisan Anda" style="max-height:78px;max-width:100%;object-fit:contain;" />
+          </div>
+        </div>
+        <div class="compare-panel">
+          <span style="font-size:10px;font-weight:800;color:var(--text-muted);text-transform:uppercase;">Karakter Referensi</span>
+          <div class="compare-preview">
+            <span id="modalRefHanzi" class="hanzi-font" style="font-size:44px;font-weight:700;letter-spacing:2px;">爱</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:var(--primary-soft);border:1px solid #A7F3D0;border-radius:14px;padding:10px 12px;">
+        <p id="modalFeedbackText" style="margin:0;font-size:12px;font-weight:600;line-height:1.45;color:var(--text-main);"></p>
+      </div>
+
+      <div class="nav-grid-2">
+        <button id="modalRetryBtn" type="button" class="word-nav-btn">↺ Ulangi Kata Ini</button>
+        <button id="modalSaveNextBtn" type="button" class="word-nav-btn primary">Simpan ke Sheet & Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE WRAPPER (NEVER THROWS SecurityError IN SANDBOXED IFRAMES)
+    // =========================================================================
+    const SafeStorage = (() => {
+      const memoryStore = Object.create(null);
+      let webStorageAvailable = false;
+      try {
+        const testKey = '__hsk1_storage_probe__';
+        window.localStorage.setItem(testKey, '1');
+        window.localStorage.removeItem(testKey);
+        webStorageAvailable = true;
+      } catch (e) {
+        webStorageAvailable = false;
+      }
+
+      return {
+        getItem(key) {
+          if (webStorageAvailable) {
+            try {
+              const val = window.localStorage.getItem(key);
+              if (val !== null) return val;
+            } catch (e) {}
+          }
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        },
+        setItem(key, value) {
+          memoryStore[key] = String(value);
+          if (webStorageAvailable) {
+            try {
+              window.localStorage.setItem(key, String(value));
+            } catch (e) {}
+          }
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. COMPLETE NEW HSK 3.0 LEVEL 1 DATASET (EXACTLY 300 WORDS: #1 – #300)
+    // =========================================================================
+    const HSK1_RAW_300 = `1|爱|ài|v.|to love|mencintai; menyukai;2|八|bā|num.|eight|delapan;3|爸爸|bà ba|n.|dad|ayah; papa;4|吧|ba|part.|suggestion/confirmation particle|partikel ajakan/penegasan (yuk/ya);5|白天|bái tiān|n.|daytime|siang hari;6|百|bǎi|num.|hundred|ratus;7|半|bàn|num.|half; semi-|setengah;8|包子|bāo zi|n.|steamed stuffed bun|bakpao;9|杯子|bēi zi|n.|cup, glass|cangkir; gelas;10|本|běn|mw.|measure word for books|kata satuan untuk buku;11|边|biān|n.|side; direction suffix|sisi; sebelah;12|病|bìng|n./v.|illness; to be ill|penyakit; sakit;13|不|bù|adv.|not, no|tidak; bukan;14|不客气|bú kè qi|phr.|you're welcome|sama-sama; terima kasih kembali;15|不要|bú yào|adv.|don't, not want|jangan; tidak mau;16|菜|cài|n.|vegetable, dish|sayur; masakan;17|茶|chá|n.|tea|teh;18|唱|chàng|v.|to sing|menyanyi;19|超市|chāo shì|n.|supermarket|supermarket; pasar swalayan;20|车|chē|n.|vehicle, car|kendaraan; mobil;21|吃|chī|v.|to eat|makan;22|出租车|chū zū chē|n.|taxi|taksi;23|穿|chuān|v.|to wear|memakai (pakaian);24|打电话|dǎ diàn huà|phr.|to make a phone call|menelepon;25|大|dà|adj.|big|besar;26|大家|dà jiā|pron.|everyone|semuanya; setiap orang;27|大学|dà xué|n.|university|universitas;28|大学生|dà xué shēng|n.|university student|mahasiswa;29|到|dào|v.|to arrive|tiba; sampai;30|的|de|part.|possessive/modifying particle|partikel kepemilikan (milik/-nya);31|第|dì|pref.|prefix for ordinal numbers|awalan bilangan tingkat (ke-);32|弟弟|dì di|n.|younger brother|adik laki-laki;33|点|diǎn|mw./n.|o'clock; point, dot|jam (pukul); titik; sedikit;34|店|diàn|n.|shop, store|toko; kedai;35|电话|diàn huà|n.|telephone, phone call|telepon;36|电脑|diàn nǎo|n.|computer|komputer;37|电视|diàn shì|n.|television|televisi;38|电影|diàn yǐng|n.|movie, film|film; bioskop;39|电影院|diàn yǐng yuàn|n.|cinema|gedung bioskop;40|东西|dōng xi|n.|thing, object|barang; benda;41|都|dōu|adv.|all, both|semuanya; keduanya;42|读|dú|v.|to read|membaca;43|读书|dú shū|v.|to read a book|membaca buku; belajar;44|对|duì|adj./prep.|correct, right; toward|benar; terhadap;45|对不起|duì bu qǐ|phr.|sorry|maaf;46|多|duō|adj./adv.|many, much; how many|banyak; berapa banyak;47|多少|duō shao|pron.|how many, how much|berapa (jumlah/harga);48|儿子|ér zi|n.|son|anak laki-laki; putra;49|二|èr|num.|two|dua;50|饭|fàn|n.|cooked rice, meal|nasi; makanan;51|饭店|fàn diàn|n.|restaurant|restoran; hotel;52|房间|fáng jiān|n.|room|kamar; ruangan;53|非常|fēi cháng|adv.|very, extremely|sangat; luar biasa;54|飞机|fēi jī|n.|airplane|pesawat terbang;55|分|fēn|mw./v.|minute; to divide|menit; membagi;56|分钟|fēn zhōng|mw.|minute|menit (durasi);57|高兴|gāo xìng|adj.|happy, glad|senang; gembira;58|歌|gē|n.|song|lagu;59|哥哥|gē ge|n.|older brother|kakak laki-laki;60|个|gè|mw.|general measure word|kata satuan umum (buah/orang);61|给|gěi|v./prep.|to give; to, for|memberi; untuk; kepada;62|公司|gōng sī|n.|company|perusahaan;63|工作|gōng zuò|v./n.|work; to work|bekerja; pekerjaan;64|狗|gǒu|n.|dog|anjing;65|贵|guì|adj.|expensive|mahal;66|国|guó|n.|country|negara;67|还|hái|adv.|still, also; quite|masih; juga;68|孩子|hái zi|n.|child|anak;69|汉语|Hàn yǔ|n.|Chinese language|bahasa Mandarin;70|汉字|Hàn zì|n.|Chinese character|aksara Mandarin (Hanzi);71|好|hǎo|adj./adv.|good; well|baik; bagus;72|好吃|hǎo chī|adj.|delicious, tasty|enak; lezat;73|好看|hǎo kàn|adj.|good-looking|bagus dilihat; cantik/tampan;74|好听|hǎo tīng|adj.|pleasant to listen to|merdu; enak didengar;75|好玩儿|hǎo wán ér|adj.|fun, amusing|menyenangkan; seru;76|号|hào|n./mw.|number; date|nomor; tanggal;77|喝|hē|v.|to drink|minum;78|和|hé|conj./prep.|and, with|dan; dengan;79|很|hěn|adv.|very|sangat;80|后|hòu|n.|behind, later|belakang; setelah;81|回|huí|v./mw.|to return; times|pulang; kembali; kali;82|会|huì|v.|can, to be able to|bisa; mampu (keahlian); akan;83|火车|huǒ chē|n.|train|kereta api;84|鸡蛋|jī dàn|n.|egg|telur ayam;85|几|jǐ|pron./num.|how many, a few|berapa (jumlah <10); beberapa;86|家|jiā|n./mw.|home, family|rumah; keluarga;87|家人|jiā rén|n.|family member|anggota keluarga;88|见|jiàn|v.|to see|bertemu; melihat;89|件|jiàn|mw.|measure word for items/clothes|kata satuan untuk pakaian/perkara;90|饺子|jiǎo zi|n.|dumpling|pangsit (jiaozi);91|叫|jiào|v.|to be called, to call|bernama; memanggil;92|姐姐|jiě jie|n.|older sister|kakak perempuan;93|今年|jīn nián|n.|this year|tahun ini;94|今天|jīn tiān|n.|today|hari ini;95|九|jiǔ|num.|nine|sembilan;96|觉得|jué de|v.|to feel, to think|merasa; berpendapat;97|开|kāi|v.|to open|membuka; menyalakan; menyetir;98|开车|kāi chē|v.|to drive|menyetir mobil;99|看|kàn|v.|to see, to look|melihat; menonton; membaca;100|看病|kàn bìng|v.|to see a doctor|berobat; periksa ke dokter;101|看见|kàn jiàn|v.|to see|melihat (terlihat);102|可以|kě yǐ|v./adj.|can, may; okay|boleh; bisa;103|课|kè|n.|class, lesson|pelajaran; kelas;104|口|kǒu|n./mw.|mouth; family member mw|mulut; kata satuan anggota keluarga;105|块|kuài|mw.|piece; yuan (money)|yuan (satuan uang lisan); potong;106|来|lái|v.|to come|datang;107|老师|lǎo shī|n.|teacher|guru;108|了|le|part.|completed action / change particle|partikel sudah/perubahan keadaan;109|冷|lěng|adj.|cold|dingin;110|里|lǐ|n.|inside, in|dalam; di dalam;111|两|liǎng|num.|two|dua (untuk jumlah + kata satuan);112|零|líng|num.|zero|nol;113|六|liù|num.|six|enam;114|妈妈|mā ma|n.|mom|ibu; mama;115|吗|ma|part.|question particle|partikel tanya (apakah);116|买|mǎi|v.|to buy|membeli;117|卖|mài|v.|to sell|menjual;118|忙|máng|adj./v.|busy; to be busy|sibuk;119|猫|māo|n.|cat|kucing;120|没关系|méi guān xi|phr.|never mind, it's okay|tidak apa-apa;121|没事|méi shì|v.|it doesn't matter|tidak ada masalah; tidak apa-apa;122|没有|méi yǒu|v./adv.|to not have; have not|tidak punya; belum;123|妹妹|mèi mei|n.|younger sister|adik perempuan;124|们|men|part.|plural suffix|akhiran jamak (untuk orang);125|米饭|mǐ fàn|n.|cooked rice|nasi putih;126|面包|miàn bāo|n.|bread|roti;127|面条儿|miàn tiáo ér|n.|noodles|mi;128|明年|míng nián|n.|next year|tahun depan;129|明天|míng tiān|n.|tomorrow|besok;130|名字|míng zi|n.|name|nama;131|哪|nǎ|pron.|which|yang mana;132|哪个|nǎ ge|pron.|which one|yang mana (satu);133|哪里|nǎ lǐ|pron.|where|di mana;134|哪儿|nǎ ěr|pron.|where|di mana;135|哪些|nǎ xiē|pron.|which ones|yang mana saja;136|那|nà|pron./conj.|that; then|itu; kalau begitu;137|那边|nà biān|pron.|over there|di sebelah sana;138|那个|nà ge|pron.|that one|yang itu;139|那里|nà lǐ|pron.|there|di sana;140|那儿|nà ěr|pron.|there|di sana;141|那些|nà xiē|pron.|those|yang itu (jamak);142|男|nán|adj.|male|laki-laki; pria;143|男朋友|nán péng you|n.|boyfriend|pacar laki-laki;144|呢|ne|part.|question/continuation particle|partikel tanya balik (bagaimana dengan...);145|能|néng|v.|can, be able to|dapat; bisa; mampu;146|你|nǐ|pron.|you|kamu; Anda;147|你好|nǐ hǎo|phr.|hello|halo; apa kabar;148|你们|nǐ men|pron.|you (plural)|kalian;149|年|nián|n./mw.|year|tahun;150|您|nín|pron.|you (polite)|Anda (bentuk sopan);151|牛奶|niú nǎi|n.|milk|susu sapi;152|女|nǚ|adj.|female|perempuan; wanita;153|女儿|nǚ ér|n.|daughter|anak perempuan; putri;154|女朋友|nǚ péng you|n.|girlfriend|pacar perempuan;155|女士|nǚ shì|n.|lady, Ms.|nyonya; nona; ibu;156|朋友|péng you|n.|friend|teman;157|便宜|pián yi|adj.|cheap|murah;158|漂亮|piào liang|adj.|beautiful|cantik; indah;159|苹果|píng guǒ|n.|apple|apel;160|七|qī|num.|seven|tujuh;161|起床|qǐ chuáng|v.|to get up|bangun tidur;162|千|qiān|num.|thousand|ribu;163|前|qián|n.|front, before|depan; sebelum;164|钱|qián|n.|money|uang;165|请|qǐng|v.|please|silakan; tolong; mengundang;166|请问|qǐng wèn|v.|may I ask|permisi tanya; numpang tanya;167|去|qù|v.|to go|pergi;168|去年|qù nián|n.|last year|tahun lalu;169|热|rè|adj.|hot|panas;170|人|rén|n.|person|orang; manusia;171|认识|rèn shi|v.|to know, to recognize|mengenal; tahu;172|日|rì|mw./n.|day; sun|hari; tanggal; matahari;173|三|sān|num.|three|tiga;174|商店|shāng diàn|n.|store, shop|toko;175|上|shàng|n./v.|up, above; to go up|atas; naik; masuk;176|上班|shàng bān|v.|to go to work|berangkat/masuk kerja;177|上课|shàng kè|v.|to attend class|masuk kelas; mulai pelajaran;178|上午|shàng wǔ|n.|morning|pagi menjelang siang;179|上学|shàng xué|v.|to go to school|berangkat sekolah;180|少|shǎo|adj./v.|few, little|sedikit; kurang;181|谁|shuí|pron.|who|siapa;182|什么|shén me|pron.|what|apa;183|生病|shēng bìng|v.|to get sick|jatuh sakit;184|十|shí|num.|ten|sepuluh;185|时候|shí hou|n.|moment, time|saat; waktu; ketika;186|时间|shí jiān|n.|time|waktu;187|事|shì|n.|matter, thing|urusan; hal; perkara;188|是|shì|v.|to be|adalah; iya;189|手机|shǒu jī|n.|cell phone|ponsel; HP;190|书|shū|n.|book|buku;191|书店|shū diàn|n.|bookstore|toko buku;192|水|shuǐ|n.|water|air;193|水果|shuǐ guǒ|n.|fruit|buah-buahan;194|睡|shuì|v.|to sleep|tidur;195|睡觉|shuì jiào|v.|to sleep|tidur;196|说|shuō|v.|to speak, to say|berbicara; berkata;197|说话|shuō huà|v.|to talk|berbicara; mengobrol;198|四|sì|num.|four|empat;199|岁|suì|mw.|years old (age)|tahun (usia/umur);200|他|tā|pron.|he, him|dia (laki-laki);201|它|tā|pron.|it|dia (benda/hewan);202|她|tā|pron.|she|dia (perempuan);203|他们|tā men|pron.|they (male/mixed)|mereka (laki-laki/campuran);204|它们|tā men|pron.|they (things/animals)|mereka (benda/hewan);205|她们|tā men|pron.|they (female)|mereka (perempuan);206|太|tài|adv.|too, extremely|terlalu; sangat;207|天|tiān|n./mw.|day|hari; langit;208|天气|tiān qì|n.|weather|cuaca;209|听|tīng|v.|to listen|mendengar; mendengarkan;210|听见|tīng jiàn|v.|to hear|mendengar (terdengar);211|同学|tóng xué|n.|classmate|teman sekelas;212|外|wài|n.|outside, exterior|luar; di luar;213|外边|wài bian|n.|outside|sebelah luar; di luar;214|玩|wán|v.|to play|bermain; jalan-jalan;215|晚|wǎn|adj.|late|malam; terlambat;216|晚饭|wǎn fàn|n.|dinner|makan malam;217|晚上|wǎn shang|n.|evening|malam hari;218|喂|wèi|part.|hello (on phone)|halo (di telepon);219|问|wèn|v.|to ask|bertanya;220|问题|wèn tí|n.|question|pertanyaan; masalah;221|我|wǒ|pron.|I|saya; aku;222|我们|wǒ men|pron.|we|kami; kita;223|五|wǔ|num.|five|lima;224|午饭|wǔ fàn|n.|lunch|makan siang;225|喜欢|xǐ huan|v.|to like|suka; menyukai;226|下|xià|n./v.|down, below; next|bawah; turun; berikutnya;227|下雨|xià yǔ|v.|to rain|hujan; turun hujan;228|下班|xià bān|v.|to get off work|pulang/selesai kerja;229|下课|xià kè|v.|to finish class|selesai pelajaran; bubar kelas;230|下午|xià wǔ|n.|afternoon|sore; siang hari;231|先生|xiān sheng|n.|Mr., husband|tuan; bapak; suami;232|现在|xiàn zài|n.|now|sekarang;233|想|xiǎng|v.|to think; to want|ingin; berpikir; merindukan;234|小|xiǎo|adj.|small|kecil;235|小朋友|xiǎo péng yǒu|n.|child, little friend|anak kecil; adik kecil;236|小时|xiǎo shí|n.|hour|jam (durasi);237|小学|xiǎo xué|n.|primary school|sekolah dasar (SD);238|小学生|xiǎo xué shēng|n.|primary school student|murid SD;239|些|xiē|mw.|some, indefinite amount|beberapa;240|写|xiě|v.|to write|menulis;241|谢谢|xiè xie|v.|to thank|terima kasih;242|新|xīn|adj.|new|baru;243|星期|xīng qī|n.|week|minggu; pekan;244|星期日|xīng qī rì|n.|Sunday|hari Minggu;245|星期天|xīng qī tiān|n.|Sunday|hari Minggu;246|休息|xiū xi|v.|to rest|beristirahat;247|学|xué|v.|to learn, to study|belajar; mempelajari;248|学生|xué shēng|n.|student|pelajar; siswa;249|学习|xué xí|v.|to study|belajar;250|学校|xué xiào|n.|school|sekolah;251|雪|xuě|n.|snow|salju;252|要|yào|v.|to want, to need|mau; ingin; perlu; harus;253|也|yě|adv.|also, too|juga;254|一|yī|num.|one|satu;255|衣服|yī fu|n.|clothes|pakaian; baju;256|医生|yī shēng|n.|doctor|dokter;257|医院|yī yuàn|n.|hospital|rumah sakit;258|一半|yí bàn|num.|half|setengah; separuh;259|一下|yí xià|adv.|once, a little while|sebentar; sekali;260|椅子|yǐ zi|n.|chair|kursi;261|一点儿|yì diǎn ěr|mw.|a little, a bit|sedikit;262|一些|yì xiē|mw.|some, a few|beberapa; sebagian;263|有|yǒu|v.|to have, to exist|punya; memiliki; ada;264|有的|yǒu de|pron.|some of them|sebagian; ada yang;265|有点儿|yǒu diǎn ěr|adv.|a little, slightly|agak; sedikit (keluhan);266|有些|yǒu xiē|pron.|some, somewhat|sebagian; agak;267|雨|yǔ|n.|rain|hujan;268|元|yuán|mw.|yuan (currency)|yuan (satuan mata uang);269|月|yuè|n.|month; moon|bulan;270|再|zài|adv.|again, then|lagi; kemudian;271|在|zài|v./prep.|to be at; at|di; berada di; sedang;272|再见|zài jiàn|v.|goodbye|sampai jumpa;273|早|zǎo|adj.|early|pagi; awal;274|早饭|zǎo fàn|n.|breakfast|sarapan; makan pagi;275|早上|zǎo shang|n.|morning|pagi hari;276|怎么|zěn me|pron.|how|bagaimana; mengapa;277|怎么样|zěn me yàng|pron.|how about, what do you think|bagaimana; bagaimana kabarnya;278|找|zhǎo|v.|to look for|mencari;279|这|zhè|pron.|this|ini;280|这边|zhè biān|pron.|here, this side|di sebelah sini;281|这个|zhè ge|pron.|this one|yang ini;282|这里|zhè lǐ|pron.|here|di sini;283|这儿|zhè èr|pron.|here|di sini;284|这些|zhè xiē|pron.|these|yang ini (jamak);285|真|zhēn|adv./adj.|really; true|sungguh; benar-benar;286|正在|zhèng zài|adv.|in the process of|sedang;287|只|zhī|mw.|measure word for animals|kata satuan untuk hewan;288|知道|zhī dào|v.|to know|tahu; mengetahui;289|中国|Zhōng guó|n.|China|Tiongkok; China;290|中文|Zhōng wén|n.|Chinese language|bahasa Mandarin;291|中午|zhōng wǔ|n.|noon|siang hari; tengah hari;292|中学|zhōng xué|n.|middle school|sekolah menengah (SMP/SMA);293|中学生|zhōng xué shēng|n.|middle school student|pelajar SMP/SMA;294|住|zhù|v.|to live, to reside|tinggal; menetap;295|桌子|zhuō zi|n.|table, desk|meja;296|字|zì|n.|character, script|aksara; huruf; tulisan;297|昨天|zuó tiān|n.|yesterday|kemarin;298|坐|zuò|v.|to sit|duduk; naik (kendaraan);299|做|zuò|v.|to do, to make|melakukan; membuat;300|做饭|zuò fàn|v.|to cook|memasak`;
+
+    const HSK1_WEEKS = [
+      {
+        id: 'ALL',
+        shortLabel: 'Semua (300)',
+        rangeText: '#1–300',
+        fullTitle: 'Semua Kurikulum HSK 1 (#1 爱 – #300 做饭)',
+        startNum: 1,
+        endNum: 300,
+        dayStartOffset: 1,
+        focus: 'Pinyin & 4 Nada, Sapaan 你好, Identitas 我叫… / 我是…, Kepemilikan 我有…, Lokasi 我在…, Tanya 吗 / 呢 / 什么 / 谁 / 怎么样.',
+        examples: [
+          { hanzi: '你好，我叫大卫。', pinyin: 'Nǐ hǎo, wǒ jiào Dàwèi.', meaning: 'Halo, nama saya David.' },
+          { hanzi: '这是什么？', pinyin: 'Zhè shì shénme?', meaning: 'Ini apa?' },
+          { hanzi: '我爱爸爸妈妈。', pinyin: 'Wǒ ài bàba māma.', meaning: 'Saya sayang ayah dan ibu.' }
+        ]
+      },
+      {
+        id: 'W1',
+        shortLabel: 'Minggu 1',
+        rangeText: '#1–50: 爱 – 饭',
+        fullTitle: 'Minggu 1 (#1–50: 爱 – 饭) · Hari 1–5',
+        startNum: 1,
+        endNum: 50,
+        dayStartOffset: 1,
+        focus: 'Fokus: Pinyin & 4 Nada, Sapaan 你好, Nama 我叫…, Partikel Kepemilikan 的, Negasi 不 / 不要.',
+        examples: [
+          { hanzi: '这是我的杯子。', pinyin: 'Zhè shì wǒ de bēizi.', meaning: 'Ini gelas saya.' },
+          { hanzi: '对不起！— 没关系。', pinyin: 'Duìbuqǐ! — Méiguānxi.', meaning: 'Maaf! — Tidak apa-apa.' },
+          { hanzi: '谢谢！— 不客气。', pinyin: 'Xièxie! — Bú kèqi.', meaning: 'Terima kasih! — Sama-sama.' }
+        ]
+      },
+      {
+        id: 'W2',
+        shortLabel: 'Minggu 2',
+        rangeText: '#51–100: 饭店 – 看病',
+        fullTitle: 'Minggu 2 (#51–100: 饭店 – 看病) · Hari 8–12',
+        startNum: 51,
+        endNum: 100,
+        dayStartOffset: 8,
+        focus: 'Fokus: Keterangan 很 / 非常, Pola 好 + Kata Kerja (好吃, 好看, 好听), Modal 会 (bisa), Tanya 几, Satuan 个 & 件.',
+        examples: [
+          { hanzi: '中国菜很好吃。', pinyin: 'Zhōngguó cài hěn hǎochī.', meaning: 'Masakan Tiongkok sangat enak.' },
+          { hanzi: '我会说汉语。', pinyin: 'Wǒ huì shuō Hànyǔ.', meaning: 'Saya bisa bicara Mandarin.' },
+          { hanzi: '你家有几口人？', pinyin: 'Nǐ jiā yǒu jǐ kǒu rén?', meaning: 'Keluargamu ada berapa orang?' }
+        ]
+      },
+      {
+        id: 'W3',
+        shortLabel: 'Minggu 3',
+        rangeText: '#101–150: 看见 – 您',
+        fullTitle: 'Minggu 3 (#101–150: 看见 – 您) · Hari 15–19',
+        startNum: 101,
+        endNum: 150,
+        dayStartOffset: 15,
+        focus: 'Fokus: Partikel Tanya 吗 & 呢, Partikel 了, Penunjuk Tempat 哪儿 vs. 那儿, Negasi 没有, Transaksi 买/卖/块.',
+        examples: [
+          { hanzi: '你喜欢吃米饭吗？', pinyin: 'Nǐ xǐhuan chī mǐfàn ma?', meaning: 'Apakah kamu suka makan nasi?' },
+          { hanzi: '老师在哪儿？', pinyin: 'Lǎoshī zài nǎr?', meaning: 'Guru ada di mana?' },
+          { hanzi: '我没有猫。', pinyin: 'Wǒ méiyǒu māo.', meaning: 'Saya tidak punya kucing.' }
+        ]
+      },
+      {
+        id: 'W4',
+        shortLabel: 'Minggu 4',
+        rangeText: '#151–200: 牛奶 – 他',
+        fullTitle: 'Minggu 4 (#151–200: 牛奶 – 他) · Hari 22–26',
+        startNum: 151,
+        endNum: 200,
+        dayStartOffset: 22,
+        focus: 'Fokus: Pola Identitas 我是…, Tanya 谁 & 什么, Tanya Sopan 请问, Usia (岁), Rutinitas 上 (起床, 上班, 上课, 睡觉).',
+        examples: [
+          { hanzi: '请问，你是老师吗？', pinyin: 'Qǐngwèn, nǐ shì lǎoshī ma?', meaning: 'Permisi, apakah Anda guru?' },
+          { hanzi: '他是谁？— 他是我朋友。', pinyin: 'Tā shì shuí? — Tā shì wǒ péngyou.', meaning: 'Dia siapa? — Dia teman saya.' },
+          { hanzi: '我女儿今年七岁。', pinyin: 'Wǒ nǚ\'ér jīnnián qī suì.', meaning: 'Putri saya tahun ini 7 tahun.' }
+        ]
+      },
+      {
+        id: 'W5',
+        shortLabel: 'Minggu 5',
+        rangeText: '#201–250: 它 – 学校',
+        fullTitle: 'Minggu 5 (#201–250: 它 – 学校) · Hari 29–33',
+        startNum: 201,
+        endNum: 250,
+        dayStartOffset: 29,
+        focus: 'Fokus: Pola 我喜欢… & 我想…, Ekspresi 太…了, Pasangan 上 vs. 下 (上午/下午, 上班/下班), Hari (星期), Telepon 喂.',
+        examples: [
+          { hanzi: '今天天气太好了！', pinyin: 'Jīntiān tiānqì tài hǎo le!', meaning: 'Cuaca hari ini bagus sekali!' },
+          { hanzi: '我想去中国学习。', pinyin: 'Wǒ xiǎng qù Zhōngguó xuéxí.', meaning: 'Saya ingin pergi ke Tiongkok belajar.' },
+          { hanzi: '星期天我们去玩吧。', pinyin: 'Xīngqītiān wǒmen qù wán ba.', meaning: 'Hari Minggu kita pergi jalan-jalan yuk.' }
+        ]
+      },
+      {
+        id: 'W6',
+        shortLabel: 'Minggu 6',
+        rangeText: '#251–300: 雪 – 做饭',
+        fullTitle: 'Minggu 6 (#251–300: 雪 – 做饭) · Hari 36–40',
+        startNum: 251,
+        endNum: 300,
+        dayStartOffset: 36,
+        focus: 'Fokus: Lokasi 我在…, Sedang 正在…, Perbedaan 一点儿 vs. 有点儿, Tanya Kondisi 怎么 / 怎么样, Satuan Hewan 只.',
+        examples: [
+          { hanzi: '今天天气怎么样？', pinyin: 'Jīntiān tiānqì zěnmeyàng?', meaning: 'Bagaimana cuaca hari ini?' },
+          { hanzi: '妈妈正在做饭呢。', pinyin: 'Māma zhèngzài zuòfàn ne.', meaning: 'Ibu sedang memasak.' },
+          { hanzi: '我会说一点儿中文。', pinyin: 'Wǒ huì shuō yìdiǎnr Zhōngwén.', meaning: 'Saya bisa bicara sedikit Mandarin.' }
+        ]
+      }
+    ];
+
+    const HSK1_WORDS = HSK1_RAW_300.split(';').map((entry) => {
+      const [numStr, hanzi, pinyin, pos, english, indo] = entry.split('|');
+      const num = parseInt(numStr, 10);
+      const weekIndex = Math.ceil(num / 50);
+      const dayInWeek = Math.ceil(((num - 1) % 50 + 1) / 10);
+      const weekMeta = HSK1_WEEKS[weekIndex];
+      const absDay = weekMeta.dayStartOffset + (dayInWeek - 1);
+      const chars = Array.from(hanzi).filter((ch) => /[\u4e00-\u9fff]/.test(ch));
+
+      return {
+        uid: `HSK1_${num}`,
+        num,
+        hanzi: hanzi.trim(),
+        chars: chars.length > 0 ? chars : [hanzi[0]],
+        pinyin: pinyin.trim(),
+        pos: pos.trim(),
+        english: english.trim(),
+        indo: (indo || '').trim(),
+        weekId: `W${weekIndex}`,
+        weekLabel: `Minggu ${weekIndex}`,
+        scheduleTag: `M${weekIndex} · Hari ${absDay}`
+      };
+    });
+
+    // =========================================================================
+    // 3. STROKE DICTIONARY (0–340 LOGICAL SPACE) + AUTOMATIC PIXEL EXTRACTOR
+    // =========================================================================
+    const EXPLICIT_STROKES = {
+      '爱': [
+        [[228, 39], [160, 53], [102, 60]],
+        [[94, 77], [109, 99]],
+        [[158, 68], [170, 90]],
+        [[247, 61], [223, 94]],
+        [[70, 111], [60, 145]],
+        [[73, 116], [173, 107], [277, 100], [255, 133]],
+        [[88, 158], [173, 151], [252, 146]],
+        [[162, 124], [141, 187], [100, 247], [54, 287]],
+        [[146, 190], [233, 182], [192, 240], [131, 284], [75, 306]],
+        [[131, 216], [189, 257], [286, 301]]
+      ],
+      '八': [
+        [[129, 97], [107, 182], [60, 264]],
+        [[182, 82], [219, 179], [287, 265]]
+      ],
+      '爸': [
+        [[124, 49], [94, 90], [65, 117]],
+        [[209, 49], [247, 80], [274, 107]],
+        [[206, 87], [162, 134], [75, 175]],
+        [[121, 90], [182, 134], [277, 172]],
+        [[107, 184], [182, 177], [247, 172], [240, 231]],
+        [[175, 182], [175, 233]],
+        [[111, 236], [177, 231], [240, 230]],
+        [[105, 182], [105, 277], [124, 298], [218, 298], [267, 294], [275, 264]]
+      ],
+      '吧': [
+        [[53, 112], [56, 172], [60, 226]],
+        [[58, 116], [109, 107], [104, 213]],
+        [[63, 216], [107, 211]],
+        [[148, 78], [223, 70], [277, 66], [269, 163]],
+        [[207, 77], [207, 167]],
+        [[151, 172], [213, 167], [269, 163]],
+        [[146, 75], [146, 253], [165, 281], [253, 281], [298, 275], [304, 233]]
+      ],
+      '白': [
+        [[175, 43], [155, 82], [138, 107]],
+        [[95, 111], [97, 206], [99, 298]],
+        [[100, 116], [179, 107], [247, 104], [243, 202], [240, 298]],
+        [[102, 196], [173, 190], [238, 187]],
+        [[102, 284], [173, 281], [238, 279]]
+      ],
+      '天': [
+        [[94, 85], [172, 80], [250, 75]],
+        [[66, 163], [172, 156], [277, 151]],
+        [[168, 83], [158, 179], [117, 247], [60, 294]],
+        [[172, 165], [216, 226], [287, 292]]
+      ],
+      '百': [
+        [[63, 66], [173, 60], [284, 54]],
+        [[170, 65], [155, 100], [141, 122]],
+        [[100, 126], [102, 213], [104, 301]],
+        [[105, 131], [179, 124], [241, 121], [238, 211], [235, 301]],
+        [[107, 204], [173, 199], [235, 196]],
+        [[107, 287], [173, 284], [233, 282]]
+      ],
+      '半': [
+        [[90, 77], [121, 114]],
+        [[250, 66], [219, 107]],
+        [[83, 145], [172, 138], [260, 133]],
+        [[56, 209], [172, 202], [287, 197]],
+        [[170, 44], [170, 182], [170, 308]]
+      ],
+      '包': [
+        [[141, 44], [107, 107], [66, 158]],
+        [[124, 94], [219, 83], [270, 80], [257, 189], [236, 221], [209, 199]],
+        [[114, 148], [168, 141], [202, 138], [196, 192]],
+        [[117, 197], [196, 192]],
+        [[114, 146], [114, 260], [134, 291], [233, 291], [287, 286], [298, 240]]
+      ],
+      '子': [
+        [[97, 73], [175, 66], [233, 63], [175, 124]],
+        [[168, 124], [175, 213], [172, 298], [138, 267]],
+        [[56, 175], [172, 168], [287, 163]]
+      ],
+      '杯': [
+        [[46, 124], [94, 117], [134, 112]],
+        [[94, 51], [94, 182], [94, 304]],
+        [[90, 124], [66, 189], [39, 240]],
+        [[100, 151], [131, 185]],
+        [[151, 82], [226, 73], [294, 68]],
+        [[230, 78], [189, 158], [141, 219]],
+        [[219, 145], [219, 226], [219, 304]],
+        [[240, 158], [274, 196], [304, 233]]
+      ],
+      '本': [
+        [[70, 111], [172, 104], [274, 99]],
+        [[170, 44], [170, 182], [170, 308]],
+        [[165, 111], [117, 189], [53, 253]],
+        [[175, 111], [226, 185], [294, 248]],
+        [[104, 233], [172, 228], [240, 224]]
+      ],
+      '一': [[[56, 172], [170, 167], [284, 163]]],
+      '二': [
+        [[87, 114], [170, 109], [253, 105]],
+        [[56, 236], [170, 231], [284, 228]]
+      ],
+      '三': [
+        [[83, 87], [170, 82], [257, 78]],
+        [[97, 172], [170, 167], [243, 163]],
+        [[56, 260], [170, 255], [284, 252]]
+      ],
+      '十': [
+        [[56, 158], [170, 153], [284, 150]],
+        [[170, 53], [170, 179], [170, 301]]
+      ],
+      '人': [
+        [[175, 60], [141, 172], [63, 281]],
+        [[155, 145], [213, 219], [284, 281]]
+      ],
+      '大': [
+        [[66, 138], [170, 131], [274, 126]],
+        [[168, 53], [158, 172], [114, 243], [56, 291]],
+        [[172, 145], [219, 216], [287, 287]]
+      ],
+      '小': [
+        [[170, 60], [170, 185], [170, 291], [138, 260]],
+        [[107, 134], [83, 185], [60, 226]],
+        [[233, 134], [260, 182], [287, 226]]
+      ],
+      '水': [
+        [[170, 53], [170, 182], [170, 294], [138, 264]],
+        [[63, 148], [124, 141], [100, 209], [56, 260]],
+        [[270, 107], [233, 145], [199, 168]],
+        [[185, 155], [233, 213], [291, 264]]
+      ],
+      '木': [
+        [[70, 124], [170, 117], [270, 114]],
+        [[170, 49], [170, 182], [170, 304]],
+        [[165, 124], [114, 199], [53, 260]],
+        [[175, 124], [226, 196], [291, 257]]
+      ],
+      '口': [
+        [[80, 97], [85, 179], [90, 260]],
+        [[87, 100], [175, 94], [257, 90], [250, 175], [243, 250]],
+        [[92, 250], [172, 245], [247, 243]]
+      ],
+      '日': [
+        [[94, 70], [95, 179], [97, 287]],
+        [[99, 73], [175, 66], [243, 63], [241, 175], [240, 287]],
+        [[100, 173], [172, 168], [238, 167]],
+        [[100, 274], [172, 270], [238, 269]]
+      ],
+      '月': [
+        [[114, 63], [111, 179], [87, 253], [63, 294]],
+        [[119, 66], [182, 60], [236, 56], [236, 182], [236, 294], [202, 264]],
+        [[117, 141], [177, 136], [233, 133]],
+        [[114, 209], [175, 204], [233, 201]]
+      ],
+      '中': [
+        [[73, 114], [80, 168], [87, 223]],
+        [[80, 117], [175, 111], [267, 105], [257, 209]],
+        [[88, 213], [175, 207], [260, 204]],
+        [[170, 46], [170, 179], [170, 308]]
+      ],
+      '国': [
+        [[70, 63], [71, 182], [73, 301]],
+        [[75, 66], [175, 60], [270, 56], [269, 182], [267, 301]],
+        [[111, 114], [172, 109], [230, 105]],
+        [[170, 112], [170, 175], [170, 236]],
+        [[117, 175], [172, 170], [223, 168]],
+        [[100, 240], [172, 235], [240, 231]],
+        [[199, 192], [219, 216]],
+        [[75, 287], [172, 284], [265, 282]]
+      ],
+      '你': [
+        [[114, 56], [83, 124], [46, 182]],
+        [[87, 124], [87, 213], [87, 301]],
+        [[185, 53], [158, 107], [128, 148]],
+        [[165, 107], [233, 100], [287, 97], [253, 145]],
+        [[209, 107], [209, 206], [209, 298], [179, 267]],
+        [[155, 172], [134, 219], [114, 257]],
+        [[250, 172], [277, 216], [301, 253]]
+      ],
+      '好': [
+        [[94, 56], [77, 145], [63, 185], [124, 236], [151, 264]],
+        [[134, 121], [114, 206], [80, 260], [46, 291]],
+        [[43, 155], [100, 145], [151, 138]],
+        [[179, 77], [236, 70], [277, 66], [233, 124]],
+        [[230, 128], [233, 213], [230, 298], [199, 267]],
+        [[158, 179], [230, 172], [301, 168]]
+      ],
+      '我': [
+        [[145, 60], [100, 77], [63, 87]],
+        [[49, 148], [117, 138], [179, 131]],
+        [[114, 80], [114, 192], [114, 294], [83, 264]],
+        [[46, 223], [107, 196], [158, 175]],
+        [[189, 46], [202, 151], [236, 243], [287, 294], [298, 250]],
+        [[260, 158], [216, 219], [158, 270]],
+        [[230, 73], [260, 100]]
+      ],
+      '不': [
+        [[66, 77], [172, 70], [277, 66]],
+        [[175, 77], [128, 158], [56, 226]],
+        [[170, 131], [170, 219], [170, 304]],
+        [[192, 158], [243, 196], [291, 233]]
+      ]
+    };
+
+    const computedStrokeCache = {};
+    const LOGICAL_SIZE = 340;
+
+    function extractFallbackStrokes(char) {
+      if (computedStrokeCache[char]) return computedStrokeCache[char];
+
+      try {
+        const size = 120;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const oCtx = off.getContext('2d');
+
+        oCtx.fillStyle = '#FFFFFF';
+        oCtx.fillRect(0, 0, size, size);
+
+        oCtx.fillStyle = '#000000';
+        oCtx.textAlign = 'center';
+        oCtx.textBaseline = 'middle';
+        oCtx.font = 'bold 88px "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+        oCtx.fillText(char, size / 2, size / 2 + 4);
+
+        const imgData = oCtx.getImageData(0, 0, size, size).data;
+        const grid = Array.from({ length: size }, () => new Uint8Array(size));
+        let inkCount = 0;
+
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const idx = (y * size + x) * 4;
+            if (imgData[idx] < 160) {
+              grid[y][x] = 1;
+              inkCount++;
+            }
+          }
+        }
+
+        if (inkCount > 25) {
+          const visited = Array.from({ length: size }, () => new Uint8Array(size));
+          const components = [];
+
+          for (let y = 4; y < size - 4; y++) {
+            for (let x = 4; x < size - 4; x++) {
+              if (grid[y][x] === 1 && !visited[y][x]) {
+                const queue = [[x, y]];
+                visited[y][x] = 1;
+                const pts = [];
+                let minX = x, maxX = x, minY = y, maxY = y;
+
+                while (queue.length > 0) {
+                  const [cx, cy] = queue.shift();
+                  pts.push([cx, cy]);
+                  if (cx < minX) minX = cx;
+                  if (cx > maxX) maxX = cx;
+                  if (cy < minY) minY = cy;
+                  if (cy > maxY) maxY = cy;
+
+                  for (let dy = -1; dy <= 1; dy++) {
+                    for (let dx = -1; dx <= 1; dx++) {
+                      const nx = cx + dx;
+                      const ny = cy + dy;
+                      if (nx >= 0 && nx < size && ny >= 0 && ny < size && grid[ny][nx] === 1 && !visited[ny][nx]) {
+                        visited[ny][nx] = 1;
+                        queue.push([nx, ny]);
+                      }
+                    }
+                  }
+                }
+
+                if (pts.length >= 12) {
+                  components.push({ pts, minX, maxX, minY, maxY });
+                }
+              }
+            }
+          }
+
+          components.sort((a, b) => {
+            if (Math.abs(a.minY - b.minY) > 14) return a.minY - b.minY;
+            return a.minX - b.minX;
+          });
+
+          const extracted = [];
+          components.forEach((comp) => {
+            const w = comp.maxX - comp.minX;
+            const h = comp.maxY - comp.minY;
+
+            if (w > 46 && h > 46) {
+              const topPts = comp.pts.filter((p) => p[1] <= comp.minY + h * 0.34);
+              if (topPts.length > 8) {
+                topPts.sort((a, b) => a[0] - b[0]);
+                extracted.push(sampleComponentSpine(topPts, size));
+              }
+              const leftPts = comp.pts.filter((p) => p[0] <= comp.minX + w * 0.45 && p[1] > comp.minY + h * 0.25);
+              if (leftPts.length > 8) {
+                leftPts.sort((a, b) => a[1] - b[1]);
+                extracted.push(sampleComponentSpine(leftPts, size));
+              }
+              const rightPts = comp.pts.filter((p) => p[0] > comp.minX + w * 0.45 && p[1] > comp.minY + h * 0.25);
+              if (rightPts.length > 8) {
+                rightPts.sort((a, b) => a[1] - b[1]);
+                extracted.push(sampleComponentSpine(rightPts, size));
+              }
+            } else if (w >= h) {
+              comp.pts.sort((a, b) => a[0] - b[0]);
+              extracted.push(sampleComponentSpine(comp.pts, size));
+            } else {
+              comp.pts.sort((a, b) => a[1] - b[1]);
+              extracted.push(sampleComponentSpine(comp.pts, size));
+            }
+          });
+
+          const validStrokes = extracted.filter((s) => s && s.length >= 2);
+          if (validStrokes.length >= 1) {
+            computedStrokeCache[char] = validStrokes;
+            return validStrokes;
+          }
+        }
+      } catch (e) {}
+
+      const safeDefault = [
+        [{ x: 82, y: 95 }, { x: 170, y: 90 }, { x: 258, y: 86 }],
+        [{ x: 170, y: 58 }, { x: 170, y: 177 }, { x: 170, y: 289 }],
+        [{ x: 72, y: 252 }, { x: 170, y: 246 }, { x: 268, y: 243 }]
+      ];
+      computedStrokeCache[char] = safeDefault;
+      return safeDefault;
+    }
+
+    function sampleComponentSpine(sortedPts, size) {
+      const steps = 4;
+      const chunkLen = Math.max(1, Math.floor(sortedPts.length / steps));
+      const spine = [];
+      for (let i = 0; i < steps; i++) {
+        const slice = sortedPts.slice(i * chunkLen, i === steps - 1 ? sortedPts.length : (i + 1) * chunkLen);
+        if (slice.length > 0) {
+          let sx = 0, sy = 0;
+          slice.forEach(([px, py]) => { sx += px; sy += py; });
+          const nx = Math.max(28, Math.min(312, Math.round((sx / slice.length / size) * LOGICAL_SIZE)));
+          const ny = Math.max(28, Math.min(312, Math.round((sy / slice.length / size) * LOGICAL_SIZE)));
+          spine.push({ x: nx, y: ny });
+        }
+      }
+      return spine;
+    }
+
+    function getStrokePlanForChar(char) {
+      if (EXPLICIT_STROKES[char]) {
+        const medians = EXPLICIT_STROKES[char].map((stroke) =>
+          stroke.map(([x, y]) => ({ x, y }))
+        );
+        return { char, medians, isFallback: false };
+      }
+      return {
+        char,
+        medians: extractFallbackStrokes(char),
+        isFallback: true
+      };
+    }
+
+    // =========================================================================
+    // 4. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_RECAP_KEY = 'hsk1_300_recap_v3';
+    const STORAGE_MASTERED_KEY = 'hsk1_300_mastered_v3';
+
+    let recapHistory = [];
+    let masteredMap = {};
+
+    let currentNavTab = 'practice';
+    let currentWeekId = 'ALL';
+    let currentSubBlock = 'ALL';
+    let searchQuery = '';
+    let filteredWords = [...HSK1_WORDS];
+    let currentWordIdx = 0;
+
+    let activeWord = null;
+    let activeCharIdx = 0;
+    let charStrokePlans = [];
+    let charUserDrawings = [];
+    let charScores = [];
+    let currentStrokeIdx = 0;
+    let currentCharCompleted = false;
+    let isFreeTraceMode = false;
+
+    // Multi-input drawing state (zero dead-zone, deduplicated across Pointer / Touch / Mouse)
+    let isDrawing = false;
+    let activeInputChannel = null; // 'pointer' | 'touch' | 'mouse'
+    let activePointerId = null;
+    let liveTrail = [];
+    let currentCharUserStrokes = [];
+    let currentCharStrokeAccuracies = [];
+    let wrongAttemptsInChar = 0;
+    let pendingEvaluationRecord = null;
+
+    // Animation & hint state
+    let isAnimating = false;
+    let animFrameId = null;
+    let animStrokeIdx = 0;
+    let animProgress = 0;
+    let pulsePhase = 0;
+    let hintFlashTimer = 0;
+
+    // =========================================================================
+    // 5. DOM REFERENCES
+    // =========================================================================
+    const canvas = document.getElementById('writingCanvas');
+    const ctx = canvas.getContext('2d');
+    const canvasCard = document.getElementById('canvasCard');
+
+    const navTabPractice = document.getElementById('navTabPractice');
+    const navTabVocab = document.getElementById('navTabVocab');
+    const navTabSheet = document.getElementById('navTabSheet');
+    const sheetCountBadge = document.getElementById('sheetCountBadge');
+
+    const viewPractice = document.getElementById('viewPractice');
+    const viewVocab = document.getElementById('viewVocab');
+    const viewSheet = document.getElementById('viewSheet');
+
+    const weekSelectorBar = document.getElementById('weekSelectorBar');
+    const filterControlBar = document.getElementById('filterControlBar');
+    const weekBadgeTitle = document.getElementById('weekBadgeTitle');
+    const weekMasteryStats = document.getElementById('weekMasteryStats');
+    const wordSearchInput = document.getElementById('wordSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const dayPillsContainer = document.getElementById('dayPillsContainer');
+
+    const grammarCardTitle = document.getElementById('grammarCardTitle');
+    const grammarCardRange = document.getElementById('grammarCardRange');
+    const grammarCardFocus = document.getElementById('grammarCardFocus');
+    const grammarExamplesRow = document.getElementById('grammarExamplesRow');
+
+    const wordCardHanzi = document.getElementById('wordCardHanzi');
+    const wordCardIndex = document.getElementById('wordCardIndex');
+    const wordCardPinyin = document.getElementById('wordCardPinyin');
+    const wordCardPos = document.getElementById('wordCardPos');
+    const wordMasteredPill = document.getElementById('wordMasteredPill');
+    const wordCardMeaning = document.getElementById('wordCardMeaning');
+    const audioNormalBtn = document.getElementById('audioNormalBtn');
+    const audioSlowBtn = document.getElementById('audioSlowBtn');
+    const multiCharTabs = document.getElementById('multiCharTabs');
+    const modeGuidedBtn = document.getElementById('modeGuidedBtn');
+    const modeFreeBtn = document.getElementById('modeFreeBtn');
+
+    const strokeStatusPill = document.getElementById('strokeStatusPill');
+    const charStrokeSourcePill = document.getElementById('charStrokeSourcePill');
+    const statusIndicatorBar = document.getElementById('statusIndicatorBar');
+    const canvasFeedbackText = document.getElementById('canvasFeedbackText');
+
+    const watchStrokesBtn = document.getElementById('watchStrokesBtn');
+    const hintStrokeBtn = document.getElementById('hintStrokeBtn');
+    const clearCharBtn = document.getElementById('clearCharBtn');
+    const finishFreeTraceBtn = document.getElementById('finishFreeTraceBtn');
+    const prevWordBtn = document.getElementById('prevWordBtn');
+    const nextWordBtn = document.getElementById('nextWordBtn');
+
+    const vocabTableHeading = document.getElementById('vocabTableHeading');
+    const vocabFilteredCount = document.getElementById('vocabFilteredCount');
+    const vocabTableBody = document.getElementById('vocabTableBody');
+
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const copySummaryBtn = document.getElementById('copySummaryBtn');
+    const resetSheetBtn = document.getElementById('resetSheetBtn');
+    const sheetToastBanner = document.getElementById('sheetToastBanner');
+    const sheetToastText = document.getElementById('sheetToastText');
+    const sheetConfirmGroup = document.getElementById('sheetConfirmGroup');
+    const confirmResetYesBtn = document.getElementById('confirmResetYesBtn');
+    const confirmResetNoBtn = document.getElementById('confirmResetNoBtn');
+    const kpiUniqueMastered = document.getElementById('kpiUniqueMastered');
+    const kpiTotalPracticed = document.getElementById('kpiTotalPracticed');
+    const kpiAvgScore = document.getElementById('kpiAvgScore');
+    const kpiMaxScore = document.getElementById('kpiMaxScore');
+    const sheetRecapTableBody = document.getElementById('sheetRecapTableBody');
+
+    const autoGradeModalOverlay = document.getElementById('autoGradeModalOverlay');
+    const modalWeekTag = document.getElementById('modalWeekTag');
+    const modalScoreNum = document.getElementById('modalScoreNum');
+    const modalStars = document.getElementById('modalStars');
+    const modalPredikatBadge = document.getElementById('modalPredikatBadge');
+    const modalWordLabel = document.getElementById('modalWordLabel');
+    const modalUserDrawingImg = document.getElementById('modalUserDrawingImg');
+    const modalRefHanzi = document.getElementById('modalRefHanzi');
+    const modalFeedbackText = document.getElementById('modalFeedbackText');
+    const modalRetryBtn = document.getElementById('modalRetryBtn');
+    const modalSaveNextBtn = document.getElementById('modalSaveNextBtn');
+
+    // =========================================================================
+    // 6. PERSISTENCE HELPERS (USING SafeStorage)
+    // =========================================================================
+    function loadPersistedState() {
+      try {
+        const rawRecap = SafeStorage.getItem(STORAGE_RECAP_KEY);
+        if (rawRecap) recapHistory = JSON.parse(rawRecap) || [];
+        const rawMastered = SafeStorage.getItem(STORAGE_MASTERED_KEY);
+        if (rawMastered) masteredMap = JSON.parse(rawMastered) || {};
+      } catch (e) {
+        recapHistory = [];
+        masteredMap = {};
+      }
+      sheetCountBadge.textContent = recapHistory.length;
+    }
+
+    function savePersistedState() {
+      try {
+        SafeStorage.setItem(STORAGE_RECAP_KEY, JSON.stringify(recapHistory));
+        SafeStorage.setItem(STORAGE_MASTERED_KEY, JSON.stringify(masteredMap));
+      } catch (e) {}
+      sheetCountBadge.textContent = recapHistory.length;
+    }
+
+    // =========================================================================
+    // 7. WEB AUDIO FEEDBACK & MANDARIN SPEECH SYNTHESIS
+    // =========================================================================
+    let audioCtx = null;
+    function playFeedbackTone(kind = 'stroke') {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (kind === 'stroke') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.exponentialRampToValueAtTime(940, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (kind === 'wordComplete') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(freq, now + i * 0.06);
+            g.gain.setValueAtTime(0.09, now + i * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.22);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + i * 0.06);
+            o.stop(now + i * 0.06 + 0.23);
+          });
+        } else if (kind === 'nudge') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(190, now + 0.1);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch (e) {}
+    }
+
+    function speakChineseWord(text, rate = 1.0) {
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-CN';
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. VECTOR GEOMETRY & BOUNDING-BOX RATIO MAPPING (0–340 LOGICAL SPACE)
+    // =========================================================================
+    function dist(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function polylineLength(pts) {
+      let sum = 0;
+      for (let i = 1; i < pts.length; i++) {
+        sum += dist(pts[i - 1], pts[i]);
+      }
+      return sum;
+    }
+
+    function getPointAtFraction(pts, t) {
+      if (!pts || pts.length === 0) return { x: 170, y: 170 };
+      if (pts.length === 1 || t <= 0) return pts[0];
+      if (t >= 1) return pts[pts.length - 1];
+
+      const total = polylineLength(pts);
+      const target = total * t;
+      let acc = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = dist(pts[i - 1], pts[i]);
+        if (acc + seg >= target && seg > 0) {
+          const r = (target - acc) / seg;
+          return {
+            x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * r,
+            y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * r
+          };
+        }
+        acc += seg;
+      }
+      return pts[pts.length - 1];
+    }
+
+    function computeArrowChar(stroke) {
+      if (!stroke || stroke.length < 2) return '→';
+      const p0 = stroke[0];
+      let p1 = stroke[1];
+      for (let i = 1; i < stroke.length; i++) {
+        if (dist(p0, stroke[i]) > 9) {
+          p1 = stroke[i];
+          break;
+        }
+      }
+      const deg = (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
+      if (deg >= -22.5 && deg < 22.5) return '→';
+      if (deg >= 22.5 && deg < 67.5) return '↘';
+      if (deg >= 67.5 && deg < 112.5) return '↓';
+      if (deg >= 112.5 && deg < 157.5) return '↙';
+      if (deg >= 157.5 || deg < -157.5) return '←';
+      if (deg >= -157.5 && deg < -112.5) return '↖';
+      if (deg >= -112.5 && deg < -67.5) return '↑';
+      return '↗';
+    }
+
+    function toCanvasCoords(pt, size) {
+      return { x: (pt.x / LOGICAL_SIZE) * size, y: (pt.y / LOGICAL_SIZE) * size };
+    }
+
+    function clientToLogical(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+      return {
+        x: Math.max(0, Math.min(LOGICAL_SIZE, ((clientX - rect.left) / w) * LOGICAL_SIZE)),
+        y: Math.max(0, Math.min(LOGICAL_SIZE, ((clientY - rect.top) / h) * LOGICAL_SIZE))
+      };
+    }
+
+    // =========================================================================
+    // 9. TIANZIGE CANVAS RENDERING ENGINE
+    // =========================================================================
+    function setCanvasStatus(text, tone = 'normal') {
+      canvasFeedbackText.textContent = text;
+      statusIndicatorBar.classList.remove('writing', 'warn');
+      if (tone === 'writing') statusIndicatorBar.classList.add('writing');
+      if (tone === 'warn') statusIndicatorBar.classList.add('warn');
+    }
+
+    function drawTianzigeBackground(targetCtx, size) {
+      const pad = 12;
+      targetCtx.save();
+
+      targetCtx.strokeStyle = 'rgba(148, 163, 184, 0.52)';
+      targetCtx.lineWidth = 1.5;
+      targetCtx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+
+      targetCtx.strokeStyle = 'rgba(148, 163, 184, 0.38)';
+      targetCtx.lineWidth = 1.2;
+      targetCtx.setLineDash([5, 5]);
+
+      targetCtx.beginPath();
+      targetCtx.moveTo(size / 2, pad);
+      targetCtx.lineTo(size / 2, size - pad);
+      targetCtx.moveTo(pad, size / 2);
+      targetCtx.lineTo(size - pad, size / 2);
+      targetCtx.moveTo(pad, pad);
+      targetCtx.lineTo(size - pad, size - pad);
+      targetCtx.moveTo(size - pad, pad);
+      targetCtx.lineTo(pad, size - pad);
+      targetCtx.stroke();
+
+      targetCtx.restore();
+    }
+
+    function drawSmoothPolyline(targetCtx, pts, size, color, lineWidth, fraction = 1) {
+      if (!pts || pts.length === 0) return;
+      targetCtx.save();
+      targetCtx.strokeStyle = color;
+      targetCtx.fillStyle = color;
+      targetCtx.lineWidth = lineWidth;
+      targetCtx.lineCap = 'round';
+      targetCtx.lineJoin = 'round';
+
+      if (pts.length === 1) {
+        const p = toCanvasCoords(pts[0], size);
+        targetCtx.beginPath();
+        targetCtx.arc(p.x, p.y, lineWidth / 2, 0, Math.PI * 2);
+        targetCtx.fill();
+        targetCtx.restore();
+        return;
+      }
+
+      targetCtx.beginPath();
+      const p0 = toCanvasCoords(pts[0], size);
+      targetCtx.moveTo(p0.x, p0.y);
+
+      if (fraction >= 1) {
+        for (let i = 1; i < pts.length; i++) {
+          const p = toCanvasCoords(pts[i], size);
+          targetCtx.lineTo(p.x, p.y);
+        }
+      } else {
+        const total = polylineLength(pts);
+        const target = total * Math.max(0, fraction);
+        let acc = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const seg = dist(pts[i - 1], pts[i]);
+          if (acc + seg <= target) {
+            const p = toCanvasCoords(pts[i], size);
+            targetCtx.lineTo(p.x, p.y);
+            acc += seg;
+          } else {
+            const r = seg > 0 ? (target - acc) / seg : 0;
+            const interp = {
+              x: pts[i - 1].x + (pts[i].x - pts[i - 1].x) * r,
+              y: pts[i - 1].y + (pts[i].y - pts[i - 1].y) * r
+            };
+            const p = toCanvasCoords(interp, size);
+            targetCtx.lineTo(p.x, p.y);
+            break;
+          }
+        }
+      }
+      targetCtx.stroke();
+      targetCtx.restore();
+    }
+
+    function drawRedArrowBadge(stroke, strokeNum, size, extraScale = 1) {
+      if (!stroke || stroke.length === 0) return;
+      const startPt = toCanvasCoords(stroke[0], size);
+      const arrow = computeArrowChar(stroke);
+      const label = `${strokeNum}${arrow}`;
+      const radius = Math.max(16, size * 0.052) * extraScale;
+
+      const cx = Math.max(radius + 6, Math.min(size - radius - 6, startPt.x));
+      const cy = Math.max(radius + 6, Math.min(size - radius - 6, startPt.y));
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(239, 68, 68, 0.35)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${Math.round(radius * 0.84)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, cx, cy + 0.5);
+      ctx.restore();
+    }
+
+    function renderCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const size = rect.width > 0 ? rect.width : LOGICAL_SIZE;
+      const dpr = Math.min(3, window.devicePixelRatio || 1);
+
+      if (canvas.width !== Math.round(size * dpr) || canvas.height !== Math.round(size * dpr)) {
+        canvas.width = Math.round(size * dpr);
+        canvas.height = Math.round(size * dpr);
+      }
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, size, size);
+
+      drawTianzigeBackground(ctx, size);
+
+      const plan = charStrokePlans[activeCharIdx];
+      if (!plan || !plan.medians || plan.medians.length === 0) {
+        ctx.restore();
+        return;
+      }
+
+      const medians = plan.medians;
+      const guideWidth = Math.max(18, size * 0.062);
+
+      // 1. Gray shadow outlines for all strokes
+      medians.forEach((strokePts) => {
+        drawSmoothPolyline(ctx, strokePts, size, '#CBD5E1', guideWidth, 1);
+      });
+
+      if (isAnimating) {
+        medians.forEach((strokePts, idx) => {
+          if (idx < animStrokeIdx) {
+            drawSmoothPolyline(ctx, strokePts, size, '#1E293B', guideWidth, 1);
+          } else if (idx === animStrokeIdx) {
+            drawSmoothPolyline(ctx, strokePts, size, '#F5B82E', guideWidth, animProgress);
+            const brushPt = toCanvasCoords(getPointAtFraction(strokePts, animProgress), size);
+            ctx.save();
+            ctx.fillStyle = '#D97706';
+            ctx.beginPath();
+            ctx.arc(brushPt.x, brushPt.y, guideWidth * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            drawRedArrowBadge(strokePts, idx + 1, size, 1);
+          }
+        });
+      } else if (isFreeTraceMode) {
+        // Free Trace Mode: Show all yellow guides + draw all user strokes immediately
+        medians.forEach((strokePts) => {
+          drawSmoothPolyline(ctx, strokePts, size, 'rgba(245, 184, 46, 0.55)', guideWidth, 1);
+        });
+        currentCharUserStrokes.forEach((uStroke) => {
+          drawSmoothPolyline(ctx, uStroke, size, '#1E293B', guideWidth * 0.85, 1);
+        });
+        if (liveTrail.length > 0) {
+          drawSmoothPolyline(ctx, liveTrail, size, '#16A34A', guideWidth * 0.85, 1);
+        }
+      } else {
+        // Guided Stroke-Order Mode
+        const doneCount = currentCharCompleted ? medians.length : currentStrokeIdx;
+        const doneColor = currentCharCompleted ? '#15803D' : '#1E293B';
+        for (let i = 0; i < doneCount; i++) {
+          drawSmoothPolyline(ctx, medians[i], size, doneColor, guideWidth, 1);
+        }
+
+        if (!currentCharCompleted && currentStrokeIdx < medians.length) {
+          const targetStroke = medians[currentStrokeIdx];
+          const isHintFlashing = hintFlashTimer > 0;
+          const activeYellowWidth = isHintFlashing ? guideWidth * 1.18 : guideWidth;
+
+          // Active yellow guide stroke (#F5B82E)
+          drawSmoothPolyline(ctx, targetStroke, size, '#F5B82E', activeYellowWidth, 1);
+
+          // Moving white dot along the yellow guide when idle
+          if (!isDrawing && targetStroke.length > 1) {
+            const dotPt = toCanvasCoords(getPointAtFraction(targetStroke, pulsePhase), size);
+            ctx.save();
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            ctx.beginPath();
+            ctx.arc(dotPt.x, dotPt.y, size * 0.015, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Real-time green user ink trail
+          if (liveTrail.length > 0) {
+            drawSmoothPolyline(ctx, liveTrail, size, '#16A34A', guideWidth * 0.85, 1);
+          }
+
+          // Red numbered directional arrow badge on top
+          drawRedArrowBadge(targetStroke, currentStrokeIdx + 1, size, isHintFlashing ? 1.15 : 1);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function startRenderLoop() {
+      function loop() {
+        if (currentNavTab === 'practice' && !isAnimating && !currentCharCompleted && !isDrawing && !isFreeTraceMode) {
+          pulsePhase = (pulsePhase + 0.016) % 1;
+          if (hintFlashTimer > 0) hintFlashTimer--;
+          renderCanvas();
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    // =========================================================================
+    // 10. ZERO DEAD-ZONE MULTI-INPUT HANDLER (POINTER + TOUCH + MOUSE)
+    //     - Immediately begins drawing on ANY touch inside the canvas!
+    //     - Never calls setPointerCapture before isDrawing = true.
+    // =========================================================================
+    function beginDrawAt(logicalPt, channel, pointerId = null) {
+      if (isAnimating || currentCharCompleted || isDrawing) return;
+      const plan = charStrokePlans[activeCharIdx];
+      if (!plan || !plan.medians || plan.medians.length === 0) return;
+
+      isDrawing = true;
+      activeInputChannel = channel;
+      activePointerId = pointerId;
+      liveTrail = [logicalPt];
+      canvasCard.classList.add('active-ink');
+      setCanvasStatus('Sedang menulis...', 'writing');
+      renderCanvas();
+    }
+
+    function moveDrawAt(logicalPt, channel, pointerId = null) {
+      if (!isDrawing || activeInputChannel !== channel) return;
+      if (channel === 'pointer' && activePointerId !== null && pointerId !== activePointerId) return;
+      liveTrail.push(logicalPt);
+      renderCanvas();
+    }
+
+    function endDraw(channel, pointerId = null) {
+      if (!isDrawing || activeInputChannel !== channel) return;
+      if (channel === 'pointer' && activePointerId !== null && pointerId !== activePointerId) return;
+
+      isDrawing = false;
+      activeInputChannel = null;
+      activePointerId = null;
+      canvasCard.classList.remove('active-ink');
+
+      const completedTrail = [...liveTrail];
+      liveTrail = [];
+
+      if (isFreeTraceMode) {
+        if (completedTrail.length >= 1) {
+          currentCharUserStrokes.push(completedTrail);
+          playFeedbackTone('stroke');
+        }
+        setCanvasStatus(`Mode Bebas · ${currentCharUserStrokes.length} goresan tertulis`, 'normal');
+        renderCanvas();
+        return;
+      }
+
+      const plan = charStrokePlans[activeCharIdx];
+      const targetStroke = plan.medians[currentStrokeIdx];
+      const result = gradeDrawnStroke(completedTrail, targetStroke);
+
+      if (result.valid) {
+        currentCharUserStrokes.push(completedTrail);
+        currentCharStrokeAccuracies.push(result.score);
+        currentStrokeIdx++;
+
+        if (currentStrokeIdx >= plan.medians.length) {
+          handleCharacterFinished();
+        } else {
+          playFeedbackTone('stroke');
+          updatePracticeStatusUI();
+          renderCanvas();
+        }
+      } else {
+        wrongAttemptsInChar++;
+        playFeedbackTone('nudge');
+        setCanvasStatus(result.hint, 'warn');
+        renderCanvas();
+      }
+    }
+
+    // 1) Pointer Events (Primary for Apple Pencil & modern Safari)
+    canvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (isDrawing) return;
+      beginDrawAt(clientToLogical(e.clientX, e.clientY), 'pointer', e.pointerId);
+      try {
+        if (isDrawing && canvas.setPointerCapture && e.pointerId !== undefined) {
+          canvas.setPointerCapture(e.pointerId);
+        }
+      } catch (err) {}
+    }, { passive: false });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || activeInputChannel !== 'pointer') return;
+      e.preventDefault();
+      moveDrawAt(clientToLogical(e.clientX, e.clientY), 'pointer', e.pointerId);
+    }, { passive: false });
+
+    canvas.addEventListener('pointerup', (e) => {
+      e.preventDefault();
+      try {
+        if (canvas.releasePointerCapture && e.pointerId !== undefined) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch (err) {}
+      endDraw('pointer', e.pointerId);
+    }, { passive: false });
+
+    canvas.addEventListener('pointercancel', (e) => {
+      try {
+        if (canvas.releasePointerCapture && e.pointerId !== undefined) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      } catch (err) {}
+      endDraw('pointer', e.pointerId);
+    }, { passive: false });
+
+    // 2) Touch Events Fallback (For iPadOS WebViews that suppress PointerEvents)
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (isDrawing) return;
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      beginDrawAt(clientToLogical(t.clientX, t.clientY), 'touch');
+    }, { passive: false });
+
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isDrawing || activeInputChannel !== 'touch') return;
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      moveDrawAt(clientToLogical(t.clientX, t.clientY), 'touch');
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      endDraw('touch');
+    }, { passive: false });
+
+    canvas.addEventListener('touchcancel', (e) => {
+      e.preventDefault();
+      endDraw('touch');
+    }, { passive: false });
+
+    // 3) Mouse Events Fallback (Desktop / Trackpad)
+    canvas.addEventListener('mousedown', (e) => {
+      if (isDrawing) return;
+      beginDrawAt(clientToLogical(e.clientX, e.clientY), 'mouse');
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDrawing || activeInputChannel !== 'mouse') return;
+      moveDrawAt(clientToLogical(e.clientX, e.clientY), 'mouse');
+    });
+
+    window.addEventListener('mouseup', () => {
+      if (activeInputChannel === 'mouse') endDraw('mouse');
+    });
+
+    // =========================================================================
+    // 11. FRIENDLY TOUCH-TOLERANT STROKE GRADING & AUTO-GRADING MODAL
+    // =========================================================================
+    function gradeDrawnStroke(trail, targetStroke) {
+      if (!trail || trail.length === 0 || !targetStroke || targetStroke.length === 0) {
+        return { valid: false, hint: 'Goreskan mengikuti garis kuning dari titik merah' };
+      }
+
+      const startTarget = targetStroke[0];
+      const endTarget = targetStroke[targetStroke.length - 1];
+      const strokeLen = polylineLength(targetStroke);
+      const startDist = dist(trail[0], startTarget);
+
+      // Short dot strokes (点)
+      if (strokeLen < 24) {
+        if (startDist > 92) {
+          return { valid: false, hint: `Mulai titik dari lingkaran merah ${currentStrokeIdx + 1}` };
+        }
+        const score = Math.max(82, Math.min(100, Math.round(100 - (startDist / 92) * 16)));
+        return { valid: true, score };
+      }
+
+      if (trail.length < 2) {
+        return { valid: false, hint: 'Tarik garis mengikuti panah kuning sampai ujung' };
+      }
+
+      if (startDist > 95) {
+        const arrow = computeArrowChar(targetStroke);
+        return { valid: false, hint: `Mulai tarikan dari titik merah ${currentStrokeIdx + 1}${arrow}` };
+      }
+
+      const endDist = dist(trail[trail.length - 1], endTarget);
+      if (endDist > 105) {
+        return { valid: false, hint: 'Tarik garis kuning sampai ke ujung goresan' };
+      }
+
+      const userVecX = trail[trail.length - 1].x - trail[0].x;
+      const userVecY = trail[trail.length - 1].y - trail[0].y;
+      const targetVecX = endTarget.x - startTarget.x;
+      const targetVecY = endTarget.y - startTarget.y;
+      const magU = Math.hypot(userVecX, userVecY);
+      const magT = Math.hypot(targetVecX, targetVecY);
+
+      if (magU > 14 && magT > 14) {
+        const cosSim = (userVecX * targetVecX + userVecY * targetVecY) / (magU * magT);
+        if (cosSim < 0.05) {
+          return { valid: false, hint: 'Arah tarikan terbalik — ikuti panah merah' };
+        }
+      }
+
+      const midExpected = getPointAtFraction(targetStroke, 0.5);
+      let midMin = Infinity;
+      for (const pt of trail) {
+        const d = dist(pt, midExpected);
+        if (d < midMin) midMin = d;
+      }
+
+      const weightedErr = startDist * 0.3 + endDist * 0.35 + midMin * 0.35;
+      const score = Math.max(74, Math.min(100, Math.round(100 - (weightedErr / 95) * 24)));
+      return { valid: true, score };
+    }
+
+    function createCompositeWordThumbnail(allCharDrawings) {
+      const count = Math.max(1, allCharDrawings.length);
+      const cellSize = 104;
+      const width = cellSize * count;
+      const height = cellSize;
+
+      const off = document.createElement('canvas');
+      off.width = width;
+      off.height = height;
+      const oCtx = off.getContext('2d');
+
+      oCtx.fillStyle = '#FFFFFF';
+      oCtx.fillRect(0, 0, width, height);
+
+      allCharDrawings.forEach((strokesForChar, cIdx) => {
+        const offsetX = cIdx * cellSize;
+        oCtx.save();
+        oCtx.translate(offsetX, 0);
+
+        oCtx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        oCtx.lineWidth = 1;
+        oCtx.setLineDash([3, 3]);
+        oCtx.strokeRect(4, 4, cellSize - 8, cellSize - 8);
+        oCtx.beginPath();
+        oCtx.moveTo(cellSize / 2, 4);
+        oCtx.lineTo(cellSize / 2, cellSize - 4);
+        oCtx.moveTo(4, cellSize / 2);
+        oCtx.lineTo(cellSize - 4, cellSize / 2);
+        oCtx.stroke();
+        oCtx.setLineDash([]);
+
+        const thickness = Math.max(6, cellSize * 0.062);
+        (strokesForChar || []).forEach((pts) => {
+          drawSmoothPolyline(oCtx, pts, cellSize, '#1E293B', thickness, 1);
+        });
+
+        oCtx.restore();
+      });
+
+      return off.toDataURL('image/png');
+    }
+
+    function handleCharacterFinished() {
+      currentCharCompleted = true;
+      playFeedbackTone('stroke');
+
+      let charFinalScore = 90;
+      if (isFreeTraceMode) {
+        const targetCount = charStrokePlans[activeCharIdx].medians.length;
+        const drawnCount = Math.max(1, currentCharUserStrokes.length);
+        const diff = Math.abs(targetCount - drawnCount);
+        charFinalScore = Math.max(76, Math.min(98, 96 - diff * 4));
+      } else {
+        const avgAcc =
+          currentCharStrokeAccuracies.length > 0
+            ? currentCharStrokeAccuracies.reduce((a, b) => a + b, 0) / currentCharStrokeAccuracies.length
+            : 88;
+        const penalty = Math.min(20, wrongAttemptsInChar * 4);
+        charFinalScore = Math.max(62, Math.min(100, Math.round(avgAcc - penalty)));
+      }
+
+      charUserDrawings[activeCharIdx] = [...currentCharUserStrokes];
+      charScores[activeCharIdx] = charFinalScore;
+
+      renderMultiCharTabs();
+      updatePracticeStatusUI();
+      renderCanvas();
+
+      const nextUnfinishedIdx = charScores.findIndex((s) => s === null);
+      if (nextUnfinishedIdx !== -1) {
+        setCanvasStatus(`Karakter '${activeWord.chars[activeCharIdx]}' selesai (${charFinalScore}/100)! Lanjut karakter berikutnya...`, 'writing');
+        setTimeout(() => {
+          selectCharacterWithinWord(nextUnfinishedIdx);
+        }, 420);
+      } else {
+        openAutoGradeModal();
+      }
+    }
+
+    function openAutoGradeModal() {
+      playFeedbackTone('wordComplete');
+      speakChineseWord(activeWord.hanzi, 1.0);
+
+      const totalScore = Math.round(
+        charScores.reduce((sum, s) => sum + (s || 86), 0) / Math.max(1, charScores.length)
+      );
+
+      let grade = 'S';
+      let stars = '⭐⭐⭐⭐⭐';
+      let evalNote = `Sempurna! Urutan & proporsi goresan '${activeWord.hanzi}' sangat presisi sesuai kaidah Bǐshùn HSK 1.`;
+      if (totalScore < 92 && totalScore >= 82) {
+        grade = 'A';
+        stars = '⭐⭐⭐⭐';
+        evalNote = `Sangat baik! Karakter '${activeWord.hanzi}' ditulis dengan urutan yang benar dan rapi.`;
+      } else if (totalScore < 82 && totalScore >= 70) {
+        grade = 'B';
+        stars = '⭐⭐⭐';
+        evalNote = `Cukup baik! Perhatikan titik awal lingkaran merah agar tarikan garis lebih stabil.`;
+      } else if (totalScore < 70) {
+        grade = 'C';
+        stars = '⭐⭐';
+        evalNote = `Selesai dengan beberapa koreksi. Gunakan tombol 'Lihat Urutan' untuk melihat alur goresan.`;
+      }
+
+      const compositeThumb = createCompositeWordThumbnail(charUserDrawings);
+      const now = new Date();
+      const timestamp =
+        now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) +
+        ', ' +
+        now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      pendingEvaluationRecord = {
+        id: Date.now(),
+        num: activeWord.num,
+        scheduleTag: activeWord.scheduleTag,
+        hanzi: activeWord.hanzi,
+        pinyin: activeWord.pinyin,
+        pos: activeWord.pos,
+        english: activeWord.english,
+        indo: activeWord.indo,
+        score: totalScore,
+        grade,
+        attempts: 1 + wrongAttemptsInChar,
+        evalNote,
+        thumbnail: compositeThumb,
+        timestamp
+      };
+
+      modalWeekTag.textContent = `HSK 1 · ${activeWord.scheduleTag}`;
+      modalScoreNum.textContent = totalScore;
+      modalStars.textContent = stars;
+      modalPredikatBadge.textContent = `Predikat ${grade}`;
+      modalWordLabel.textContent = `#${activeWord.num} ${activeWord.hanzi} (${activeWord.pinyin})`;
+      modalUserDrawingImg.src = compositeThumb;
+      modalRefHanzi.textContent = activeWord.hanzi;
+      modalFeedbackText.textContent = evalNote;
+
+      autoGradeModalOverlay.classList.remove('hidden');
+    }
+
+    function closeAutoGradeModal() {
+      autoGradeModalOverlay.classList.add('hidden');
+    }
+
+    function savePendingRecordAndAdvance() {
+      if (pendingEvaluationRecord) {
+        const rec = pendingEvaluationRecord;
+        const prevBest = masteredMap[rec.num] || 0;
+        if (rec.score > prevBest) {
+          masteredMap[rec.num] = rec.score;
+        }
+        recapHistory.unshift(rec);
+        savePersistedState();
+        pendingEvaluationRecord = null;
+      }
+
+      closeAutoGradeModal();
+      updateWeekMasteryStats();
+
+      if (filteredWords.length > 0) {
+        currentWordIdx = (currentWordIdx + 1) % filteredWords.length;
+        loadWordForPractice(filteredWords[currentWordIdx]);
+      }
+    }
+
+    // =========================================================================
+    // 12. CURRICULUM FILTERING & UI UPDATES
+    // =========================================================================
+    function getActiveWeekObj() {
+      return HSK1_WEEKS.find((w) => w.id === currentWeekId) || HSK1_WEEKS[0];
+    }
+
+    function renderWeekSelectorBar() {
+      weekSelectorBar.innerHTML = '';
+      HSK1_WEEKS.forEach((wk) => {
+        const isSelected = wk.id === currentWeekId;
+        const wkWords = HSK1_WORDS.filter((w) => w.num >= wk.startNum && w.num <= wk.endNum);
+        const wkMastered = wkWords.filter((w) => masteredMap[w.num] !== undefined).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `week-btn ${isSelected ? 'active' : ''}`;
+        btn.innerHTML = `
+          <span>${wk.shortLabel}</span>
+          <span class="week-btn-stat tabular-nums">${wkMastered}/${wkWords.length}</span>
+        `;
+        btn.addEventListener('click', () => {
+          currentWeekId = wk.id;
+          currentSubBlock = 'ALL';
+          searchQuery = '';
+          wordSearchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          onCurriculumFilterChanged(true);
+        });
+        weekSelectorBar.appendChild(btn);
+      });
+    }
+
+    function renderDaySubBlockPills() {
+      const wk = getActiveWeekObj();
+      dayPillsContainer.innerHTML = '';
+
+      const allPill = document.createElement('button');
+      allPill.type = 'button';
+      allPill.textContent = wk.id === 'ALL' ? 'Semua (300 Kata)' : `Semua ${wk.shortLabel} (50 Kata)`;
+      allPill.className = `day-pill ${currentSubBlock === 'ALL' ? 'active' : ''}`;
+      allPill.addEventListener('click', () => {
+        currentSubBlock = 'ALL';
+        onCurriculumFilterChanged(true);
+      });
+      dayPillsContainer.appendChild(allPill);
+
+      if (wk.id === 'ALL') {
+        for (let b = 0; b < 6; b++) {
+          const s = b * 50 + 1;
+          const e = (b + 1) * 50;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `M${b + 1}: #${s}–${e}`;
+          btn.className = `day-pill tabular-nums ${currentSubBlock === String(b) ? 'active' : ''}`;
+          btn.addEventListener('click', () => {
+            currentSubBlock = String(b);
+            onCurriculumFilterChanged(true);
+          });
+          dayPillsContainer.appendChild(btn);
+        }
+      } else {
+        for (let d = 0; d < 5; d++) {
+          const s = wk.startNum + d * 10;
+          const e = s + 9;
+          const absDay = wk.dayStartOffset + d;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = `Hari ${absDay} (#${s}–${e})`;
+          btn.className = `day-pill tabular-nums ${currentSubBlock === String(d) ? 'active' : ''}`;
+          btn.addEventListener('click', () => {
+            currentSubBlock = String(d);
+            onCurriculumFilterChanged(true);
+          });
+          dayPillsContainer.appendChild(btn);
+        }
+      }
+    }
+
+    function renderGrammarSummaryCard() {
+      const wk = getActiveWeekObj();
+      grammarCardTitle.textContent =
+        wk.id === 'ALL'
+          ? '📖 Pola Kalimat Inti HSK 1 (300 Kata · 6 Minggu)'
+          : `📖 Tata Bahasa & Pola Inti ${wk.shortLabel}`;
+      grammarCardRange.textContent = wk.rangeText;
+      grammarCardFocus.textContent = wk.focus;
+
+      grammarExamplesRow.innerHTML = '';
+      wk.examples.forEach((ex) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'example-chip';
+        chip.innerHTML = `
+          <span>🔊</span>
+          <span class="hanzi-font" style="font-weight:800;font-size:13px;">${ex.hanzi}</span>
+          <span style="color:var(--text-muted);">(${ex.pinyin} · ${ex.meaning})</span>
+        `;
+        chip.addEventListener('click', () => speakChineseWord(ex.hanzi, 0.95));
+        grammarExamplesRow.appendChild(chip);
+      });
+    }
+
+    function updateWeekMasteryStats() {
+      const wk = getActiveWeekObj();
+      const wkWords = HSK1_WORDS.filter((w) => w.num >= wk.startNum && w.num <= wk.endNum);
+      const wkMastered = wkWords.filter((w) => masteredMap[w.num] !== undefined).length;
+      weekBadgeTitle.textContent = wk.fullTitle;
+      weekMasteryStats.textContent = `${wkMastered} / ${wkWords.length} dikuasai`;
+      renderWeekSelectorBar();
+    }
+
+    function applyCurriculumFilters() {
+      const wk = getActiveWeekObj();
+      let list = HSK1_WORDS.filter((w) => w.num >= wk.startNum && w.num <= wk.endNum);
+
+      if (currentSubBlock !== 'ALL') {
+        const bIdx = parseInt(currentSubBlock, 10);
+        if (wk.id === 'ALL') {
+          list = list.slice(bIdx * 50, (bIdx + 1) * 50);
+        } else {
+          list = list.slice(bIdx * 10, (bIdx + 1) * 10);
+        }
+      }
+
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.trim().toLowerCase();
+        list = list.filter(
+          (w) =>
+            w.hanzi.includes(q) ||
+            w.pinyin.toLowerCase().includes(q) ||
+            w.english.toLowerCase().includes(q) ||
+            w.indo.toLowerCase().includes(q) ||
+            String(w.num) === q ||
+            `#${w.num}` === q
+        );
+      }
+
+      filteredWords = list;
+    }
+
+    function onCurriculumFilterChanged(resetWordIndex = true) {
+      updateWeekMasteryStats();
+      renderDaySubBlockPills();
+      renderGrammarSummaryCard();
+      applyCurriculumFilters();
+
+      if (resetWordIndex) {
+        currentWordIdx = 0;
+      } else if (currentWordIdx >= filteredWords.length) {
+        currentWordIdx = Math.max(0, filteredWords.length - 1);
+      }
+
+      if (currentNavTab === 'vocab') {
+        renderVocabTable();
+      }
+
+      if (filteredWords.length > 0) {
+        loadWordForPractice(filteredWords[currentWordIdx]);
+      }
+    }
+
+    function loadWordForPractice(wordObj) {
+      if (!wordObj) return;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      isAnimating = false;
+      isDrawing = false;
+      activeInputChannel = null;
+      activePointerId = null;
+      liveTrail = [];
+
+      activeWord = wordObj;
+      activeCharIdx = 0;
+
+      wordCardHanzi.textContent = wordObj.hanzi;
+      wordCardIndex.textContent = `#${wordObj.num} · ${wordObj.scheduleTag}`;
+      wordCardPinyin.textContent = wordObj.pinyin;
+      wordCardPos.textContent = wordObj.pos;
+      wordCardMeaning.innerHTML = `${wordObj.english} · <strong>${wordObj.indo}</strong>`;
+
+      if (masteredMap[wordObj.num] !== undefined) {
+        wordMasteredPill.textContent = `✓ Skor Terbaik: ${masteredMap[wordObj.num]}`;
+        wordMasteredPill.classList.remove('hidden');
+      } else {
+        wordMasteredPill.classList.add('hidden');
+      }
+
+      charStrokePlans = wordObj.chars.map((ch) => getStrokePlanForChar(ch));
+      charUserDrawings = wordObj.chars.map(() => []);
+      charScores = wordObj.chars.map(() => null);
+
+      selectCharacterWithinWord(0);
+    }
+
+    function selectCharacterWithinWord(cIdx) {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      isAnimating = false;
+      isDrawing = false;
+      activeInputChannel = null;
+      activePointerId = null;
+      liveTrail = [];
+
+      activeCharIdx = cIdx;
+      currentStrokeIdx = 0;
+      currentCharCompleted = false;
+      currentCharUserStrokes = [];
+      currentCharStrokeAccuracies = [];
+      wrongAttemptsInChar = 0;
+
+      renderMultiCharTabs();
+      updatePracticeStatusUI();
+      renderCanvas();
+    }
+
+    function renderMultiCharTabs() {
+      multiCharTabs.innerHTML = '';
+      if (!activeWord) return;
+
+      activeWord.chars.forEach((ch, idx) => {
+        const isCurrent = idx === activeCharIdx;
+        const isDone = charScores[idx] !== null;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `char-tab-btn ${isCurrent ? 'active' : isDone ? 'done' : ''}`;
+        btn.innerHTML = `
+          <span style="font-size:10px;opacity:0.8;">${idx + 1}:</span>
+          <span class="hanzi-font" style="font-size:14px;">${ch}</span>
+          ${isDone ? '<span style="font-size:10px;">✓</span>' : ''}
+        `;
+        btn.addEventListener('click', () => selectCharacterWithinWord(idx));
+        multiCharTabs.appendChild(btn);
+      });
+    }
+
+    function updatePracticeStatusUI() {
+      const plan = charStrokePlans[activeCharIdx];
+      if (!plan) return;
+      const totalStrokes = plan.medians.length;
+
+      charStrokeSourcePill.textContent = plan.isFallback ? 'Panduan Otomatis' : 'Vektor Presisi';
+
+      if (isFreeTraceMode) {
+        strokeStatusPill.textContent = `Mode Bebas (${totalStrokes} goresan)`;
+        strokeStatusPill.className = 'hud-pill';
+        setCanvasStatus('Siap menulis · Sentuh / Apple Pencil aktif (Mode Bebas)', 'normal');
+        return;
+      }
+
+      if (currentCharCompleted) {
+        strokeStatusPill.textContent = `Selesai (${totalStrokes}/${totalStrokes})`;
+        strokeStatusPill.className = 'hud-pill done tabular-nums';
+      } else {
+        const targetStroke = plan.medians[currentStrokeIdx];
+        const arrow = computeArrowChar(targetStroke);
+        strokeStatusPill.textContent = `Goresan ${currentStrokeIdx + 1} / ${totalStrokes}`;
+        strokeStatusPill.className = 'hud-pill tabular-nums';
+        setCanvasStatus(`Siap menulis · Sentuh titik merah ${currentStrokeIdx + 1}${arrow}`, 'normal');
+      }
+    }
+
+    function playStrokeAnimation() {
+      const plan = charStrokePlans[activeCharIdx];
+      if (isAnimating || !plan || plan.medians.length === 0) return;
+
+      isAnimating = true;
+      isDrawing = false;
+      activeInputChannel = null;
+      activePointerId = null;
+      liveTrail = [];
+      animStrokeIdx = 0;
+      animProgress = 0;
+
+      setCanvasStatus(`Memutar urutan goresan '${plan.char}'...`, 'writing');
+
+      let lastTime = performance.now();
+      function step(now) {
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        const len = polylineLength(plan.medians[animStrokeIdx]);
+        const dur = Math.max(0.35, Math.min(0.7, len / 300));
+        animProgress += dt / dur;
+
+        if (animProgress >= 1) {
+          animStrokeIdx++;
+          animProgress = 0;
+          if (animStrokeIdx >= plan.medians.length) {
+            isAnimating = false;
+            updatePracticeStatusUI();
+            renderCanvas();
+            return;
+          }
+        }
+        renderCanvas();
+        animFrameId = requestAnimationFrame(step);
+      }
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    // =========================================================================
+    // 13. TAB 2: VOCABULARY TABLE & TAB 3: SHEET RECAP
+    // =========================================================================
+    function renderVocabTable() {
+      const wk = getActiveWeekObj();
+      vocabTableHeading.textContent = `Kurikulum Lengkap HSK 1 — ${wk.fullTitle}`;
+      vocabFilteredCount.textContent = `Menampilkan ${filteredWords.length} dari 300 kata`;
+
+      if (filteredWords.length === 0) {
+        vocabTableBody.innerHTML = `
+          <tr>
+            <td colspan="8" style="padding:32px;text-align:center;color:var(--text-muted);">
+              Tidak ditemukan kosakata HSK 1 yang cocok dengan filter Anda.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filteredWords.forEach((word, idx) => {
+        const bestScore = masteredMap[word.num];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="text-align:center;font-weight:700;color:var(--text-soft);" class="tabular-nums">${word.num}</td>
+          <td class="hanzi-font" style="font-size:20px;font-weight:700;">${word.hanzi}</td>
+          <td style="font-weight:800;">${word.pinyin}</td>
+          <td><span class="word-pos">${word.pos}</span></td>
+          <td>
+            <div style="font-weight:600;">${word.english}</div>
+            <div style="font-size:11px;color:var(--primary-dark);font-weight:600;">${word.indo}</div>
+          </td>
+          <td style="white-space:nowrap;"><span class="grammar-range">${word.scheduleTag}</span></td>
+          <td style="text-align:center;">
+            ${
+              bestScore !== undefined
+                ? `<span class="word-best-pill tabular-nums">✓ ${bestScore}</span>`
+                : `<span style="font-size:11px;color:var(--text-soft);">Belum</span>`
+            }
+          </td>
+          <td style="text-align:right;">
+            <button type="button" data-idx="${idx}" class="practice-word-trigger action-btn green" style="padding:6px 11px;min-height:32px;">
+              ✍️ Latih
+            </button>
+          </td>
+        `;
+        frag.appendChild(tr);
+      });
+
+      vocabTableBody.innerHTML = '';
+      vocabTableBody.appendChild(frag);
+
+      vocabTableBody.querySelectorAll('.practice-word-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentWordIdx = parseInt(btn.getAttribute('data-idx'), 10);
+          switchMainTab('practice');
+          loadWordForPractice(filteredWords[currentWordIdx]);
+        });
+      });
+    }
+
+    function showSheetNotification(msg, type = 'success', withConfirm = false) {
+      sheetToastBanner.classList.remove('hidden', 'danger');
+      if (type === 'danger') sheetToastBanner.classList.add('danger');
+      sheetToastText.textContent = msg;
+
+      if (withConfirm) {
+        sheetConfirmGroup.classList.remove('hidden');
+      } else {
+        sheetConfirmGroup.classList.add('hidden');
+        setTimeout(() => sheetToastBanner.classList.add('hidden'), 3200);
+      }
+    }
+
+    function renderSheetRecapTable() {
+      const totalEntries = recapHistory.length;
+      const uniqueMasteredCount = Object.keys(masteredMap).length;
+
+      kpiUniqueMastered.textContent = `${uniqueMasteredCount} / 300`;
+      kpiTotalPracticed.textContent = totalEntries;
+
+      if (totalEntries === 0) {
+        kpiAvgScore.textContent = '-';
+        kpiMaxScore.textContent = '-';
+        sheetRecapTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" style="padding:36px 16px;text-align:center;">
+              <p style="margin:0;font-weight:800;font-size:14px;">Belum ada riwayat tulisan HSK 1 di Sheet Rekap.</p>
+              <p style="margin:6px 0 0 0;font-size:12px;color:var(--text-muted);">
+                Selesaikan menulis kata di tab <strong>✍️ Latihan Menulis</strong> lalu tekan <strong>Simpan ke Sheet & Next →</strong>.
+              </p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const scores = recapHistory.map((r) => r.score);
+      const avg = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+      const max = Math.max(...scores);
+
+      kpiAvgScore.textContent = `${avg}/100`;
+      kpiMaxScore.textContent = `${max}/100`;
+
+      sheetRecapTableBody.innerHTML = '';
+      recapHistory.forEach((rec, idx) => {
+        const rowNumber = totalEntries - idx;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="text-align:center;font-weight:700;color:var(--text-soft);" class="tabular-nums">${rowNumber}</td>
+          <td style="white-space:nowrap;"><span class="word-pos">${rec.scheduleTag || ''}</span></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="hanzi-font" style="font-size:20px;font-weight:700;">${rec.hanzi}</span>
+              <div>
+                <div style="font-weight:800;">#${rec.num} ${rec.pinyin}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${rec.english} · ${rec.indo || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td style="text-align:center;">
+            <div style="display:inline-flex;align-items:center;justify-content:center;height:46px;padding:3px 6px;border:1px solid var(--border-light);border-radius:10px;background:#fff;">
+              <img src="${rec.thumbnail}" alt="${rec.hanzi}" style="height:38px;width:auto;object-fit:contain;" />
+            </div>
+          </td>
+          <td>
+            <div style="font-weight:900;" class="tabular-nums">${rec.score} / 100</div>
+            <span class="word-best-pill">Predikat ${rec.grade}</span>
+          </td>
+          <td style="max-width:210px;color:var(--text-muted);line-height:1.35;">${rec.evalNote}</td>
+          <td style="text-align:right;font-size:11px;color:var(--text-soft);white-space:nowrap;" class="tabular-nums">${rec.timestamp}</td>
+        `;
+        sheetRecapTableBody.appendChild(tr);
+      });
+    }
+
+    exportCsvBtn.addEventListener('click', () => {
+      if (recapHistory.length === 0) {
+        showSheetNotification('Belum ada data tulisan HSK 1 untuk diekspor ke CSV.', 'danger');
+        return;
+      }
+
+      const headers = ['No', 'Nomor_HSK1', 'Jadwal', 'Hanzi', 'Pinyin', 'Kelas_Kata', 'Arti_Inggris', 'Arti_Indonesia', 'Skor', 'Predikat', 'Evaluasi', 'Waktu'];
+      const rows = recapHistory.map((rec, idx) => [
+        recapHistory.length - idx,
+        rec.num,
+        `"${rec.scheduleTag || ''}"`,
+        `"${rec.hanzi}"`,
+        `"${rec.pinyin}"`,
+        `"${rec.pos}"`,
+        `"${(rec.english || '').replace(/"/g, '""')}"`,
+        `"${(rec.indo || '').replace(/"/g, '""')}"`,
+        rec.score,
+        `"Predikat ${rec.grade}"`,
+        `"${(rec.evalNote || '').replace(/"/g, '""')}"`,
+        `"${rec.timestamp}"`
+      ]);
+
+      const csvString = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+      const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `HSK1_300Kata_Sheet_Nilai_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showSheetNotification('File CSV (UTF-8 BOM) berhasil diunduh!');
+    });
+
+    copySummaryBtn.addEventListener('click', () => {
+      if (recapHistory.length === 0) {
+        showSheetNotification('Belum ada data nilai untuk disalin.', 'danger');
+        return;
+      }
+      const avg = Math.round(recapHistory.reduce((a, b) => a + b.score, 0) / recapHistory.length);
+      const lines = [
+        `📊 REKAP LATIHAN MENULIS HANZI — KURIKULUM HSK 1 (300 KATA)`,
+        `Progres Dikuasai: ${Object.keys(masteredMap).length}/300 kata | Total Latihan: ${recapHistory.length} | Rata-rata Skor: ${avg}/100`,
+        `--------------------------------------------------`,
+        ...recapHistory.map(
+          (r, i) =>
+            `${recapHistory.length - i}. [#${r.num} · ${r.scheduleTag || ''}] ${r.hanzi} (${r.pinyin}) — Skor: ${r.score}/100 (Predikat ${r.grade}) | ${r.timestamp}`
+        )
+      ];
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showSheetNotification('Laporan nilai HSK 1 berhasil disalin ke clipboard!');
+      } catch (e) {
+        showSheetNotification('Gagal menyalin otomatis. Gunakan tombol Download Sheet (.CSV).', 'danger');
+      }
+      document.body.removeChild(ta);
+    });
+
+    resetSheetBtn.addEventListener('click', () => {
+      if (recapHistory.length === 0) {
+        showSheetNotification('Riwayat Sheet sudah kosong.', 'danger');
+        return;
+      }
+      showSheetNotification('Hapus semua riwayat tulisan dan skor HSK 1?', 'danger', true);
+    });
+
+    confirmResetYesBtn.addEventListener('click', () => {
+      recapHistory = [];
+      masteredMap = {};
+      savePersistedState();
+      updateWeekMasteryStats();
+      renderSheetRecapTable();
+      showSheetNotification('Seluruh riwayat HSK 1 telah dihapus.');
+    });
+
+    confirmResetNoBtn.addEventListener('click', () => {
+      sheetToastBanner.classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 14. NAVIGATION, MODE SWITCHER & EVENT BINDINGS
+    // =========================================================================
+    function switchMainTab(tab) {
+      currentNavTab = tab;
+
+      navTabPractice.classList.toggle('active', tab === 'practice');
+      navTabVocab.classList.toggle('active', tab === 'vocab');
+      navTabSheet.classList.toggle('active', tab === 'sheet');
+
+      viewPractice.classList.toggle('hidden', tab !== 'practice');
+      viewVocab.classList.toggle('hidden', tab !== 'vocab');
+      viewSheet.classList.toggle('hidden', tab !== 'sheet');
+      filterControlBar.classList.toggle('hidden', tab === 'sheet');
+
+      if (tab === 'practice') renderCanvas();
+      if (tab === 'vocab') renderVocabTable();
+      if (tab === 'sheet') renderSheetRecapTable();
+    }
+
+    function setWritingMode(freeMode) {
+      isFreeTraceMode = freeMode;
+      modeGuidedBtn.classList.toggle('active', !freeMode);
+      modeFreeBtn.classList.toggle('free-active', freeMode);
+      finishFreeTraceBtn.classList.toggle('hidden', !freeMode);
+      selectCharacterWithinWord(activeCharIdx);
+    }
+
+    navTabPractice.addEventListener('click', () => switchMainTab('practice'));
+    navTabVocab.addEventListener('click', () => switchMainTab('vocab'));
+    navTabSheet.addEventListener('click', () => switchMainTab('sheet'));
+
+    modeGuidedBtn.addEventListener('click', () => setWritingMode(false));
+    modeFreeBtn.addEventListener('click', () => setWritingMode(true));
+
+    wordSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.trim() === '');
+      onCurriculumFilterChanged(true);
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      wordSearchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      onCurriculumFilterChanged(true);
+    });
+
+    finishFreeTraceBtn.addEventListener('click', () => {
+      if (currentCharUserStrokes.length === 0) {
+        setCanvasStatus('Tulis karakter di papan terlebih dahulu sebelum menilai', 'warn');
+        return;
+      }
+      handleCharacterFinished();
+    });
+
+    audioNormalBtn.addEventListener('click', () => {
+      if (activeWord) speakChineseWord(activeWord.hanzi, 1.0);
+    });
+
+    audioSlowBtn.addEventListener('click', () => {
+      if (activeWord) speakChineseWord(activeWord.hanzi, 0.65);
+    });
+
+    watchStrokesBtn.addEventListener('click', playStrokeAnimation);
+
+    hintStrokeBtn.addEventListener('click', () => {
+      hintFlashTimer = 45;
+      if (activeWord) speakChineseWord(activeWord.chars[activeCharIdx], 0.9);
+      renderCanvas();
+    });
+
+    clearCharBtn.addEventListener('click', () => selectCharacterWithinWord(activeCharIdx));
+
+    prevWordBtn.addEventListener('click', () => {
+      if (filteredWords.length === 0) return;
+      currentWordIdx = (currentWordIdx - 1 + filteredWords.length) % filteredWords.length;
+      loadWordForPractice(filteredWords[currentWordIdx]);
+    });
+
+    nextWordBtn.addEventListener('click', () => {
+      if (filteredWords.length === 0) return;
+      currentWordIdx = (currentWordIdx + 1) % filteredWords.length;
+      loadWordForPractice(filteredWords[currentWordIdx]);
+    });
+
+    modalRetryBtn.addEventListener('click', () => {
+      pendingEvaluationRecord = null;
+      closeAutoGradeModal();
+      if (activeWord) loadWordForPractice(activeWord);
+    });
+
+    modalSaveNextBtn.addEventListener('click', savePendingRecordAndAdvance);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        if (currentNavTab === 'practice') renderCanvas();
+      });
+      ro.observe(canvasCard);
+    } else {
+      window.addEventListener('resize', () => {
+        if (currentNavTab === 'practice') renderCanvas();
+      });
+    }
+
+    // Boot Application
+    loadPersistedState();
+    onCurriculumFilterChanged(true);
+    startRenderLoop();
+  </script>
+</body>
+</html>
