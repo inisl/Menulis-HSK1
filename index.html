@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSK 1 Hanzi Writer · iPad & Apple Pencil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Kunci Anti-Scroll, Anti-Select, & Anti-Scribble Safari iPadOS pada area kanvas */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overscroll-behavior-y: none;
+    }
+    .hanzi-font {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Heiti SC', sans-serif;
+    }
+    #canvasWrapper, #drawCanvas, #guideCanvas {
+      touch-action: none !important;
+      -ms-touch-action: none !important;
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+    /* Sembunyikan scrollbar horizontal pada daftar pilihan cepat */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Ringkas -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-bold flex items-center justify-center text-lg hanzi-font shadow-sm">
+          汉
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">HSK 1 Hanzi Studio</h1>
+          <p class="text-[11px] text-slate-500">300 Kata · Safari iPad & Apple Pencil</p>
+        </div>
+      </div>
+
+      <!-- Tab Navigasi -->
+      <nav class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+        <button id="tabPractice" onclick="switchView('practice')" class="px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition">
+          ✍️ Menulis
+        </button>
+        <button id="tabList" onclick="switchView('list')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+          📚 300 Kata
+        </button>
+        <button id="tabSheet" onclick="switchView('sheet')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+          📊 Rekap (<span id="sheetCountBadge">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-4">
+
+    <!-- ==================== VIEW 1: LATIHAN MENULIS ==================== -->
+    <section id="viewPractice" class="space-y-3">
+
+      <!-- Bilah Pencarian & Lompat Nomor Kata -->
+      <div class="bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5">
+          <button onclick="prevWord()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 font-bold text-slate-700 text-xs">
+            ← Prev
+          </button>
+          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-2 py-1">
+            <span class="text-xs font-semibold text-slate-400 mr-1">#</span>
+            <input id="jumpInput" type="number" min="1" max="300" value="1"
+              class="w-12 text-center text-sm font-bold bg-transparent focus:outline-none text-slate-800"
+              onchange="jumpToNumber(this.value)" />
+            <span class="text-xs text-slate-400">/ 300</span>
+          </div>
+          <button onclick="nextWord()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 font-bold text-white text-xs shadow-sm">
+            Next →
+          </button>
+        </div>
+
+        <!-- Pencarian Cepat -->
+        <div class="flex-1 min-w-[160px] max-w-xs relative">
+          <input id="quickSearch" type="text" placeholder="Cari hanzi / pinyin / arti..."
+            oninput="handleQuickSearch(this.value)"
+            class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl pl-3 pr-7 py-2 focus:outline-none focus:border-emerald-500" />
+          <button onclick="clearQuickSearch()" id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs font-bold">✕</button>
+          <div id="quickSearchDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-xl shadow-lg max-h-52 overflow-y-auto z-40 divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Kata & Kanvas Tianzige -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+
+        <!-- Kolom Kiri: Info Kata & Karakter -->
+        <div class="md:col-span-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="wordBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                HSK 1 · #1 / 300
+              </span>
+              <div class="mt-2 flex items-baseline gap-2.5">
+                <h2 id="wordHanzi" class="text-4xl font-bold text-slate-900 hanzi-font">爱</h2>
+                <span id="wordPinyin" class="text-lg font-semibold text-emerald-700">ài</span>
+              </div>
+              <p id="wordMeaning" class="text-sm text-slate-600 mt-1 font-medium">to love · mencintai; menyukai</p>
+            </div>
+
+            <!-- Tombol Audio -->
+            <div class="flex flex-col gap-1.5">
+              <button onclick="speakCurrentWord(0.95)" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-700 border border-amber-200 flex items-center gap-1 text-xs font-bold" title="Dengar Normal">
+                🔊 <span class="hidden sm:inline">Normal</span>
+              </button>
+              <button onclick="speakCurrentWord(0.6)" class="p-2 rounded-xl bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-600 border border-slate-200 flex items-center gap-1 text-[11px] font-semibold" title="Dengar Lambat">
+                🐢 <span class="hidden sm:inline">0.6x</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pemilih Karakter untuk Kata Multi-Huruf (misal: 爸爸, 不客气) -->
+          <div id="charSelectorBox" class="pt-2 border-t border-slate-100">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5">Karakter dalam kata ini:</p>
+            <div id="charTabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Pilihan Mode Menulis -->
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Mode Panduan:</p>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button id="btnModeGuide" onclick="setWriteMode('guide')" class="py-2 px-2 rounded-lg bg-white text-amber-700 shadow-sm transition">
+                🎯 Panduan Kuning
+              </button>
+              <button id="btnModeFree" onclick="setWriteMode('free')" class="py-2 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                ✍️ Tulis Bebas
+              </button>
+            </div>
+            <p id="modeHintText" class="text-[11px] text-slate-500 leading-relaxed">
+              Ikuti garis panduan kuning & arah panah merah (atau bayangan karakter), lalu tekan <b>Nilai Tulisan</b>.
+            </p>
+          </div>
+
+          <!-- Banner Hasil Penilaian Inline -->
+          <div id="gradeBanner" class="hidden p-3 rounded-xl border transition-all">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div id="gradeBadge" class="w-10 h-10 rounded-xl font-black text-lg flex items-center justify-center text-white bg-emerald-600">
+                  S
+                </div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">Skor: <span id="gradeScore">95</span>/100</div>
+                  <div id="gradeFeedback" class="text-xs text-slate-600">Proporsi goresan sangat rapi!</div>
+                </div>
+              </div>
+              <button onclick="saveAndNext()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm active:scale-95">
+                Simpan & Next →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Kanvas Tianzige + Indikator Diagnosa Sentuh -->
+        <div class="md:col-span-7 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center">
+
+          <!-- Bar Status Sentuh Real-Time (Wajib sesuai spesifikasi diagnosa) -->
+          <div class="w-full max-w-[360px] flex items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-mono">
+            <span class="flex items-center gap-1.5">
+              <span id="touchDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span id="touchStatusText" class="truncate">Engine Aktif · Sentuh untuk menulis</span>
+            </span>
+            <span id="strokeCounterText" class="text-slate-400 shrink-0">0 goresan</span>
+          </div>
+
+          <!-- Kotak Kanvas Tianzige (田字格) -->
+          <div id="canvasWrapper" class="relative w-full max-w-[360px] aspect-square rounded-2xl border-2 border-rose-300 bg-[#fffdf9] overflow-hidden shadow-inner">
+            <!-- Layer 1: Grid Tianzige + Bayangan Hanzi + Panduan Kuning/Panah -->
+            <canvas id="guideCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+            <!-- Layer 2: Tinta Tangan / Apple Pencil Pengguna -->
+            <canvas id="drawCanvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Tombol Aksi Bawah Kanvas -->
+          <div class="w-full max-w-[360px] grid grid-cols-4 gap-2 mt-3">
+            <button onclick="undoStroke()" class="py-2.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-bold flex items-center justify-center gap-1">
+              ↩️ Undo
+            </button>
+            <button onclick="clearCanvas()" class="py-2.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-700 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1">
+              🗑️ Ulangi
+            </button>
+            <button onclick="animateGuideHint()" class="py-2.5 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-800 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1">
+              💡 Hint
+            </button>
+            <button onclick="evaluateDrawing()" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1">
+              ✓ Nilai
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: DAFTAR 300 KATA HSK 1 ==================== -->
+    <section id="viewList" class="hidden space-y-3">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <input id="listSearchInput" type="text" placeholder="Filter 300 kosakata HSK 1 (nomor, hanzi, pinyin, arti)..."
+          oninput="renderVocabList()"
+          class="flex-1 min-w-[200px] text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500" />
+        <select id="batchFilter" onchange="renderVocabList()" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
+          <option value="all">Semua (1–300)</option>
+          <option value="1-50">#1 – #50</option>
+          <option value="51-100">#51 – #100</option>
+          <option value="101-150">#101 – #150</option>
+          <option value="151-200">#151 – #200</option>
+          <option value="201-250">#201 – #250</option>
+          <option value="251-300">#251 – #300</option>
+        </select>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto max-h-[68vh]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">#</th>
+                <th class="py-2.5 px-3">Hanzi</th>
+                <th class="py-2.5 px-3">Pinyin</th>
+                <th class="py-2.5 px-3">Arti</th>
+                <th class="py-2.5 px-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="vocabTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SHEET REKAP & EKSPOR CSV ==================== -->
+    <section id="viewSheet" class="hidden space-y-3">
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-900">Sheet Rekap & Penilaian Tulisan</h2>
+          <p class="text-xs text-slate-500">Tersimpan otomatis di perangkat ini · Rata-rata skor: <b id="avgScoreText" class="text-emerald-700">-</b></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportCSV()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            📥 Download CSV
+          </button>
+          <button onclick="clearHistory()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+            Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto max-h-[65vh]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[10px] font-bold sticky top-0 border-b border-slate-200">
+              <tr>
+                <th class="py-2.5 px-3">Waktu</th>
+                <th class="py-2.5 px-3">Kata</th>
+                <th class="py-2.5 px-3">Hasil Tulis</th>
+                <th class="py-2.5 px-3">Skor</th>
+                <th class="py-2.5 px-3">Catatan</th>
+              </tr>
+            </thead>
+            <tbody id="sheetTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notifikasi Non-Blocking -->
+  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toastMsg" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE (Anti SecurityError di iPadOS Safari / Private Mode)
+    // =========================================================================
+    const SafeStorage = (() => {
+      const mem = {};
+      return {
+        get(k) {
+          try { return window.localStorage.getItem(k); }
+          catch (e) { return mem[k] || null; }
+        },
+        set(k, v) {
+          mem[k] = v;
+          try { window.localStorage.setItem(k, v); } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. DATA 300 KOSAKATA HSK 1 (#1 爱 – #300 做饭) FORMAT COMPACT
+    // Format: "Hanzi|pinyin|arti"
+    // =========================================================================
+    const RAW_HSK1 = [
+      "爱|ài|mencintai; suka","八|bā|delapan","爸爸|bàba|ayah","吧|ba|partikel ajakan/ya","白天|báitiān|siang hari",
+      "百|bǎi|ratus","半|bàn|setengah","包子|bāozi|bakpao","杯子|bēizi|gelas; cangkir","本|běn|satuan buku",
+      "边|biān|sisi; pinggir","变|biàn|berubah","病|bìng|sakit","病人|bìngrén|pasien","不|bù|tidak",
+      "不错|búcuò|lumayan; bagus","不客气|bú kèqi|sama-sama","菜|cài|sayur; masakan","茶|chá|teh","差|chà|kurang",
+      "常|cháng|sering","常常|chángcháng|sering kali","唱|chàng|menyanyi","唱歌|chànggē|bernyanyi","车|chē|kendaraan; mobil",
+      "车票|chēpiào|tiket kendaraan","车上|chēshàng|di dalam kendaraan","车站|chēzhàn|stasiun; halte","吃|chī|makan","吃饭|chīfàn|makan nasi",
+      "出|chū|keluar","出来|chūlái|keluar (ke sini)","出去|chūqù|keluar (ke sana)","穿|chuān|memakai (baju)","床|chuáng|tempat tidur",
+      "次|cì|kali (frekuensi)","从|cóng|dari","错|cuò|salah","打|dǎ|memukul; menelepon","打车|dǎchē|naik taksi",
+      "打电话|dǎ diànhuà|menelepon","打开|dǎkāi|membuka","打球|dǎqiú|bermain bola","大|dà|besar","大学|dàxué|universitas",
+      "大学生|dàxuéshēng|mahasiswa","到|dào|sampai; tiba","得到|dédào|mendapatkan","地|de|partikel keterangan","的|de|partikel kepemilikan",
+      "等|děng|menunggu","地|dì|tanah; bumi","地点|dìdiǎn|lokasi; tempat","地方|dìfang|tempat","地上|dìshàng|di atas tanah",
+      "地图|dìtú|peta","弟弟|dìdi|adik laki-laki","第|dì|awalan urutan (ke-)","点|diǎn|jam; titik; pesan","电|diàn|listrik",
+      "电话|diànhuà|telepon","电脑|diànnǎo|komputer","电视|diànshì|televisi","电视机|diànshìjī|pesawat TV","电影|diànyǐng|film",
+      "电影院|diànyǐngyuàn|bioskop","东|dōng|timur","东边|dōngbiān|sebelah timur","东西|dōngxi|barang; benda","动|dòng|bergerak",
+      "动作|dòngzuò|gerakan","都|dōu|semua","读|dú|membaca","读书|dúshū|membaca buku; belajar","对|duì|benar; terhadap",
+      "对不起|duìbuqǐ|maaf","多|duō|banyak","多少|duōshao|berapa banyak","饿|è|lapar","儿子|érzi|anak laki-laki",
+      "二|èr|dua","饭|fàn|nasi; makanan","饭店|fàndiàn|restoran; hotel","房间|fángjiān|kamar","房子|fángzi|rumah",
+      "放|fàng|meletakkan","放假|fàngjià|libur","放学|fàngxué|pulang sekolah","飞|fēi|terbang","飞机|fēijī|pesawat terbang",
+      "非常|fēicháng|sangat","分|fēn|menit; poin; bagi","风|fēng|angin","干|gān|kering","干净|gānjìng|bersih",
+      "干|gàn|mengerjakan","干什么|gàn shénme|sedang apa","高|gāo|tinggi","高兴|gāoxìng|senang; gembira","告诉|gàosu|memberi tahu",
+      "哥哥|gēge|kakak laki-laki","歌|gē|lagu","个|gè|satuan umum","给|gěi|memberi; untuk","跟|gēn|dengan; mengikuti",
+      "工人|gōngrén|pekerja","工作|gōngzuò|bekerja; pekerjaan","关|guān|menutup; mematikan","关上|guānshàng|menutup rapat","贵|guì|mahal",
+      "国|guó|negara","国家|guójiā|negara","国外|guówài|luar negeri","过|guò|melewati; pernah","还|hái|masih; juga",
+      "还是|háishi|atau; masih","还有|háiyǒu|masih ada; selain itu","孩子|háizi|anak","汉语|hànyǔ|bahasa Mandarin","汉字|hànzì|aksara Hanzi",
+      "好|hǎo|baik","好吃|hǎochī|enak","好看|hǎokàn|bagus dilihat; cantik","好听|hǎotīng|enak didengar","好玩儿|hǎowánr|menyenangkan",
+      "号|hào|tanggal; nomor","喝|hē|minum","和|hé|dan","很|hěn|sangat","后|hòu|belakang; setelah",
+      "后边|hòubiān|sebelah belakang","后天|hòutiān|lusa","花|huā|bunga","话|huà|perkataan; bahasa","坏|huài|rusak; buruk",
+      "还|huán|mengembalikan","回|huí|kembali; pulang","回答|huídá|menjawab","回到|huídào|kembali ke","回家|huíjiā|pulang ke rumah",
+      "回来|huílái|kembali (ke sini)","回去|huíqù|kembali (ke sana)","会|huì|bisa; akan","火车|huǒchē|kereta api","机场|jīchǎng|bandara",
+      "机票|jīpiào|tiket pesawat","鸡蛋|jīdàn|telur ayam","几|jǐ|berapa","记|jì|mengingat; mencatat","记得|jìde|ingat",
+      "记住|jìzhù|mengingat baik-baik","家|jiā|rumah; keluarga","家里|jiālǐ|di dalam rumah","家人|jiārén|anggota keluarga","间|jiān|ruang; satuan kamar",
+      "见|jiàn|bertemu; melihat","见面|jiànmiàn|bertemu muka","教|jiāo|mengajar","叫|jiào|memanggil; bernama","教学楼|jiàoxuélóu|gedung kuliah",
+      "姐姐|jiějie|kakak perempuan","介绍|jièshào|memperkenalkan","今年|jīnnián|tahun ini","今天|jīntiān|hari ini","进|jìn|masuk",
+      "进来|jìnlái|masuk (ke sini)","进去|jìnqù|masuk (ke sana)","九|jiǔ|sembilan","就|jiù|langsung; maka","觉得|juéde|merasa; berpendapat",
+      "开|kāi|membuka; menyetir","开车|kāichē|menyetir mobil","开会|kāihuì|rapat","开玩笑|kāi wánxiào|bercanda","看|kàn|melihat; membaca",
+      "看病|kànbìng|periksa ke dokter","看到|kàndào|terlihat","看见|kànjiàn|melihat","考|kǎo|menguji; ujian","考试|kǎoshì|ujian",
+      "渴|kě|haus","课|kè|pelajaran; kelas","课本|kèběn|buku pelajaran","课文|kèwén|teks pelajaran","口|kǒu|mulut; satuan orang",
+      "块|kuài|potong; satuan uang","快|kuài|cepat","来|lái|datang","来到|láidào|tiba di","老|lǎo|tua; lama",
+      "老人|lǎorén|orang tua","老师|lǎoshī|guru","了|le|partikel sudah","累|lèi|lelah","冷|lěng|dingin",
+      "里|lǐ|dalam","里边|lǐbiān|sebelah dalam","两|liǎng|dua (jumlah)","零|líng|nol","六|liù|enam",
+      "楼|lóu|gedung; lantai","楼上|lóushàng|lantai atas","楼下|lóuxià|lantai bawah","路|lù|jalan","路口|lùkǒu|persimpangan jalan",
+      "路上|lùshàng|di jalan","妈妈|māma|ibu","马路|mǎlù|jalan raya","马上|mǎshàng|segera","吗|ma|partikel tanya (apakah)",
+      "买|mǎi|membeli","慢|màn|pelan; lambat","忙|máng|sibuk","毛|máo|bulu; 10 sen","没|méi|tidak; belum",
+      "没关系|méi guānxi|tidak apa-apa","没什么|méi shénme|bukan apa-apa","没事儿|méishìr|tidak ada masalah","没有|méiyǒu|tidak punya; belum","妹妹|mèimei|adik perempuan",
+      "门|mén|pintu","门口|ménkǒu|depan pintu","门票|ménpiào|tiket masuk","们|men|penanda jamak","米饭|mǐfàn|nasi putih",
+      "面包|miànbāo|roti","面条儿|miàntiáor|mi","名字|míngzi|nama","明白|míngbai|mengerti","明年|míngnián|tahun depan",
+      "明天|míngtiān|besok","拿|ná|mengambil; memegang","哪|nǎ|mana","哪里|nǎlǐ|di mana","哪儿|nǎr|di mana",
+      "哪些|nǎxiē|yang mana saja","那|nà|itu","那边|nàbiān|sebelah sana","那里|nàlǐ|di sana","那儿|nàr|di sana",
+      "那些|nàxiē|itu semua","奶|nǎi|susu","奶奶|nǎinai|nenek","男|nán|laki-laki","男孩儿|nánháir|anak laki-laki",
+      "男朋友|nánpéngyou|pacar laki-laki","男人|nánrén|pria dewasa","男生|nánshēng|siswa laki-laki","南|nán|selatan","南边|nánbiān|sebelah selatan",
+      "难|nán|sulit","呢|ne|partikel tanya balik","能|néng|bisa; mampu","你|nǐ|kamu","你们|nǐmen|kalian",
+      "年|nián|tahun","您|nín|Anda (sopan)","牛奶|niúnǎi|susu sapi","女|nǚ|perempuan","女儿|nǚ'ér|anak perempuan",
+      "女孩儿|nǚháir|anak perempuan","女朋友|nǚpéngyou|pacar perempuan","女人|nǚrén|wanita dewasa","女生|nǚshēng|siswi perempuan","旁边|pángbiān|di samping",
+      "跑|pǎo|berlari","朋友|péngyou|teman","票|piào|tiket","七|qī|tujuh","起|qǐ|bangun; mulai",
+      "起床|qǐchuáng|bangun tidur","起来|qǐlái|bangun; berdiri","汽车|qìchē|mobil","前|qián|depan; sebelum","前边|qiánbiān|sebelah depan",
+      "前天|qiántiān|kemarin lusa","钱|qián|uang","钱包|qiánbāo|dompet","请|qǐng|silakan; mengundang","请假|qǐngjià|izin cuti/tidak masuk",
+      "请进|qǐngjìn|silakan masuk","请问|qǐngwèn|permisi tanya","请坐|qǐngzuò|silakan duduk","球|qiú|bola","去|qù|pergi",
+      "去年|qùnián|tahun lalu","热|rè|panas","人|rén|orang","认识|rènshi|kenal","认真|rènzhēn|serius; sungguh-sungguh",
+      "日|rì|hari; tanggal","日期|rìqī|tanggal","肉|ròu|daging","三|sān|tiga","山|shān|gunung",
+      "商场|shāngchǎng|mal; pusat belanja","商店|shāngdiàn|toko","上|shàng|atas; naik","上班|shàngbān|masuk kerja","上边|shàngbiān|sebelah atas",
+      "上车|shàngchē|naik kendaraan","上次|shàngcì|kali lalu","上课|shàngkè|masuk kelas","网上|wǎngshàng|di internet","上午|shàngwǔ|pagi menjelang siang",
+      "上学|shàngxué|berangkat sekolah","少|shǎo|sedikit","谁|shéi|siapa","身上|shēnshàng|di tubuh","身体|shēntǐ|tubuh; kesehatan",
+      "什么|shénme|apa","生病|shēngbìng|jatuh sakit","生气|shēngqì|marah","生日|shēngrì|ulang tahun","十|shí|sepuluh",
+      "时候|shíhou|waktu; saat","时间|shíjiān|waktu","事|shì|urusan; hal","试|shì|mencoba","是|shì|adalah; ya",
+      "是不是|shì bu shì|iya bukan; benarkah","手|shǒu|tangan","手机|shǒujī|ponsel","书|shū|buku","书包|shūbāo|tas sekolah",
+      "书店|shūdiàn|toko buku","树|shù|pohon","水|shuǐ|air","水果|shuǐguǒ|buah-buahan","睡|shuì|tidur",
+      "睡觉|shuìjiào|tidur","说|shuō|berbicara","说话|shuōhuà|berbicara","四|sì|empat","送|sòng|mengantar; memberi hadiah",
+      "岁|suì|tahun (umur)","他|tā|dia (laki-laki)","他们|tāmen|mereka (laki-laki)","她|tā|dia (perempuan)","她们|tāmen|mereka (perempuan)",
+      "太|tài|terlalu","天|tiān|hari; langit","天气|tiānqì|cuaca","听|tīng|mendengar","听到|tīngdào|terdengar",
+      "听见|tīngjiàn|mendengar","听写|tīngxiě|dikte","同学|tóngxué|teman sekelas","图书馆|túshūguǎn|perpustakaan","外|wài|luar",
+      "外边|wàibiān|sebelah luar","外国|wàiguó|luar negeri","外语|wàiyǔ|bahasa asing","玩儿|wánr|bermain","晚|wǎn|malam; terlambat",
+      "晚饭|wǎnfàn|makan malam","晚上|wǎnshàng|malam hari","网上|wǎngshàng|daring; online","网友|wǎngyǒu|teman online","忘|wàng|lupa",
+      "忘记|wàngjì|melupakan","问|wèn|bertanya","我|wǒ|saya; aku","我们|wǒmen|kami; kita","五|wǔ|lima",
+      "午饭|wǔfàn|makan siang","西|xī|barat","西边|xībiān|sebelah barat","洗|xǐ|mencuci","洗手间|xǐshǒujiān|kamar kecil; toilet",
+      "喜欢|xǐhuan|suka","下|xià|bawah; turun","下班|xiàbān|pulang kerja","下边|xiàbiān|sebelah bawah","下车|xiàchē|turun kendaraan",
+      "下次|xiàcì|lain kali","下课|xiàkè|selesai kelas","下午|xiàwǔ|sore hari","下雨|xiàyǔ|hujan","先|xiān|terlebih dahulu",
+      "先生|xiānsheng|tuan; bapak","现在|xiànzài|sekarang","想|xiǎng|ingin; berpikir; rindu","小|xiǎo|kecil","小孩儿|xiǎoháir|anak kecil",
+      "小姐|xiǎojiě|nona","小朋友|xiǎopéngyou|anak-anak","小时|xiǎoshí|jam (durasi)","小学|xiǎoxué|sekolah dasar","小学生|xiǎoxuéshēng|murid SD",
+      "笑|xiào|tertawa; tersenyum","写|xiě|menulis","谢谢|xièxie|terima kasih","新|xīn|baru","新年|xīnnián|tahun baru",
+      "星期|xīngqī|minggu; pekan","星期日|xīngqīrì|hari Minggu","星期天|xīngqītiān|hari Minggu","行|xíng|boleh; oke","休息|xiūxi|istirahat",
+      "学|xué|belajar","学生|xuésheng|siswa; pelajar","学习|xuéxí|belajar","学校|xuéxiào|sekolah","学院|xuéyuàn|akademi; fakultas",
+      "要|yào|ingin; mau; harus","爷爷|yéye|kakek","也|yě|juga","页|yè|halaman","一|yī|satu",
+      "衣服|yīfu|pakaian","医生|yīshēng|dokter","医院|yīyuàn|rumah sakit","一半|yíbàn|setengah","一会儿|yíhuìr|sebentar",
+      "一块儿|yíkuàir|bersama-sama","一下儿|yíxiàr|sebentar","一样|yíyàng|sama","一边|yìbiān|sambil; satu sisi","一点儿|yìdiǎnr|sedikit",
+      "一起|yìqǐ|bersama","一些|yìxiē|beberapa","用|yòng|menggunakan","有|yǒu|ada; mempunyai","有的|yǒude|ada yang",
+      "有名|yǒumíng|terkenal","有时候|yǒushíhou|kadang-kadang","有些|yǒuxiē|beberapa","有用|yǒuyòng|berguna","右|yòu|kanan",
+      "右边|yòubiān|sebelah kanan","雨|yǔ|hujan","元|yuán|Yuan (mata uang)","远|yuǎn|jauh","月|yuè|bulan",
+      "再|zài|lagi","再见|zàijiàn|sampai jumpa","在|zài|di; sedang","在家|zàijiā|di rumah","早|zǎo|pagi; awal",
+      "早饭|zǎofàn|sarapan","早上|zǎoshang|pagi hari","怎么|zěnme|bagaimana","怎么样|zěnmeyàng|bagaimana kabarnya","站|zhàn|berdiri; stasiun",
+      "找|zhǎo|mencari","找到|zhǎodào|menemukan","这|zhè|ini","这边|zhèbiān|sebelah sini","这里|zhèlǐ|di sini",
+      "这儿|zhèr|di sini","这些|zhèxiē|ini semua","着|zhe|partikel sedang berlangsung","真|zhēn|sungguh; benar-benar","真的|zhēnde|benarkah; sungguhan",
+      "正|zhèng|sedang; tepat","正在|zhèngzài|sedang","知道|zhīdào|tahu","知识|zhīshi|pengetahuan","中|zhōng|tengah",
+      "中国|zhōngguó|Tiongkok","中间|zhōngjiān|di tengah","中文|zhōngwén|bahasa Mandarin","中午|zhōngwǔ|siang hari","中学|zhōngxué|SMP/SMA",
+      "中学生|zhōngxuéshēng|siswa SMP/SMA","重|zhòng|berat","重要|zhòngyào|penting","住|zhù|tinggal","准备|zhǔnbèi|bersiap",
+      "桌子|zhuōzi|meja","字|zì|huruf; aksara","子|zi|akhiran kata benda","走|zǒu|berjalan; pergi","走路|zǒulù|berjalan kaki",
+      "最|zuì|paling","最好|zuìhǎo|sebaiknya","最后|zuìhòu|terakhir","昨天|zuótiān|kemarin","左|zuǒ|kiri",
+      "左边|zuǒbiān|sebelah kiri","坐|zuò|duduk","坐下|zuòxià|duduklah","做|zuò|melakukan; membuat","做饭|zuòfàn|memasak"
+    ];
+
+    const VOCAB = RAW_HSK1.map((item, idx) => {
+      const [hanzi, pinyin, meaning] = item.split("|");
+      return { id: idx + 1, hanzi, pinyin, meaning };
+    });
+
+    // Data vektor panduan kuning + panah arah untuk karakter dasar HSK 1
+    // Koordinat dalam skala 0..100 (akan dipetakan ke ukuran kanvas aktual)
+    const STROKE_VECTORS = {
+      "一": [ [[15,50],[85,50]] ],
+      "二": [ [[25,35],[75,35]], [[15,68],[85,68]] ],
+      "三": [ [[25,26],[75,26]], [[28,50],[72,50]], [[15,74],[85,74]] ],
+      "八": [ [[40,30],[18,75]], [[56,28],[84,75]] ],
+      "人": [ [[50,20],[20,80]], [[46,42],[82,80]] ],
+      "大": [ [[20,42],[80,42]], [[50,18],[20,82]], [[50,45],[82,82]] ],
+      "天": [ [[25,26],[75,26]], [[18,48],[82,48]], [[50,26],[20,82]], [[50,50],[82,82]] ],
+      "十": [ [[18,48],[82,48]], [[50,18],[50,84]] ],
+      "口": [ [[26,28],[26,74]], [[26,28],[74,28],[74,74]], [[26,72],[74,72]] ],
+      "日": [ [[28,22],[28,78]], [[28,22],[72,22],[72,78]], [[28,50],[72,50]], [[28,76],[72,76]] ],
+      "月": [ [[32,20],[32,62],[22,82]], [[32,20],[68,20],[68,82],[60,74]], [[32,42],[68,42]], [[32,60],[68,60]] ],
+      "木": [ [[20,40],[80,40]], [[50,16],[50,86]], [[50,40],[20,76]], [[50,40],[80,76]] ],
+      "本": [ [[20,38],[80,38]], [[50,16],[50,86]], [[50,38],[20,74]], [[50,38],[80,74]], [[32,66],[68,66]] ],
+      "白": [ [[50,16],[38,28]], [[26,30],[26,78]], [[26,30],[74,30],[74,78]], [[26,54],[74,54]], [[26,76],[74,76]] ],
+      "百": [ [[18,22],[82,22]], [[50,22],[42,34]], [[26,36],[26,80]], [[26,36],[74,36],[74,80]], [[26,58],[74,58]], [[26,78],[74,78]] ],
+      "子": [ [[28,24],[70,24],[50,42]], [[50,42],[50,82],[40,74]], [[18,54],[82,54]] ],
+      "上": [ [[50,20],[50,78]], [[50,48],[76,48]], [[18,78],[82,78]] ],
+      "下": [ [[18,24],[82,24]], [[50,24],[50,82]], [[52,46],[76,60]] ],
+      "中": [ [[24,34],[24,62]], [[24,34],[76,34],[76,62]], [[24,60],[76,60]], [[50,16],[50,86]] ],
+      "小": [ [[50,20],[50,82],[40,72]], [[32,42],[18,66]], [[68,42],[82,66]] ],
+      "水": [ [[50,18],[50,84],[40,74]], [[20,44],[38,44],[20,72]], [[78,34],[56,50]], [[52,48],[82,74]] ],
+      "火": [ [[26,38],[34,54]], [[74,36],[62,52]], [[50,20],[46,56],[22,82]], [[48,54],[80,82]] ],
+      "山": [ [[50,22],[50,76]], [[24,42],[24,76],[76,76]], [[76,40],[76,80]] ],
+      "工": [ [[24,26],[76,26]], [[50,26],[50,76]], [[18,76],[82,76]] ],
+      "王": [ [[24,24],[76,24]], [[26,50],[74,50]], [[50,24],[50,78]], [[18,78],[82,78]] ],
+      "手": [ [[68,20],[30,28]], [[24,42],[76,42]], [[18,58],[82,58]], [[50,26],[50,84],[40,76]] ],
+      "不": [ [[20,24],[80,24]], [[52,24],[20,64]], [[50,40],[50,84]], [[56,48],[82,68]] ],
+      "七": [ [[18,46],[82,38]], [[44,20],[44,74],[80,74]] ],
+      "九": [ [[44,20],[22,80]], [[22,40],[64,36],[64,76],[82,76]] ],
+      "五": [ [[24,24],[76,24]], [[48,24],[38,78]], [[26,50],[68,50],[66,78]], [[18,78],[82,78]] ],
+      "四": [ [[22,28],[22,74]], [[22,28],[78,28],[78,74]], [[42,28],[32,56]], [[56,28],[56,52],[72,52]], [[22,72],[78,72]] ],
+      "六": [ [[48,18],[52,28]], [[18,38],[82,38]], [[38,50],[22,78]], [[62,50],[80,78]] ]
+    };
+
+    // =========================================================================
+    // 3. STATE APLIKASI
+    // =========================================================================
+    let currentIdx = 0;       // Index di array VOCAB (0..299)
+    let activeCharIdx = 0;    // Index karakter dalam kata multi-huruf
+    let writeMode = 'guide';  // 'guide' | 'free'
+    let strokes = [];         // Array goresan: [ [ {x,y}, ... ], ... ]
+    let currentStroke = null;
+    let isDrawing = false;
+    let activePointerId = null;
+    let hintPulseTimer = null;
+    let historyList = [];
+
+    try {
+      const saved = SafeStorage.get('hsk1_sheet_v3');
+      if (saved) historyList = JSON.parse(saved);
+    } catch (e) { historyList = []; }
+
+    // Elemen DOM
+    const canvasWrapper = document.getElementById('canvasWrapper');
+    const guideCanvas = document.getElementById('guideCanvas');
+    const drawCanvas = document.getElementById('drawCanvas');
+    const gCtx = guideCanvas.getContext('2d');
+    const dCtx = drawCanvas.getContext('2d');
+
+    const touchStatusText = document.getElementById('touchStatusText');
+    const touchDot = document.getElementById('touchDot');
+    const strokeCounterText = document.getElementById('strokeCounterText');
+
+    // =========================================================================
+    // 4. INISIALISASI & RESIZE KANVAS (HiDPI Retina iPad)
+    // =========================================================================
+    function resizeCanvases() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      const size = Math.max(240, Math.floor(rect.width));
+      const dpr = window.devicePixelRatio || 1;
+
+      [guideCanvas, drawCanvas].forEach(c => {
+        c.width = size * dpr;
+        c.height = size * dpr;
+        c.style.width = size + 'px';
+        c.style.height = size + 'px';
+      });
+
+      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawGuideLayer();
+      redrawUserStrokes();
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+
+    // =========================================================================
+    // 5. MESIN GAMBAR PANDUAN (Tianzige + Bayangan Hanzi + Kuning & Panah)
+    // =========================================================================
+    function getActiveChar() {
+      const word = VOCAB[currentIdx];
+      const chars = Array.from(word.hanzi);
+      return chars[activeCharIdx] || chars[0];
+    }
+
+    function drawGuideLayer(highlightStrokeIdx = -1) {
+      const rect = canvasWrapper.getBoundingClientRect();
+      const size = Math.max(240, Math.floor(rect.width));
+      gCtx.clearRect(0, 0, size, size);
+
+      // 1. Garis Bantu Kotak Tianzige (田字格)
+      gCtx.save();
+      gCtx.strokeStyle = '#fecdd3';
+      gCtx.lineWidth = 1.2;
+      gCtx.setLineDash([6, 6]);
+
+      // Garis tengah vertikal & horizontal
+      gCtx.beginPath();
+      gCtx.moveTo(size / 2, 0); gCtx.lineTo(size / 2, size);
+      gCtx.moveTo(0, size / 2); gCtx.lineTo(size, size / 2);
+      gCtx.stroke();
+
+      // Garis diagonal tipis
+      gCtx.strokeStyle = '#ffe4e6';
+      gCtx.beginPath();
+      gCtx.moveTo(0, 0); gCtx.lineTo(size, size);
+      gCtx.moveTo(size, 0); gCtx.lineTo(0, size);
+      gCtx.stroke();
+      gCtx.restore();
+
+      // 2. Bayangan Karakter Referensi di Tengah
+      const ch = getActiveChar();
+      gCtx.save();
+      gCtx.font = `700 ${Math.floor(size * 0.74)}px "Noto Sans SC", "PingFang SC", sans-serif`;
+      gCtx.textAlign = 'center';
+      gCtx.textBaseline = 'middle';
+      gCtx.fillStyle = writeMode === 'guide' ? 'rgba(148, 163, 184, 0.28)' : 'rgba(148, 163, 184, 0.14)';
+      gCtx.fillText(ch, size / 2, size * 0.53);
+      gCtx.restore();
+
+      // 3. Panduan Garis Kuning (#F5B82E) & Panah Merah (jika Mode Panduan & vektor tersedia)
+      const vecs = STROKE_VECTORS[ch];
+      if (writeMode === 'guide' && vecs) {
+        vecs.forEach((pts, idx) => {
+          const isNext = (idx === strokes.length) || (idx === highlightStrokeIdx);
+          gCtx.save();
+          gCtx.lineCap = 'round';
+          gCtx.lineJoin = 'round';
+          gCtx.strokeStyle = isNext ? '#F5B82E' : 'rgba(245, 184, 46, 0.35)';
+          gCtx.lineWidth = isNext ? 14 : 9;
+
+          gCtx.beginPath();
+          pts.forEach((p, i) => {
+            const px = (p[0] / 100) * size;
+            const py = (p[1] / 100) * size;
+            if (i === 0) gCtx.moveTo(px, py);
+            else gCtx.lineTo(px, py);
+          });
+          gCtx.stroke();
+
+          // Lencana nomor merah + arah panah pada titik awal goresan aktif
+          if (isNext && pts.length >= 2) {
+            const x0 = (pts[0][0] / 100) * size;
+            const y0 = (pts[0][1] / 100) * size;
+            const x1 = (pts[1][0] / 100) * size;
+            const y1 = (pts[1][1] / 100) * size;
+            const arrow = getDirectionArrow(x0, y0, x1, y1);
+
+            gCtx.fillStyle = '#e11d48';
+            gCtx.beginPath();
+            gCtx.arc(x0, y0, 12, 0, Math.PI * 2);
+            gCtx.fill();
+
+            gCtx.fillStyle = '#ffffff';
+            gCtx.font = 'bold 10px Inter, sans-serif';
+            gCtx.textAlign = 'center';
+            gCtx.textBaseline = 'middle';
+            gCtx.fillText(`${idx + 1}${arrow}`, x0, y0 + 0.5);
+          }
+          gCtx.restore();
+        });
+      }
+    }
+
+    function getDirectionArrow(x0, y0, x1, y1) {
+      const angle = Math.atan2(y1 - y0, x1 - x0) * (180 / Math.PI);
+      if (angle >= -22.5 && angle < 22.5) return '→';
+      if (angle >= 22.5 && angle < 67.5) return '↘';
+      if (angle >= 67.5 && angle < 112.5) return '↓';
+      if (angle >= 112.5 && angle < 157.5) return '↙';
+      if (angle >= 157.5 || angle < -157.5) return '←';
+      if (angle >= -157.5 && angle < -112.5) return '↖';
+      if (angle >= -112.5 && angle < -67.5) return '↑';
+      return '↗';
+    }
+
+    function animateGuideHint() {
+      const ch = getActiveChar();
+      const vecs = STROKE_VECTORS[ch];
+      if (!vecs) {
+        // Kedipkan bayangan karakter agar lebih jelas
+        const rect = canvasWrapper.getBoundingClientRect();
+        const size = Math.max(240, Math.floor(rect.width));
+        gCtx.save();
+        gCtx.font = `700 ${Math.floor(size * 0.74)}px "Noto Sans SC", sans-serif`;
+        gCtx.textAlign = 'center';
+        gCtx.textBaseline = 'middle';
+        gCtx.fillStyle = 'rgba(245, 184, 46, 0.55)';
+        gCtx.fillText(ch, size / 2, size * 0.53);
+        gCtx.restore();
+        setTimeout(() => drawGuideLayer(), 650);
+        return;
+      }
+      let step = 0;
+      clearInterval(hintPulseTimer);
+      drawGuideLayer(step);
+      hintPulseTimer = setInterval(() => {
+        step++;
+        if (step >= vecs.length) {
+          clearInterval(hintPulseTimer);
+          drawGuideLayer();
+        } else {
+          drawGuideLayer(step);
+        }
+      }, 450);
+    }
+
+    // =========================================================================
+    // 6. MESIN SENTUH TUNGGAL (Pointer Events + Pemblokir Safari Scroll/Scribble)
+    // =========================================================================
+    function getCanvasCoords(clientX, clientY) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: Math.max(0, Math.min(rect.width, clientX - rect.left)),
+        y: Math.max(0, Math.min(rect.height, clientY - rect.top))
+      };
+    }
+
+    function updateDiagnostics(state, x, y, pointerType) {
+      if (state === 'active') {
+        touchDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        touchStatusText.textContent = `Menulis · X: ${Math.round(x)}, Y: ${Math.round(y)} (${pointerType || 'touch'})`;
+      } else {
+        touchDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        touchStatusText.textContent = 'Engine Aktif · Sentuh untuk menulis';
+      }
+      strokeCounterText.textContent = `${strokes.length} goresan`;
+    }
+
+    function redrawUserStrokes() {
+      const rect = drawCanvas.getBoundingClientRect();
+      dCtx.clearRect(0, 0, rect.width, rect.height);
+
+      dCtx.save();
+      dCtx.lineCap = 'round';
+      dCtx.lineJoin = 'round';
+      dCtx.strokeStyle = '#059669'; // Emerald-600 tinta tajam
+      dCtx.lineWidth = 11;
+
+      const all = currentStroke ? [...strokes, currentStroke] : strokes;
+      all.forEach(stroke => {
+        if (!stroke || stroke.length === 0) return;
+        dCtx.beginPath();
+        if (stroke.length === 1) {
+          // Titik sentuhan tunggal langsung terlihat (zero dead-zone)
+          dCtx.arc(stroke[0].x, stroke[0].y, 5.5, 0, Math.PI * 2);
+          dCtx.fillStyle = '#059669';
+          dCtx.fill();
+        } else {
+          dCtx.moveTo(stroke[0].x, stroke[0].y);
+          for (let i = 1; i < stroke.length; i++) {
+            // Smoothing kurva kuadratik agar goresan Apple Pencil mulus
+            const midX = (stroke[i - 1].x + stroke[i].x) / 2;
+            const midY = (stroke[i - 1].y + stroke[i].y) / 2;
+            dCtx.quadraticCurveTo(stroke[i - 1].x, stroke[i - 1].y, midX, midY);
+          }
+          const last = stroke[stroke.length - 1];
+          dCtx.lineTo(last.x, last.y);
+          dCtx.stroke();
+        }
+      });
+      dCtx.restore();
+    }
+
+    // Pemblokir eksplisit touchstart/touchmove khusus di area kanvas agar Safari iPadOS
+    // & Apple Pencil Scribble tidak pernah membajak sentuhan menjadi scroll/seleksi
+    ['touchstart', 'touchmove', 'touchend'].forEach(evtName => {
+      canvasWrapper.addEventListener(evtName, (e) => {
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+    });
+
+    // Mesin input tunggal via Pointer Events (mendukung pen, touch, mouse secara seragam)
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (e.cancelable) e.preventDefault();
+      if (isDrawing) return;
+
+      isDrawing = true;
+      activePointerId = e.pointerId;
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      currentStroke = [pos];
+
+      updateDiagnostics('active', pos.x, pos.y, e.pointerType);
+      redrawUserStrokes();
+    }, { passive: false });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || e.pointerId !== activePointerId) return;
+      if (e.cancelable) e.preventDefault();
+
+      const pos = getCanvasCoords(e.clientX, e.clientY);
+      currentStroke.push(pos);
+
+      updateDiagnostics('active', pos.x, pos.y, e.pointerType);
+      redrawUserStrokes();
+    }, { passive: false });
+
+    function finishPointerStroke(e) {
+      if (!isDrawing || (e && e.pointerId !== activePointerId)) return;
+      isDrawing = false;
+      activePointerId = null;
+
+      if (currentStroke && currentStroke.length > 0) {
+        strokes.push(currentStroke);
+        currentStroke = null;
+      }
+      updateDiagnostics('idle');
+      drawGuideLayer();
+      redrawUserStrokes();
+    }
+
+    drawCanvas.addEventListener('pointerup', finishPointerStroke);
+    drawCanvas.addEventListener('pointercancel', finishPointerStroke);
+    window.addEventListener('pointerup', finishPointerStroke);
+
+    function undoStroke() {
+      if (strokes.length === 0) return;
+      strokes.pop();
+      document.getElementById('gradeBanner').classList.add('hidden');
+      updateDiagnostics('idle');
+      drawGuideLayer();
+      redrawUserStrokes();
+    }
+
+    function clearCanvas() {
+      strokes = [];
+      currentStroke = null;
+      isDrawing = false;
+      document.getElementById('gradeBanner').classList.add('hidden');
+      updateDiagnostics('idle');
+      drawGuideLayer();
+      redrawUserStrokes();
+    }
+
+    // =========================================================================
+    // 7. PENILAIAN OTOMATIS (PIXEL OVERLAP / CAKUPAN BENTUK HANZI)
+    // =========================================================================
+    function evaluateDrawing() {
+      if (strokes.length === 0) {
+        showToast('Silakan tulis karakter di dalam kotak dulu!');
+        return;
+      }
+
+      const size = 160; // Resolusi analisis cepat
+      const refCanvas = document.createElement('canvas');
+      const usrCanvas = document.createElement('canvas');
+      refCanvas.width = usrCanvas.width = size;
+      refCanvas.height = usrCanvas.height = size;
+
+      const rCtx = refCanvas.getContext('2d');
+      const uCtx = usrCanvas.getContext('2d');
+
+      // Render karakter referensi
+      const ch = getActiveChar();
+      rCtx.font = `700 ${Math.floor(size * 0.74)}px "Noto Sans SC", "PingFang SC", sans-serif`;
+      rCtx.textAlign = 'center';
+      rCtx.textBaseline = 'middle';
+      rCtx.fillStyle = '#000';
+      rCtx.fillText(ch, size / 2, size * 0.53);
+
+      // Render goresan user dengan skala yang sama
+      const rect = drawCanvas.getBoundingClientRect();
+      const scale = size / rect.width;
+      uCtx.lineCap = 'round';
+      uCtx.lineJoin = 'round';
+      uCtx.strokeStyle = '#000';
+      uCtx.lineWidth = 14 * scale;
+
+      strokes.forEach(stroke => {
+        if (stroke.length === 0) return;
+        uCtx.beginPath();
+        uCtx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
+        for (let i = 1; i < stroke.length; i++) {
+          uCtx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
+        }
+        uCtx.stroke();
+      });
+
+      const rData = rCtx.getImageData(0, 0, size, size).data;
+      const uData = uCtx.getImageData(0, 0, size, size).data;
+
+      let refPixels = 0;
+      let usrPixels = 0;
+      let overlapPixels = 0;
+
+      for (let i = 3; i < rData.length; i += 4) {
+        const isRef = rData[i] > 40;
+        const isUsr = uData[i] > 40;
+        if (isRef) refPixels++;
+        if (isUsr) usrPixels++;
+        if (isRef && isUsr) overlapPixels++;
+      }
+
+      // Hitung akurasi & cakupan
+      const coverage = refPixels > 0 ? overlapPixels / refPixels : 0;
+      const precision = usrPixels > 0 ? overlapPixels / usrPixels : 0;
+      let rawScore = Math.round((coverage * 0.62 + precision * 0.38) * 125);
+      rawScore = Math.max(40, Math.min(100, rawScore));
+
+      let predikat = 'C';
+      let feedback = 'Terus berlatih mengikuti posisi garis tengah.';
+      let badgeColor = 'bg-amber-500';
+      let bannerBg = 'bg-amber-50 border-amber-200';
+
+      if (rawScore >= 90) {
+        predikat = 'S';
+        feedback = 'Sempurna! Proporsi & posisi goresan sangat presisi.';
+        badgeColor = 'bg-emerald-600';
+        bannerBg = 'bg-emerald-50 border-emerald-200';
+      } else if (rawScore >= 80) {
+        predikat = 'A';
+        feedback = 'Bagus sekali! Bentuk karakter sudah sangat jelas.';
+        badgeColor = 'bg-teal-600';
+        bannerBg = 'bg-teal-50 border-teal-200';
+      } else if (rawScore >= 68) {
+        predikat = 'B';
+        feedback = 'Cukup baik, perhatikan panjang & keseimbangan garis.';
+        badgeColor = 'bg-sky-600';
+        bannerBg = 'bg-sky-50 border-sky-200';
+      }
+
+      const banner = document.getElementById('gradeBanner');
+      banner.className = `p-3 rounded-xl border transition-all ${bannerBg}`;
+      document.getElementById('gradeBadge').className = `w-10 h-10 rounded-xl font-black text-lg flex items-center justify-center text-white ${badgeColor}`;
+      document.getElementById('gradeBadge').textContent = predikat;
+      document.getElementById('gradeScore').textContent = rawScore;
+      document.getElementById('gradeFeedback').textContent = feedback;
+      banner.classList.remove('hidden');
+
+      window._lastEvaluation = { score: rawScore, predikat, feedback };
+    }
+
+    function createCompositeSnapshot() {
+      const size = 120;
+      const snap = document.createElement('canvas');
+      snap.width = size;
+      snap.height = size;
+      const ctx = snap.getContext('2d');
+
+      ctx.fillStyle = '#fffdf9';
+      ctx.fillRect(0, 0, size, size);
+
+      // Grid tipis
+      ctx.strokeStyle = '#fecdd3';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(1, 1, size - 2, size - 2);
+
+      // Bayangan huruf
+      const ch = getActiveChar();
+      ctx.font = `700 ${Math.floor(size * 0.72)}px "Noto Sans SC", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.28)';
+      ctx.fillText(ch, size / 2, size * 0.53);
+
+      // Tinta user
+      const rect = drawCanvas.getBoundingClientRect();
+      const scale = size / rect.width;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 11 * scale;
+
+      strokes.forEach(stroke => {
+        if (stroke.length === 0) return;
+        ctx.beginPath();
+        ctx.moveTo(stroke[0].x * scale, stroke[0].y * scale);
+        for (let i = 1; i < stroke.length; i++) {
+          ctx.lineTo(stroke[i].x * scale, stroke[i].y * scale);
+        }
+        ctx.stroke();
+      });
+
+      return snap.toDataURL('image/png');
+    }
+
+    function saveAndNext() {
+      const word = VOCAB[currentIdx];
+      const ch = getActiveChar();
+      const evalRes = window._lastEvaluation || { score: 85, predikat: 'A', feedback: 'Tersimpan' };
+      const imgData = createCompositeSnapshot();
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+      historyList.unshift({
+        time: timeStr,
+        wordId: word.id,
+        hanzi: word.hanzi,
+        charWritten: ch,
+        pinyin: word.pinyin,
+        meaning: word.meaning,
+        score: evalRes.score,
+        predikat: evalRes.predikat,
+        feedback: evalRes.feedback,
+        img: imgData
+      });
+
+      // Batasi maksimal 150 entri terbaru agar penyimpanan ringan
+      if (historyList.length > 150) historyList.pop();
+      SafeStorage.set('hsk1_sheet_v3', JSON.stringify(historyList));
+      updateSheetBadge();
+
+      // Jika kata memiliki karakter berikutnya (misal 爸爸 -> karakter ke-2), pindah ke karakter berikutnya dulu
+      const chars = Array.from(word.hanzi);
+      if (activeCharIdx + 1 < chars.length) {
+        selectCharIndex(activeCharIdx + 1);
+        showToast(`Tersimpan! Lanjut ke karakter "${chars[activeCharIdx]}"`);
+      } else {
+        nextWord();
+        showToast(`Tersimpan ke Rekap! Lanjut ke #${VOCAB[currentIdx].id} ${VOCAB[currentIdx].hanzi}`);
+      }
+    }
+
+    // =========================================================================
+    // 8. NAVIGASI KATA, AUDIO, & TAMPILAN
+    // =========================================================================
+    function loadWord(idx) {
+      currentIdx = (idx + VOCAB.length) % VOCAB.length;
+      activeCharIdx = 0;
+      const word = VOCAB[currentIdx];
+
+      document.getElementById('jumpInput').value = word.id;
+      document.getElementById('wordBadge').textContent = `HSK 1 · #${word.id} / 300`;
+      document.getElementById('wordHanzi').textContent = word.hanzi;
+      document.getElementById('wordPinyin').textContent = word.pinyin;
+      document.getElementById('wordMeaning').textContent = word.meaning;
+
+      renderCharTabs();
+      clearCanvas();
+    }
+
+    function renderCharTabs() {
+      const word = VOCAB[currentIdx];
+      const chars = Array.from(word.hanzi);
+      const container = document.getElementById('charTabs');
+      container.innerHTML = '';
+
+      chars.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        const active = idx === activeCharIdx;
+        btn.className = active
+          ? 'px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-lg hanzi-font shadow-sm'
+          : 'px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-lg hanzi-font';
+        btn.textContent = `${idx + 1}. ${ch}`;
+        btn.onclick = () => selectCharIndex(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectCharIndex(idx) {
+      activeCharIdx = idx;
+      renderCharTabs();
+      clearCanvas();
+    }
+
+    function prevWord() { loadWord(currentIdx - 1); }
+    function nextWord() { loadWord(currentIdx + 1); }
+
+    function jumpToNumber(val) {
+      const num = parseInt(val, 10);
+      if (isNaN(num) || num < 1 || num > 300) {
+        document.getElementById('jumpInput').value = VOCAB[currentIdx].id;
+        return;
+      }
+      loadWord(num - 1);
+    }
+
+    function setWriteMode(mode) {
+      writeMode = mode;
+      const btnGuide = document.getElementById('btnModeGuide');
+      const btnFree = document.getElementById('btnModeFree');
+      const hint = document.getElementById('modeHintText');
+
+      if (mode === 'guide') {
+        btnGuide.className = 'py-2 px-2 rounded-lg bg-white text-amber-700 shadow-sm transition';
+        btnFree.className = 'py-2 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        hint.innerHTML = 'Ikuti garis panduan kuning & arah panah merah (atau bayangan karakter), lalu tekan <b>Nilai</b>.';
+      } else {
+        btnFree.className = 'py-2 px-2 rounded-lg bg-white text-emerald-700 shadow-sm transition';
+        btnGuide.className = 'py-2 px-2 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        hint.innerHTML = 'Bayangan tipis untuk melatih ingatan mandiri. Tulis bebas lalu tekan <b>Nilai</b>.';
+      }
+      drawGuideLayer();
+    }
+
+    function speakCurrentWord(rate = 0.95) {
+      const word = VOCAB[currentIdx];
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio tidak didukung di browser ini.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word.hanzi);
+      utter.lang = 'zh-CN';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // Pencarian cepat di atas
+    function handleQuickSearch(q) {
+      const dropdown = document.getElementById('quickSearchDropdown');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const term = q.trim().toLowerCase();
+
+      if (!term) {
+        dropdown.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+
+      const matches = VOCAB.filter(w =>
+        String(w.id) === term ||
+        w.hanzi.includes(term) ||
+        w.pinyin.toLowerCase().includes(term) ||
+        w.meaning.toLowerCase().includes(term)
+      ).slice(0, 15);
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = '<div class="p-3 text-xs text-slate-400 text-center">Tidak ditemukan</div>';
+      } else {
+        dropdown.innerHTML = matches.map(w => `
+          <button onclick="selectFromSearch(${w.id - 1})" class="w-full text-left px-3 py-2 hover:bg-emerald-50 flex items-center justify-between text-xs">
+            <span><b class="text-slate-400 mr-1">#${w.id}</b> <span class="font-bold text-base hanzi-font mr-1.5">${w.hanzi}</span> <span class="text-emerald-700 font-semibold">${w.pinyin}</span></span>
+            <span class="text-slate-500 truncate max-w-[130px]">${w.meaning}</span>
+          </button>
+        `).join('');
+      }
+      dropdown.classList.remove('hidden');
+    }
+
+    function selectFromSearch(idx) {
+      loadWord(idx);
+      clearQuickSearch();
+    }
+
+    function clearQuickSearch() {
+      document.getElementById('quickSearch').value = '';
+      document.getElementById('quickSearchDropdown').classList.add('hidden');
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 9. TAB DAFTAR 300 KATA & TAB SHEET REKAP CSV
+    // =========================================================================
+    function switchView(view) {
+      ['practice', 'list', 'sheet'].forEach(v => {
+        document.getElementById('view' + v.charAt(0).toUpperCase() + v.slice(1)).classList.toggle('hidden', v !== view);
+        const tabBtn = document.getElementById('tab' + v.charAt(0).toUpperCase() + v.slice(1));
+        tabBtn.className = (v === view)
+          ? 'px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      });
+
+      if (view === 'list') renderVocabList();
+      if (view === 'sheet') renderSheetTable();
+      if (view === 'practice') setTimeout(resizeCanvases, 30);
+    }
+
+    function renderVocabList() {
+      const q = document.getElementById('listSearchInput').value.trim().toLowerCase();
+      const batch = document.getElementById('batchFilter').value;
+      let minId = 1, maxId = 300;
+      if (batch !== 'all') {
+        const parts = batch.split('-');
+        minId = parseInt(parts[0], 10);
+        maxId = parseInt(parts[1], 10);
+      }
+
+      const filtered = VOCAB.filter(w => {
+        if (w.id < minId || w.id > maxId) return false;
+        if (!q) return true;
+        return String(w.id) === q || w.hanzi.includes(q) || w.pinyin.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('vocabTableBody');
+      tbody.innerHTML = filtered.map(w => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-bold text-slate-400">#${w.id}</td>
+          <td class="py-2.5 px-3 text-lg font-bold text-slate-900 hanzi-font">${w.hanzi}</td>
+          <td class="py-2.5 px-3 font-semibold text-emerald-700">${w.pinyin}</td>
+          <td class="py-2.5 px-3 text-slate-600">${w.meaning}</td>
+          <td class="py-2.5 px-3 text-right">
+            <button onclick="practiceFromList(${w.id - 1})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold border border-emerald-200">
+              ✍️ Latih
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function practiceFromList(idx) {
+      loadWord(idx);
+      switchView('practice');
+    }
+
+    function updateSheetBadge() {
+      document.getElementById('sheetCountBadge').textContent = historyList.length;
+    }
+
+    function renderSheetTable() {
+      const tbody = document.getElementById('sheetTableBody');
+      const avgEl = document.getElementById('avgScoreText');
+
+      if (historyList.length === 0) {
+        avgEl.textContent = '-';
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Belum ada hasil tulisan tersimpan. Selesaikan tulisan lalu tekan <b>Simpan & Next</b>.</td></tr>`;
+        return;
+      }
+
+      const sum = historyList.reduce((acc, item) => acc + item.score, 0);
+      avgEl.textContent = Math.round(sum / historyList.length) + '/100';
+
+      tbody.innerHTML = historyList.map(item => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 text-slate-400 whitespace-nowrap">${item.time}</td>
+          <td class="py-2.5 px-3">
+            <div class="font-bold text-base hanzi-font text-slate-900">#${item.wordId} ${item.charWritten} <span class="text-xs font-normal text-slate-400">(${item.hanzi})</span></div>
+            <div class="text-emerald-700 font-semibold">${item.pinyin}</div>
+          </td>
+          <td class="py-2.5 px-3">
+            <img src="${item.img}" alt="${item.charWritten}" class="w-12 h-12 rounded-lg border border-slate-200 bg-white" />
+          </td>
+          <td class="py-2.5 px-3">
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-extrabold border border-emerald-200">
+              ${item.predikat} · ${item.score}
+            </span>
+          </td>
+          <td class="py-2.5 px-3 text-slate-600 max-w-[200px]">${item.feedback}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCSV() {
+      if (historyList.length === 0) {
+        showToast('Belum ada data untuk diekspor.');
+        return;
+      }
+      const header = ['Waktu', 'Nomor_HSK1', 'Kata', 'Karakter_Ditulis', 'Pinyin', 'Arti', 'Predikat', 'Skor', 'Catatan'];
+      const rows = historyList.map(r => [
+        r.time, r.wordId, r.hanzi, r.charWritten, r.pinyin,
+        `"${r.meaning.replace(/"/g, '""')}"`, r.predikat, r.score,
+        `"${r.feedback.replace(/"/g, '""')}"`
+      ]);
+      const csvContent = '\uFEFF' + [header.join(','), ...rows.map(e => e.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rekap_Menulis_HSK1_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearHistory() {
+      historyList = [];
+      SafeStorage.set('hsk1_sheet_v3', '[]');
+      updateSheetBadge();
+      renderSheetTable();
+      showToast('Riwayat rekap dibersihkan.');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('opacity-0'), 2200);
+    }
+
+    // =========================================================================
+    // 10. BOOTSTRAP AWAL
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSheetBadge();
+      loadWord(0);
+      resizeCanvases();
+    });
+  </script>
+</body>
+</html>
