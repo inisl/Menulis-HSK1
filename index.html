@@ -1,0 +1,3054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Menulis HSK 1 — Hanzi Calligraphy Practice (ID / EN)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --amber: #F59E0B;
+      --amber-light: #FFFBEB;
+      --amber-border: #FDE68A;
+      --emerald: #059669;
+      --emerald-light: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --red: #EF4444;
+      --red-light: #FEF2F2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overscroll-behavior-y: none;
+      line-height: 1.45;
+    }
+
+    .hanzi-font {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Heiti SC', 'Kaiti SC', sans-serif;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Segmented Language Switcher [ ID | EN ] */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Main Tabs */
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 7px 12px;
+      border: none;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge-count {
+      background: var(--emerald-light);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Container */
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .btn-amber {
+      background: #F59E0B;
+      color: #FFFFFF;
+      border-color: #D97706;
+    }
+
+    .btn-emerald {
+      background: #059669;
+      color: #FFFFFF;
+      border-color: #047857;
+    }
+
+    .btn-soft-amber {
+      background: var(--amber-light);
+      color: #92400E;
+      border-color: var(--amber-border);
+    }
+
+    .btn-soft-emerald {
+      background: var(--emerald-light);
+      color: #065F46;
+      border-color: var(--emerald-border);
+    }
+
+    .btn-soft-red {
+      background: var(--red-light);
+      color: #B91C1C;
+      border-color: #FECACA;
+    }
+
+    /* Navigation Bar inside Practice */
+    .word-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .word-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .word-counter-pill {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      color: #92400E;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Two-column Practice Layout */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .practice-grid {
+        grid-template-columns: 5fr 7fr;
+        align-items: start;
+      }
+    }
+
+    .word-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .tag-hsk {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-light);
+      color: #B45309;
+      border: 1px solid var(--amber-border);
+    }
+
+    .tag-pos {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+    }
+
+    .hanzi-big {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    .pinyin-text {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    .meaning-primary {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    .meaning-secondary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .audio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      shrink: 0;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 14px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .char-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .char-pill {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .char-pill.active {
+      background: #F59E0B;
+      color: #FFFFFF;
+      border-color: #D97706;
+    }
+
+    .char-pill.done {
+      background: var(--emerald-light);
+      color: #065F46;
+      border-color: var(--emerald-border);
+    }
+
+    /* Writing Mode Selector */
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-option {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .mode-option.active {
+      border-color: #F59E0B;
+      background: var(--amber-light);
+    }
+
+    .mode-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mode-desc {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .mode-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #CBD5E1;
+      flex-shrink: 0;
+    }
+
+    .mode-option.active .mode-dot {
+      background: #F59E0B;
+    }
+
+    .best-score-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    /* Tianzige Canvas Board */
+    .board-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .board-top-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stroke-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .vector-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--emerald-light);
+      color: #065F46;
+      border: 1px solid var(--emerald-border);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Safari iPadOS & Apple Pencil Zero Dead-Zone Stage */
+    .tianzige-stage {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      max-width: 90vw;
+      max-height: 90vw;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      touch-action: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    .tianzige-stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
+
+    .touch-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 10;
+      pointer-events: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.92);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .touch-badge.drawing {
+      background: rgba(245, 158, 11, 0.96);
+    }
+
+    .board-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .board-actions {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Vocabulary Tab */
+    .vocab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #F59E0B;
+    }
+
+    .batch-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .batch-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .batch-btn.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .vocab-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .vocab-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .vocab-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vocab-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .vocab-hanzi-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .vocab-meta {
+      min-width: 0;
+    }
+
+    .vocab-top-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .vocab-num {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .vocab-pinyin {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    .vocab-meaning {
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Recap Sheet Tab */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 900;
+      margin-top: 4px;
+    }
+
+    .sheet-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--surface-alt);
+      padding: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .grade-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .grade-S { background: #D1FAE5; color: #065F46; }
+    .grade-A { background: #E0F2FE; color: #075985; }
+    .grade-B { background: #E0E7FF; color: #3730A3; }
+    .grade-C { background: #FEF3C7; color: #92400E; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-rank-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .compare-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: contain;
+    }
+
+    .feedback-box {
+      background: var(--amber-light);
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-icon hanzi-font">写</div>
+        <div>
+          <h1 id="ui-app-title" class="brand-title">Menulis HSK 1</h1>
+          <p id="ui-app-subtitle" class="brand-subtitle">300 Kosakata · Kaligrafi Vektor &amp; Apple Pencil</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Bilingual Toggle [ ID | EN ] -->
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button id="lang-btn-id" class="lang-btn active" onclick="setLanguage('id')">🇮🇩 ID</button>
+          <button id="lang-btn-en" class="lang-btn" onclick="setLanguage('en')">🇬🇧 EN</button>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="nav-tabs">
+          <button id="tab-btn-practice" class="tab-btn active" onclick="switchTab('practice')">
+            ✍️ <span id="ui-tab-practice">Latihan Menulis</span>
+          </button>
+          <button id="tab-btn-vocab" class="tab-btn" onclick="switchTab('vocab')">
+            📚 <span id="ui-tab-vocab">Daftar Kosakata (300)</span>
+          </button>
+          <button id="tab-btn-sheet" class="tab-btn" onclick="switchTab('sheet')">
+            📊 <span id="ui-tab-sheet">Sheet Rekap</span>
+            <span id="sheet-count-badge" class="badge-count">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="toast-banner"></div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: WRITING PRACTICE ==================== -->
+    <section id="view-practice">
+      <!-- Top Word Selector Bar -->
+      <div class="card word-nav-bar">
+        <div class="word-nav-group">
+          <button class="btn" onclick="prevWord()">◀ <span id="ui-btn-prev">Sebelumnya</span></button>
+          <div class="word-counter-pill">
+            <span id="ui-word-label">Kata</span> #<span id="word-number-label">1</span> / 300
+          </div>
+          <button class="btn" onclick="nextWord()"><span id="ui-btn-next">Berikutnya</span> ▶</button>
+        </div>
+
+        <div class="word-nav-group">
+          <select id="quick-batch-select" class="select-input" onchange="jumpToBatch(this.value)">
+            <option value="0">Batch #1–50</option>
+            <option value="50">Batch #51–100</option>
+            <option value="100">Batch #101–150</option>
+            <option value="150">Batch #151–200</option>
+            <option value="200">Batch #201–250</option>
+            <option value="250">Batch #251–300</option>
+          </select>
+          <button class="btn btn-primary" onclick="switchTab('vocab')">
+            <span id="ui-btn-pick-word">Pilih Kata</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Grid: Word Info (Left) & Tianzige Canvas (Right) -->
+      <div class="practice-grid">
+
+        <!-- Left Column: Vocabulary Metadata & Mode Settings -->
+        <div class="card">
+          <div class="word-header-row">
+            <div>
+              <div class="tag-row">
+                <span class="tag-hsk">HSK 3.0 · Level 1</span>
+                <span id="word-pos-display" class="tag-pos">Kata Kerja</span>
+              </div>
+              <div id="word-hanzi-display" class="hanzi-big hanzi-font">爱</div>
+              <div id="word-pinyin-display" class="pinyin-text">ài</div>
+              <div id="word-meaning-primary" class="meaning-primary">mencintai; menyukai</div>
+              <div id="word-meaning-secondary" class="meaning-secondary">EN: to love</div>
+            </div>
+
+            <div class="audio-stack">
+              <button class="btn btn-soft-emerald" onclick="speakCurrentWord(1.0)">
+                🔊 <span id="ui-btn-audio-normal">Normal 1.0x</span>
+              </button>
+              <button class="btn" onclick="speakCurrentWord(0.65)">
+                🐢 <span id="ui-btn-audio-slow">Lambat 0.65x</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Multi-Character Switcher -->
+          <div class="section-divider">
+            <div id="ui-char-order-label" class="section-label">Urutan Karakter dalam Kata</div>
+            <div id="char-switcher-pills" class="char-pills-row"></div>
+          </div>
+
+          <!-- 3 Writing Modes -->
+          <div class="section-divider">
+            <div id="ui-mode-section-label" class="section-label">Mode Latihan Menulis</div>
+            <div class="mode-list">
+              <button id="mode-btn-guided" class="mode-option active" onclick="setPracticeMode('guided')">
+                <div>
+                  <div id="ui-mode-guided-title" class="mode-title">🎯 Panduan Bertahap</div>
+                  <div id="ui-mode-guided-desc" class="mode-desc">Yellow Guide + lencana panah arah halus per goresan</div>
+                </div>
+                <span class="mode-dot"></span>
+              </button>
+
+              <button id="mode-btn-recall" class="mode-option" onclick="setPracticeMode('recall')">
+                <div>
+                  <div id="ui-mode-recall-title" class="mode-title">🧠 Ujian Ingatan</div>
+                  <div id="ui-mode-recall-desc" class="mode-desc">Tanpa bayangan huruf; uji hafalan urutan goresan</div>
+                </div>
+                <span class="mode-dot"></span>
+              </button>
+
+              <button id="mode-btn-free" class="mode-option" onclick="setPracticeMode('free')">
+                <div>
+                  <div id="ui-mode-free-title" class="mode-title">✍️ Tulis Bebas</div>
+                  <div id="ui-mode-free-desc" class="mode-desc">Tulis bebas tanpa penguncian goresan otomatis</div>
+                </div>
+                <span class="mode-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Best Score Box -->
+          <div class="best-score-box">
+            <span id="ui-best-score-title" style="font-weight: 700; color: var(--text-muted);">Rekor Terbaik Kata Ini:</span>
+            <span id="best-score-label" style="font-weight: 800;">Belum dinilai</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Tianzige Calligraphy Stage -->
+        <div class="card board-card">
+          <div class="board-top-bar">
+            <div class="status-pills">
+              <span id="stroke-progress-pill" class="stroke-pill">Goresan: 1 / 10</span>
+              <span id="vector-source-pill" class="vector-pill">Vektor Kuas Aktif</span>
+            </div>
+
+            <button class="btn btn-soft-amber" onclick="triggerHint()">
+              💡 <span id="ui-btn-hint">Intip Panduan</span>
+            </button>
+          </div>
+
+          <!-- Tianzige 340x340 Box -->
+          <div id="tianzige-container" class="tianzige-stage">
+            <div id="touch-status-badge" class="touch-badge">Engine Aktif · Sentuh untuk menulis</div>
+            <canvas id="hanzi-canvas" width="340" height="340"></canvas>
+          </div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="board-actions">
+            <button class="btn btn-amber" onclick="playStrokeAnimation()">
+              ▶ <span id="ui-btn-watch">Lihat Urutan</span>
+            </button>
+            <button id="skip-stroke-btn" class="btn" onclick="skipCurrentStroke()">
+              ⏭ <span id="ui-btn-skip">Lewati Goresan</span>
+            </button>
+            <button class="btn" onclick="resetCurrentCharacter()">
+              ↺ <span id="ui-btn-reset-strokes">Ulang Goresan</span>
+            </button>
+            <button class="btn btn-emerald" onclick="finishFreeModeCharacter()">
+              ✓ <span id="ui-btn-finish">Selesai &amp; Nilai</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOCABULARY LIST (300) ==================== -->
+    <section id="view-vocab" class="hidden">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <h2 id="ui-vocab-heading" style="margin: 0; font-size: 17px; font-weight: 800;">Kurikulum Resmi HSK 3.0 Level 1 (300 Kosakata)</h2>
+            <p id="ui-vocab-subheading" style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Cari Hanzi, Pinyin, nomor, arti Indonesia, atau arti Inggris.</p>
+          </div>
+          <div id="vocab-mastery-summary" class="badge-count" style="font-size: 12px; padding: 6px 12px;">
+            Dikuasai: 0 / 300
+          </div>
+        </div>
+
+        <div class="vocab-controls">
+          <input id="vocab-search-input" class="search-input" type="text" oninput="renderVocabList()" placeholder="Cari nomor (#1), Hanzi (爱), Pinyin (ai), arti Indonesia, atau English..." />
+          <div class="batch-row">
+            <button class="batch-btn active" data-batch="ALL" onclick="setBatchFilter('ALL')" id="ui-batch-all">Semua (300)</button>
+            <button class="batch-btn" data-batch="1-50" onclick="setBatchFilter('1-50')">#1–50</button>
+            <button class="batch-btn" data-batch="51-100" onclick="setBatchFilter('51-100')">#51–100</button>
+            <button class="batch-btn" data-batch="101-150" onclick="setBatchFilter('101-150')">#101–150</button>
+            <button class="batch-btn" data-batch="151-200" onclick="setBatchFilter('151-200')">#151–200</button>
+            <button class="batch-btn" data-batch="201-250" onclick="setBatchFilter('201-250')">#201–250</button>
+            <button class="batch-btn" data-batch="251-300" onclick="setBatchFilter('251-300')">#251–300</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocab-grid" class="vocab-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: RECAP SHEET ==================== -->
+    <section id="view-sheet" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div id="ui-kpi-practiced" class="kpi-label">Kata Dilatih</div>
+          <div id="stat-total-practiced" class="kpi-value">0</div>
+        </div>
+        <div class="kpi-card">
+          <div id="ui-kpi-avg" class="kpi-label">Rata-rata Nilai</div>
+          <div id="stat-avg-score" class="kpi-value" style="color: var(--emerald);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div id="ui-kpi-top" class="kpi-label">Predikat Tertinggi</div>
+          <div id="stat-top-grade" class="kpi-value" style="color: var(--amber);">-</div>
+        </div>
+      </div>
+
+      <div class="card sheet-toolbar">
+        <div>
+          <h2 id="ui-sheet-heading" style="margin: 0; font-size: 16px; font-weight: 800;">📊 Sheet Rekap &amp; Bukti Tulisan</h2>
+          <p id="ui-sheet-subheading" style="margin: 2px 0 0; font-size: 12px; color: var(--text-muted);">Tersimpan otomatis di Safari iPad mini Anda.</p>
+        </div>
+
+        <div class="sheet-actions">
+          <button class="btn btn-emerald" onclick="downloadSheetCSV()">
+            ⬇️ <span id="ui-btn-csv">Download Sheet (.CSV)</span>
+          </button>
+          <button class="btn btn-primary" onclick="copySheetReport()">
+            📋 <span id="ui-btn-copy">Salin Laporan</span>
+          </button>
+          <button class="btn btn-soft-red" onclick="requestResetSheet()">
+            🗑️ <span id="ui-btn-reset-data">Reset Data</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="ui-th-time">Waktu</th>
+              <th id="ui-th-word">Kosakata</th>
+              <th id="ui-th-drawing">Tulisan Anda</th>
+              <th id="ui-th-mode">Mode</th>
+              <th id="ui-th-score">Skor</th>
+              <th id="ui-th-grade">Predikat</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== AUTO-GRADING MODAL ==================== -->
+  <div id="grading-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div id="ui-modal-eyebrow" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--emerald);">Evaluasi Selesai</div>
+          <h3 id="modal-word-title" class="hanzi-font" style="margin: 2px 0 0; font-size: 20px; font-weight: 800;">#1 爱 (ài)</h3>
+        </div>
+        <div id="modal-grade-badge" class="modal-rank-box grade-S">S</div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-col">
+          <span id="ui-modal-user-label" class="compare-label">Goresan Asli Anda</span>
+          <img id="modal-user-preview" class="compare-box" src="" alt="Handwriting" />
+        </div>
+        <div class="compare-col">
+          <span id="ui-modal-ref-label" class="compare-label">Bentuk Standar</span>
+          <div id="modal-standard-preview" class="compare-box hanzi-font" style="font-size: 46px; font-weight: 700;">爱</div>
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+          <span id="ui-modal-score-label" style="font-size: 12px; font-weight: 800;">Skor Akurasi</span>
+          <span id="modal-score-value" style="font-size: 14px; font-weight: 900; color: #B45309;">100 / 100</span>
+        </div>
+        <p id="modal-feedback-text" style="margin: 0; font-size: 12px; color: #475569;"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn" style="flex: 1;" onclick="retryCurrentWordFromModal()">
+          ↺ <span id="ui-modal-retry">Latih Ulang</span>
+        </button>
+        <button class="btn btn-emerald" style="flex: 2;" onclick="saveAndNextWord()">
+          <span id="ui-modal-save-next">Simpan ke Sheet &amp; Next →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM RESET MODAL ==================== -->
+  <div id="confirm-reset-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width: 360px;">
+      <h3 id="ui-reset-title" style="margin: 0 0 8px; font-size: 16px; font-weight: 800;">Hapus Semua Data Sheet?</h3>
+      <p id="ui-reset-desc" style="margin: 0 0 16px; font-size: 13px; color: var(--text-muted);">Seluruh catatan skor dan gambar tulisan pada Sheet Rekap akan dihapus permanen.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn" onclick="closeConfirmReset()" id="ui-reset-cancel">Batal</button>
+        <button class="btn btn-soft-red" onclick="confirmClearSheet()" id="ui-reset-confirm">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE (Anti-SecurityError on Safari / Sandboxed WebViews)
+    // =========================================================================
+    const SafeStorage = (() => {
+      const mem = {};
+      return {
+        get(key, fallback) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : fallback;
+          } catch (e) {
+            return mem[key] !== undefined ? mem[key] : fallback;
+          }
+        },
+        set(key, val) {
+          mem[key] = val;
+          try {
+            window.localStorage.setItem(key, JSON.stringify(val));
+          } catch (e) {}
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. COMPLETE 300 HSK 3.0 LEVEL 1 VOCABULARY (#1 爱 – #300 做饭)
+    // Format: "hanzi|pinyin|pos|en|id"
+    // =========================================================================
+    const RAW_HSK1_300 = [
+      "爱|ài|v.|to love; to like|mencintai; menyukai",
+      "八|bā|num.|eight|delapan",
+      "爸爸|bàba|n.|dad; father|ayah; papa",
+      "吧|ba|part.|modal particle for suggestions or confirmation|partikel ajakan/konfirmasi",
+      "白天|báitiān|n.|daytime; day|siang hari",
+      "百|bǎi|num.|hundred|ratus",
+      "半|bàn|num.|half|setengah",
+      "包子|bāozi|n.|steamed stuffed bun|bakpao",
+      "杯子|bēizi|n.|cup; glass|cangkir; gelas",
+      "本|běn|mw.|measure word for books|kata satuan buku",
+      "边|biān|n.|side; edge|sisi; tepi",
+      "病|bìng|n./v.|illness; to fall ill|sakit; penyakit",
+      "不客气|bú kèqi|phr.|you're welcome|sama-sama; terima kasih kembali",
+      "不|bù|adv.|no; not|tidak; bukan",
+      "菜|cài|n.|dish; vegetable|sayur; masakan",
+      "茶|chá|n.|tea|teh",
+      "差|chà|v./adj.|to lack; short of; poor|kurang",
+      "常|cháng|adv.|often; frequently|sering",
+      "唱歌|chànggē|v.|to sing (a song)|bernyanyi",
+      "车|chē|n.|vehicle; car|kendaraan; mobil",
+      "吃|chī|v.|to eat|makan",
+      "出|chū|v.|to go out; to come out|keluar",
+      "穿|chuān|v.|to wear; to put on|memakai (pakaian)",
+      "次|cì|mw.|time (frequency)|kali (frekuensi)",
+      "从|cóng|prep.|from|dari",
+      "错|cuò|adj./n.|wrong; mistake|salah; keliru",
+      "打|dǎ|v.|to hit; to play; to make (a call)|memukul; bermain; menelepon",
+      "打电话|dǎ diànhuà|v.|to make a phone call|menelepon",
+      "大|dà|adj.|big; large|besar",
+      "大家|dàjiā|pron.|everyone; everybody|semua orang",
+      "到|dào|v.|to arrive; to reach|tiba; sampai",
+      "的|de|part.|possessive/modifying particle|partikel kepemilikan (-nya)",
+      "得|de|part.|structural particle for degree complement|partikel pelengkap derajat",
+      "等|děng|v.|to wait|menunggu",
+      "弟|dì|n.|younger brother|adik laki-laki",
+      "弟弟|dìdi|n.|younger brother|adik laki-laki",
+      "第一|dì-yī|num.|first|pertama",
+      "点|diǎn|n./mw.|o'clock; dot; a little|jam (pukul); titik; sedikit",
+      "电话|diànhuà|n.|telephone; phone call|telepon",
+      "电脑|diànnǎo|n.|computer|komputer",
+      "电视|diànshì|n.|television; TV|televisi",
+      "电影|diànyǐng|n.|movie; film|film; bioskop",
+      "东|dōng|n.|east|timur",
+      "东西|dōngxi|n.|thing; stuff|barang; benda",
+      "都|dōu|adv.|all; both|semua; keduanya",
+      "读|dú|v.|to read; to study|membaca",
+      "对|duì|adj./prep.|right; correct; toward|benar; terhadap",
+      "对不起|duìbuqǐ|phr.|sorry; excuse me|maaf",
+      "多|duō|adj./adv.|many; much; how (many)|banyak; berapa (tanya)",
+      "多少|duōshao|pron.|how many; how much|berapa banyak",
+      "饿|è|adj.|hungry|lapar",
+      "儿子|érzi|n.|son|anak laki-laki",
+      "二|èr|num.|two|dua",
+      "饭|fàn|n.|meal; cooked rice|nasi; makanan",
+      "饭店|fàndiàn|n.|restaurant; hotel|restoran; hotel",
+      "房间|fángjiān|n.|room|kamar; ruangan",
+      "非常|fēicháng|adv.|very; extremely|sangat; luar biasa",
+      "飞机|fēijī|n.|airplane|pesawat terbang",
+      "分|fēn|n./mw.|minute; point; cent|menit; poin; sen",
+      "分钟|fēnzhōng|n.|minute (duration)|menit (durasi)",
+      "高兴|gāoxìng|adj.|happy; glad|senang; gembira",
+      "哥|gē|n.|older brother|kakak laki-laki",
+      "哥哥|gēge|n.|older brother|kakak laki-laki",
+      "个|gè|mw.|general measure word|kata satuan umum (buah/orang)",
+      "给|gěi|v./prep.|to give; for; to|memberi; untuk",
+      "工作|gōngzuò|n./v.|work; job; to work|pekerjaan; bekerja",
+      "狗|gǒu|n.|dog|anjing",
+      "贵|guì|adj.|expensive; noble|mahal",
+      "国|guó|n.|country; nation|negara",
+      "国家|guójiā|n.|country; nation|negara",
+      "还|hái|adv.|still; also; yet|masih; juga",
+      "孩子|háizi|n.|child; kid|anak",
+      "汉语|Hànyǔ|n.|Mandarin Chinese|bahasa Mandarin",
+      "好|hǎo|adj.|good; well; fine|baik; bagus",
+      "好吃|hǎochī|adj.|delicious; tasty|enak; lezat",
+      "好看|hǎokàn|adj.|good-looking; nice|bagus dilihat; indah",
+      "好听|hǎotīng|adj.|pleasant to hear|merdu; enak didengar",
+      "好玩|hǎowán|adj.|fun; interesting|menyenangkan; seru",
+      "号|hào|n.|number; date|nomor; tanggal",
+      "喝|hē|v.|to drink|minum",
+      "和|hé|conj./prep.|and; with|dan; dengan",
+      "很|hěn|adv.|very|sangat",
+      "后|hòu|n.|back; behind; after|belakang; setelah",
+      "后天|hòutiān|n.|day after tomorrow|lusa",
+      "花|huā|n./v.|flower; to spend|bunga; menghabiskan",
+      "话|huà|n.|words; speech; talk|perkataan; ucapan",
+      "坏|huài|adj.|bad; broken|buruk; rusak",
+      "回|huí|v.|to return; to go back|kembali; pulang",
+      "回答|huídá|v./n.|to answer; reply|menjawab; jawaban",
+      "会|huì|v.|can (learned skill); will|bisa (keahlian); akan",
+      "火车|huǒchē|n.|train|kereta api",
+      "机场|jīchǎng|n.|airport|bandara",
+      "鸡蛋|jīdàn|n.|chicken egg|telur ayam",
+      "几|jǐ|pron.|how many (small number); several|berapa (jumlah kecil)",
+      "记|jì|v.|to remember; to note down|mengingat; mencatat",
+      "家|jiā|n.|home; family|rumah; keluarga",
+      "间|jiān|mw.|measure word for rooms|kata satuan ruangan",
+      "见|jiàn|v.|to see; to meet|melihat; bertemu",
+      "见面|jiànmiàn|v.|to meet in person|bertemu muka",
+      "叫|jiào|v.|to call; to be named|memanggil; bernama",
+      "教|jiāo|v.|to teach|mengajar",
+      "姐|jiě|n.|older sister|kakak perempuan",
+      "姐姐|jiějie|n.|older sister|kakak perempuan",
+      "介绍|jièshào|v.|to introduce|memperkenalkan",
+      "今年|jīnnián|n.|this year|tahun ini",
+      "今天|jīntiān|n.|today|hari ini",
+      "进|jìn|v.|to enter|masuk",
+      "九|jiǔ|num.|nine|sembilan",
+      "就|jiù|adv.|at once; right away; simply|langsung; saja; maka",
+      "觉得|juéde|v.|to feel; to think|merasa; berpendapat",
+      "开|kāi|v.|to open; to drive; to turn on|membuka; menyetir; menyalakan",
+      "开车|kāichē|v.|to drive a car|menyetir mobil",
+      "看|kàn|v.|to look; to watch; to read|melihat; menonton; membaca",
+      "看见|kànjiàn|v.|to see; to catch sight of|terlihat; melihat",
+      "考试|kǎoshì|n./v.|exam; test; to take an exam|ujian",
+      "渴|kě|adj.|thirsty|haus",
+      "课|kè|n.|class; lesson|pelajaran; kelas",
+      "课本|kèběn|n.|textbook|buku pelajaran",
+      "客气|kèqi|adj.|polite; courteous|sopan; sungkan",
+      "口|kǒu|n./mw.|mouth; measure word for family members|mulut; kata satuan anggota keluarga",
+      "块|kuài|mw.|yuan (currency); piece|yuan (uang); potong",
+      "快|kuài|adj./adv.|fast; quick; soon|cepat; segera",
+      "来|lái|v.|to come|datang",
+      "老师|lǎoshī|n.|teacher|guru",
+      "了|le|part.|particle for completed action / new situation|partikel sudah/perubahan keadaan",
+      "冷|lěng|adj.|cold|dingin",
+      "里|lǐ|n.|inside; in|di dalam",
+      "两|liǎng|num.|two (before measure words)|dua (sebelum kata satuan)",
+      "零|líng|num.|zero|nol",
+      "六|liù|num.|six|enam",
+      "楼|lóu|n.|building; floor|gedung; lantai",
+      "路|lù|n.|road; way|jalan",
+      "妈妈|māma|n.|mom; mother|ibu; mama",
+      "马路|mǎlù|n.|road; street|jalan raya",
+      "马上|mǎshàng|adv.|immediately; right away|segera; langsung",
+      "吗|ma|part.|question particle|partikel tanya (apakah)",
+      "买|mǎi|v.|to buy|membeli",
+      "慢|màn|adj.|slow|lambat",
+      "忙|máng|adj.|busy|sibuk",
+      "毛|máo|mw./n.|0.1 yuan (dime); hair/feather|bulu; 0,1 yuan",
+      "没|méi|adv.|not; have not|tidak; belum",
+      "没关系|méi guānxi|phr.|it doesn't matter; never mind|tidak apa-apa",
+      "没什么|méi shénme|phr.|it's nothing; you're welcome|bukan apa-apa",
+      "没事|méishì|phr.|it's okay; no problem|tidak ada masalah",
+      "没有|méiyǒu|v./adv.|don't have; there is not|tidak punya; belum",
+      "妹|mèi|n.|younger sister|adik perempuan",
+      "妹妹|mèimei|n.|younger sister|adik perempuan",
+      "门|mén|n.|door; gate|pintu; gerbang",
+      "门口|ménkǒu|n.|doorway; entrance|pintu masuk; depan pintu",
+      "米饭|mǐfàn|n.|cooked white rice|nasi putih",
+      "面包|miànbāo|n.|bread|roti",
+      "面条|miàntiáo|n.|noodles|mi",
+      "明白|míngbai|v./adj.|to understand; clear|mengerti; paham",
+      "明年|míngnián|n.|next year|tahun depan",
+      "明天|míngtiān|n.|tomorrow|besok",
+      "名字|míngzi|n.|name|nama",
+      "拿|ná|v.|to take; to hold|mengambil; memegang",
+      "哪|nǎ|pron.|which|yang mana",
+      "哪儿|nǎr|pron.|where|di mana",
+      "哪里|nǎli|pron.|where|di mana",
+      "那|nà|pron.|that|itu",
+      "那儿|nàr|pron.|there|di sana",
+      "那里|nàli|pron.|there|di sana",
+      "奶奶|nǎinai|n.|grandmother (paternal)|nenek",
+      "男|nán|adj.|male|laki-laki; pria",
+      "男孩|nánhái|n.|boy|anak laki-laki",
+      "男朋友|nánpéngyou|n.|boyfriend|pacar laki-laki",
+      "男人|nánrén|n.|man|pria dewasa",
+      "南|nán|n.|south|selatan",
+      "难|nán|adj.|difficult; hard|sulit; susah",
+      "呢|ne|part.|question particle for bounce-back questions|partikel tanya balik",
+      "能|néng|v.|can; to be able to|bisa; mampu",
+      "你|nǐ|pron.|you (singular)|kamu; Anda",
+      "你们|nǐmen|pron.|you (plural)|kalian",
+      "年|nián|n.|year|tahun",
+      "您|nín|pron.|you (polite)|Anda (sopan)",
+      "牛奶|niúnǎi|n.|cow's milk|susu sapi",
+      "女|nǚ|adj.|female|perempuan; wanita",
+      "女儿|nǚ'ér|n.|daughter|anak perempuan",
+      "女孩|nǚhái|n.|girl|anak perempuan",
+      "女朋友|nǚpéngyou|n.|girlfriend|pacar perempuan",
+      "女人|nǚrén|n.|woman|wanita dewasa",
+      "旁边|pángbiān|n.|side; beside|di samping; sebelah",
+      "跑|pǎo|v.|to run|berlari",
+      "朋友|péngyou|n.|friend|teman",
+      "便宜|piányi|adj.|cheap; inexpensive|murah",
+      "票|piào|n.|ticket|tiket",
+      "漂亮|piàoliang|adj.|pretty; beautiful|cantik; indah",
+      "苹果|píngguǒ|n.|apple|apel",
+      "七|qī|num.|seven|tujuh",
+      "起床|qǐchuáng|v.|to get up (from bed)|bangun tidur",
+      "起来|qǐlái|v.|to get up; to stand up|bangun; berdiri",
+      "汽车|qìchē|n.|car; automobile|mobil",
+      "前|qián|n.|front; before|depan; sebelum",
+      "前天|qiántiān|n.|day before yesterday|kemarin lusa",
+      "钱|qián|n.|money|uang",
+      "钱包|qiánbāo|n.|wallet; purse|dompet",
+      "请|qǐng|v.|please; to invite|silakan; mengundang",
+      "请假|qǐngjià|v.|to ask for leave|meminta izin cuti/absen",
+      "请问|qǐngwèn|v.|excuse me, may I ask...|permisi, boleh tanya...",
+      "去|qù|v.|to go|pergi",
+      "去年|qùnián|n.|last year|tahun lalu",
+      "热|rè|adj.|hot; warm|panas",
+      "人|rén|n.|person; people|orang; manusia",
+      "认识|rènshi|v.|to know (someone); to recognize|kenal; mengenal",
+      "日|rì|n.|day; sun|hari; matahari",
+      "三|sān|num.|three|tiga",
+      "商店|shāngdiàn|n.|shop; store|toko",
+      "上|shàng|n./v.|up; on; to go up / attend|atas; naik; masuk (kelas)",
+      "上班|shàngbān|v.|to go to work|masuk kerja",
+      "上午|shàngwǔ|n.|morning (before noon)|pagi menjelang siang",
+      "上学|shàngxué|v.|to go to school|berangkat sekolah",
+      "少|shǎo|adj.|few; little|sedikit",
+      "谁|shéi|pron.|who|siapa",
+      "什么|shénme|pron.|what|apa",
+      "生病|shēngbìng|v.|to fall sick|jatuh sakit",
+      "生日|shēngrì|n.|birthday|ulang tahun",
+      "十|shí|num.|ten|sepuluh",
+      "时候|shíhou|n.|time; moment|waktu; saat",
+      "时间|shíjiān|n.|time; duration|waktu; durasi",
+      "事|shì|n.|matter; affair; business|urusan; hal",
+      "是|shì|v.|to be; yes|adalah; ya",
+      "手|shǒu|n.|hand|tangan",
+      "手机|shǒujī|n.|mobile phone; cellphone|ponsel; HP",
+      "书|shū|n.|book|buku",
+      "书包|shūbāo|n.|schoolbag; backpack|tas sekolah",
+      "书店|shūdiàn|n.|bookstore|toko buku",
+      "树|shù|n.|tree|pohon",
+      "水|shuǐ|n.|water|air",
+      "水果|shuǐguǒ|n.|fruit|buah-buahan",
+      "睡觉|shuìjiào|v.|to sleep|tidur",
+      "说|shuō|v.|to speak; to say|berbicara; berkata",
+      "说话|shuōhuà|v.|to talk; to speak|berbicara",
+      "四|sì|num.|four|empat",
+      "送|sòng|v.|to deliver; to see off; to gift|mengantar; menghadiahkan",
+      "岁|suì|mw.|years old|tahun (umur)",
+      "他|tā|pron.|he; him|dia (laki-laki)",
+      "他们|tāmen|pron.|they; them|mereka",
+      "她|tā|pron.|she; her|dia (perempuan)",
+      "她们|tāmen|pron.|they; them (female)|mereka (perempuan)",
+      "太|tài|adv.|too; excessively|terlalu; sangat",
+      "天|tiān|n.|day; sky|hari; langit",
+      "天气|tiānqì|n.|weather|cuaca",
+      "听|tīng|v.|to listen|mendengar",
+      "听到|tīngdào|v.|to hear|terdengar",
+      "听见|tīngjiàn|v.|to hear|mendengar",
+      "同学|tóngxué|n.|classmate|teman sekelas",
+      "外|wài|n.|outside; foreign|luar",
+      "外边|wàibiān|n.|outside|di luar",
+      "玩|wán|v.|to play; to have fun|bermain",
+      "晚|wǎn|adj./n.|late; evening|terlambat; malam",
+      "晚饭|wǎnfàn|n.|dinner; supper|makan malam",
+      "晚上|wǎnshang|n.|evening; night|malam hari",
+      "忘|wàng|v.|to forget|lupa",
+      "问|wèn|v.|to ask|bertanya",
+      "我|wǒ|pron.|I; me|saya; aku",
+      "我们|wǒmen|pron.|we; us|kami; kita",
+      "五|wǔ|num.|five|lima",
+      "午饭|wǔfàn|n.|lunch|makan siang",
+      "西|xī|n.|west|barat",
+      "西瓜|xīguā|n.|watermelon|semangka",
+      "喜欢|xǐhuan|v.|to like|suka; menyukai",
+      "下|xià|n./v.|down; below; next; to go down|bawah; turun; berikutnya",
+      "下班|xiàbān|v.|to get off work|pulang kerja",
+      "下午|xiàwǔ|n.|afternoon|sore hari",
+      "下雨|xiàyǔ|v.|to rain|turun hujan",
+      "先生|xiānsheng|n.|Mr.; sir; husband|tuan; bapak; suami",
+      "现在|xiànzài|n.|now|sekarang",
+      "想|xiǎng|v.|to want; to think; to miss|ingin; berpikir; rindu",
+      "小|xiǎo|adj.|small; little|kecil",
+      "小孩|xiǎohái|n.|child; kid|anak kecil",
+      "小姐|xiǎojiě|n.|Miss; young lady|nona; mbak",
+      "小朋友|xiǎopéngyou|n.|child; little friend|anak-anak",
+      "小时|xiǎoshí|n.|hour|jam (durasi)",
+      "小学|xiǎoxué|n.|elementary school|sekolah dasar (SD)",
+      "笑|xiào|v.|to laugh; to smile|tertawa; tersenyum",
+      "写|xiě|v.|to write|menulis",
+      "谢谢|xièxie|v.|to thank; thanks|terima kasih",
+      "新|xīn|adj.|new|baru",
+      "星期|xīngqī|n.|week|minggu (pekan)",
+      "星期日|xīngqīrì|n.|Sunday|hari Minggu",
+      "星期天|xīngqītiān|n.|Sunday|hari Minggu",
+      "行|xíng|v./adj.|all right; OK; capable|boleh; oke",
+      "休息|xiūxi|v.|to rest|beristirahat",
+      "学|xué|v.|to learn; to study|belajar",
+      "学生|xuésheng|n.|student|siswa; pelajar",
+      "学习|xuéxí|v.|to study; to learn|belajar",
+      "学校|xuéxiào|n.|school|sekolah",
+      "雪|xuě|n.|snow|salju",
+      "一|yī|num.|one|satu",
+      "一点儿|yìdiǎnr|num.|a little bit|sedikit",
+      "一起|yìqǐ|adv.|together|bersama-sama",
+      "一下|yíxià|num.|a bit; once (brief action)|sebentar; sekali",
+      "衣服|yīfu|n.|clothes; clothing|pakaian; baju",
+      "医生|yīshēng|n.|doctor|dokter",
+      "医院|yīyuàn|n.|hospital|rumah sakit",
+      "一半|yíbàn|num.|half|separuh; setengah",
+      "一会儿|yíhuìr|n.|a moment; a while|sebentar",
+      "一样|yíyàng|adj.|same; alike|sama",
+      "有|yǒu|v.|to have; there is|punya; ada",
+      "有的|yǒude|pron.|some|sebagian; ada yang",
+      "有名|yǒumíng|adj.|famous; well-known|terkenal",
+      "有时候|yǒushíhou|adv.|sometimes|kadang-kadang",
+      "右|yòu|n.|right (direction)|kanan",
+      "右边|yòubiān|n.|right side|sebelah kanan",
+      "雨|yǔ|n.|rain|hujan",
+      "元|yuán|mw.|yuan (Chinese currency)|yuan (mata uang Tiongkok)",
+      "远|yuǎn|adj.|far|jauh",
+      "月|yuè|n.|month; moon|bulan",
+      "再|zài|adv.|again|lagi",
+      "再见|zàijiàn|v.|goodbye; see you again|sampai jumpa",
+      "在|zài|v./prep.|at; in; to be (in a place)|di; sedang",
+      "早上|zǎoshang|n.|early morning|pagi hari",
+      "怎么|zěnme|pron.|how; why|bagaimana",
+      "怎么样|zěnmeyàng|pron.|how about; how is it|bagaimana kabarnya/pendapatmu",
+      "找|zhǎo|v.|to look for; to find|mencari",
+      "这|zhè|pron.|this|ini",
+      "这儿|zhèr|pron.|here|di sini",
+      "这里|zhèlǐ|pron.|here|di sini",
+      "真|zhēn|adv./adj.|really; truly; real|sungguh; benar-benar",
+      "正在|zhèngzài|adv.|in the process of (-ing)|sedang",
+      "知道|zhīdào|v.|to know|tahu; mengetahui",
+      "中国|Zhōngguó|n.|China|Tiongkok",
+      "中文|Zhōngwén|n.|Chinese language|bahasa Mandarin",
+      "中午|zhōngwǔ|n.|noon; midday|tengah hari",
+      "住|zhù|v.|to live; to reside|tinggal",
+      "桌子|zhuōzi|n.|table; desk|meja",
+      "字|zì|n.|character; word|huruf; aksara",
+      "昨天|zuótiān|n.|yesterday|kemarin",
+      "坐|zuò|v.|to sit; to travel by|duduk; naik (kendaraan)",
+      "做|zuò|v.|to do; to make|melakukan; membuat",
+      "做饭|zuòfàn|v.|to cook a meal|memasak"
+    ];
+
+    const HSK1_WORDS = RAW_HSK1_300.map((entry, idx) => {
+      const [hanzi, pinyin, pos, en, id] = entry.split('|');
+      const chars = Array.from(hanzi).filter(ch => /[\u4e00-\u9fff]/.test(ch));
+      return { id: idx + 1, hanzi, chars, pinyin, pos, en, idText: id };
+    });
+
+    // =========================================================================
+    // 3. BILINGUAL UI DICTIONARY (INDONESIAN & ENGLISH)
+    // =========================================================================
+    const I18N = {
+      id: {
+        appTitle: 'Menulis HSK 1',
+        appSubtitle: '300 Kosakata · Kaligrafi Vektor & Apple Pencil',
+        tabPractice: 'Latihan Menulis',
+        tabVocab: 'Daftar Kosakata (300)',
+        tabSheet: 'Sheet Rekap',
+        btnPrev: 'Sebelumnya',
+        btnNext: 'Berikutnya',
+        wordLabel: 'Kata',
+        btnPickWord: 'Pilih Kata',
+        btnAudioNormal: 'Normal 1.0x',
+        btnAudioSlow: 'Lambat 0.65x',
+        charOrderLabel: 'Urutan Karakter dalam Kata',
+        modeSectionLabel: 'Mode Latihan Menulis',
+        modeGuidedTitle: '🎯 Panduan Bertahap',
+        modeGuidedDesc: 'Yellow Guide + lencana panah arah halus per goresan',
+        modeRecallTitle: '🧠 Ujian Ingatan',
+        modeRecallDesc: 'Tanpa bayangan huruf; uji hafalan urutan goresan',
+        modeFreeTitle: '✍️ Tulis Bebas',
+        modeFreeDesc: 'Tulis bebas tanpa penguncian goresan otomatis',
+        bestScoreTitle: 'Rekor Terbaik Kata Ini:',
+        bestScoreNone: 'Belum dinilai',
+        strokeCount: (cur, tot) => `Goresan: ${cur} / ${tot}`,
+        freeModeCount: (tot) => `Mode Bebas (${tot} goresan)`,
+        vectorActive: 'Vektor Kuas Aktif',
+        vectorLoading: 'Memuat Vektor...',
+        vectorOffline: 'Mode Offline Cadangan',
+        btnHint: 'Intip Panduan',
+        touchReady: 'Engine Aktif · Sentuh untuk menulis',
+        touchWriting: (x, y) => `Menulis... X:${x}, Y:${y}`,
+        btnWatch: 'Lihat Urutan',
+        btnSkip: 'Lewati Goresan',
+        btnResetStrokes: 'Ulang Goresan',
+        btnFinish: 'Selesai & Nilai',
+        vocabHeading: 'Kurikulum Resmi HSK 3.0 Level 1 (300 Kosakata)',
+        vocabSubheading: 'Cari Hanzi, Pinyin, nomor, arti Indonesia, atau arti Inggris.',
+        vocabMastered: (n) => `Dikuasai: ${n} / 300`,
+        searchPlaceholder: 'Cari nomor (#1), Hanzi (爱), Pinyin (ai), arti Indonesia, atau English...',
+        batchAll: 'Semua (300)',
+        vocabPracticeBtn: 'Latih',
+        vocabUnrated: 'Belum',
+        kpiPracticed: 'Kata Dilatih',
+        kpiAvg: 'Rata-rata Nilai',
+        kpiTop: 'Predikat Tertinggi',
+        sheetHeading: '📊 Sheet Rekap & Bukti Tulisan',
+        sheetSubheading: 'Tersimpan otomatis di Safari iPad mini Anda.',
+        btnCsv: 'Download Sheet (.CSV)',
+        btnCopy: 'Salin Laporan',
+        btnResetData: 'Reset Data',
+        thTime: 'Waktu',
+        thWord: 'Kosakata',
+        thDrawing: 'Tulisan Anda',
+        thMode: 'Mode',
+        thScore: 'Skor',
+        thGrade: 'Predikat',
+        sheetEmpty: 'Belum ada rekaman latihan. Selesaikan satu kata di tab Latihan Menulis untuk menyimpan nilainya.',
+        modalEyebrow: 'Evaluasi Selesai',
+        modalUserLabel: 'Goresan Asli Anda',
+        modalRefLabel: 'Bentuk Standar',
+        modalScoreLabel: 'Skor Akurasi',
+        modalRetry: 'Latih Ulang',
+        modalSaveNext: 'Simpan ke Sheet & Next →',
+        feedbackS: 'Sempurna! Urutan goresan dan arah tarikan kuas sangat presisi.',
+        feedbackA: 'Sangat baik! Hampir semua goresan langsung tepat sesuai panah arah.',
+        feedbackB: 'Cukup baik! Perhatikan titik awal nomor merah sebelum menarik garis.',
+        feedbackC: 'Bagus! Semua karakter selesai. Ulangi sekali lagi agar urutan goresan makin lancar.',
+        resetTitle: 'Hapus Semua Data Sheet?',
+        resetDesc: 'Seluruh catatan skor dan gambar tulisan pada Sheet Rekap akan dihapus permanen.',
+        resetCancel: 'Batal',
+        resetConfirm: 'Ya, Hapus',
+        toastStrokeWrong: 'Arah/posisi goresan belum pas — ikuti nomor panah merah',
+        toastWriteFirst: 'Tulis karakter terlebih dahulu di kotak Tianzige!',
+        toastCharDone: (ch) => `Karakter "${ch}" selesai! Lanjut karakter berikutnya...`,
+        toastHintShown: 'Panduan Yellow Guide & panah arah ditampilkan',
+        toastSaved: (hz, gr) => `Tersimpan di Sheet: ${hz} (${gr})`,
+        toastSheetEmpty: 'Sheet masih kosong',
+        toastCsvOk: 'File CSV berhasil diunduh!',
+        toastCopyOk: 'Laporan nilai disalin ke clipboard!',
+        toastResetOk: 'Sheet Rekap telah direset',
+        modeShort: { guided: 'Panduan', recall: 'Ujian', free: 'Bebas' },
+        posMap: {
+          'v.': 'Kata Kerja',
+          'n.': 'Kata Benda',
+          'num.': 'Bilangan',
+          'adj.': 'Kata Sifat',
+          'pron.': 'Kata Ganti',
+          'adv.': 'Kata Keterangan',
+          'prep.': 'Kata Depan',
+          'conj.': 'Kata Sambung',
+          'mw.': 'Kata Satuan',
+          'part.': 'Partikel',
+          'phr.': 'Ungkapan',
+          'n./v.': 'Kata Benda / Kerja',
+          'v./adj.': 'Kata Kerja / Sifat',
+          'adj./n.': 'Kata Sifat / Benda',
+          'adj./prep.': 'Kata Sifat / Depan',
+          'adj./adv.': 'Kata Sifat / Keterangan',
+          'n./mw.': 'Kata Benda / Satuan',
+          'v./prep.': 'Kata Kerja / Depan',
+          'conj./prep.': 'Kata Sambung / Depan',
+          'v./n.': 'Kata Kerja / Benda',
+          'mw./n.': 'Kata Satuan / Benda',
+          'v./adv.': 'Kata Kerja / Keterangan',
+          'v./adj.': 'Kata Kerja / Sifat',
+          'adv./adj.': 'Kata Keterangan / Sifat'
+        }
+      },
+      en: {
+        appTitle: 'Write HSK 1',
+        appSubtitle: '300 Words · Vector Calligraphy & Apple Pencil',
+        tabPractice: 'Writing Practice',
+        tabVocab: 'Vocabulary List (300)',
+        tabSheet: 'Recap Sheet',
+        btnPrev: 'Previous',
+        btnNext: 'Next',
+        wordLabel: 'Word',
+        btnPickWord: 'Choose Word',
+        btnAudioNormal: 'Normal 1.0x',
+        btnAudioSlow: 'Slow 0.65x',
+        charOrderLabel: 'Character Sequence in Word',
+        modeSectionLabel: 'Writing Practice Mode',
+        modeGuidedTitle: '🎯 Guided Strokes',
+        modeGuidedDesc: 'Yellow Guide + smooth numbered direction arrows per stroke',
+        modeRecallTitle: '🧠 Memory Test',
+        modeRecallDesc: 'No background trace; test stroke order recall',
+        modeFreeTitle: '✍️ Free Writing',
+        modeFreeDesc: 'Write freely without automatic stroke locking',
+        bestScoreTitle: 'Best Score for This Word:',
+        bestScoreNone: 'Not graded yet',
+        strokeCount: (cur, tot) => `Stroke: ${cur} / ${tot}`,
+        freeModeCount: (tot) => `Free Mode (${tot} strokes)`,
+        vectorActive: 'Brush Vector Active',
+        vectorLoading: 'Loading Vector...',
+        vectorOffline: 'Offline Fallback Mode',
+        btnHint: 'Peek Guide',
+        touchReady: 'Engine Active · Touch to write',
+        touchWriting: (x, y) => `Writing... X:${x}, Y:${y}`,
+        btnWatch: 'Watch Order',
+        btnSkip: 'Skip Stroke',
+        btnResetStrokes: 'Reset Strokes',
+        btnFinish: 'Finish & Grade',
+        vocabHeading: 'Official HSK 3.0 Level 1 Curriculum (300 Words)',
+        vocabSubheading: 'Search by Hanzi, Pinyin, number, English, or Indonesian meaning.',
+        vocabMastered: (n) => `Mastered: ${n} / 300`,
+        searchPlaceholder: 'Search number (#1), Hanzi (爱), Pinyin (ai), English, or Indonesian...',
+        batchAll: 'All (300)',
+        vocabPracticeBtn: 'Practice',
+        vocabUnrated: 'New',
+        kpiPracticed: 'Words Practiced',
+        kpiAvg: 'Average Score',
+        kpiTop: 'Highest Rank',
+        sheetHeading: '📊 Recap Sheet & Handwriting Proof',
+        sheetSubheading: 'Automatically saved in your iPad mini Safari browser.',
+        btnCsv: 'Download Sheet (.CSV)',
+        btnCopy: 'Copy Report',
+        btnResetData: 'Reset Data',
+        thTime: 'Time',
+        thWord: 'Vocabulary',
+        thDrawing: 'Your Writing',
+        thMode: 'Mode',
+        thScore: 'Score',
+        thGrade: 'Rank',
+        sheetEmpty: 'No practice records yet. Complete a word in Writing Practice to record your score.',
+        modalEyebrow: 'Evaluation Complete',
+        modalUserLabel: 'Your Actual Strokes',
+        modalRefLabel: 'Standard Reference',
+        modalScoreLabel: 'Accuracy Score',
+        modalRetry: 'Retry Word',
+        modalSaveNext: 'Save to Sheet & Next →',
+        feedbackS: 'Outstanding! Stroke order and brush direction are remarkably accurate.',
+        feedbackA: 'Great job! Almost every stroke matched the direction arrows on the first try.',
+        feedbackB: 'Good effort! Watch the red numbered starting point before pulling each stroke.',
+        feedbackC: 'Nice work completing the character! Try once more to build smoother stroke muscle memory.',
+        resetTitle: 'Delete All Sheet Data?',
+        resetDesc: 'All recorded scores and handwriting thumbnails in the Recap Sheet will be permanently deleted.',
+        resetCancel: 'Cancel',
+        resetConfirm: 'Yes, Delete',
+        toastStrokeWrong: 'Stroke direction/position off — follow the red numbered arrow',
+        toastWriteFirst: 'Please write the character inside the Tianzige box first!',
+        toastCharDone: (ch) => `Character "${ch}" done! Moving to next character...`,
+        toastHintShown: 'Yellow Guide & direction arrows revealed',
+        toastSaved: (hz, gr) => `Saved to Sheet: ${hz} (${gr})`,
+        toastSheetEmpty: 'Recap Sheet is currently empty',
+        toastCsvOk: 'CSV file downloaded!',
+        toastCopyOk: 'Score report copied to clipboard!',
+        toastResetOk: 'Recap Sheet has been reset',
+        modeShort: { guided: 'Guided', recall: 'Memory', free: 'Free' },
+        posMap: {
+          'v.': 'Verb',
+          'n.': 'Noun',
+          'num.': 'Number',
+          'adj.': 'Adjective',
+          'pron.': 'Pronoun',
+          'adv.': 'Adverb',
+          'prep.': 'Preposition',
+          'conj.': 'Conjunction',
+          'mw.': 'Measure Word',
+          'part.': 'Particle',
+          'phr.': 'Phrase',
+          'n./v.': 'Noun / Verb',
+          'v./adj.': 'Verb / Adjective',
+          'adj./n.': 'Adjective / Noun',
+          'adj./prep.': 'Adjective / Preposition',
+          'adj./adv.': 'Adjective / Adverb',
+          'n./mw.': 'Noun / Measure Word',
+          'v./prep.': 'Verb / Preposition',
+          'conj./prep.': 'Conjunction / Preposition',
+          'v./n.': 'Verb / Noun',
+          'mw./n.': 'Measure Word / Noun',
+          'v./adv.': 'Verb / Adverb',
+          'adv./adj.': 'Adverb / Adjective'
+        }
+      }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    let currentLang = SafeStorage.get('hsk1_lang', 'id');
+    if (currentLang !== 'id' && currentLang !== 'en') currentLang = 'id';
+
+    let currentWordIdx = SafeStorage.get('hsk1_last_word_idx', 0);
+    if (currentWordIdx < 0 || currentWordIdx >= HSK1_WORDS.length) currentWordIdx = 0;
+
+    let currentCharIdx = 0;
+    let practiceMode = 'guided'; // 'guided' | 'recall' | 'free'
+    let vocabBatchFilter = 'ALL';
+
+    let sheetRecords = SafeStorage.get('hsk1_sheet_records', []);
+    let bestScores = SafeStorage.get('hsk1_best_scores', {});
+
+    const vectorCache = {};
+    let activeVectorData = null;
+    let currentStrokeIdx = 0;
+    let charMistakes = [];
+    let charThumbnails = [];
+    let temporaryHintVisible = false;
+    let pendingModalResult = null;
+
+    // Pulse animation for Yellow Guide
+    let pulsePhase = 0;
+    let pulseRafId = null;
+
+    // Stroke order watch animation
+    let isAnimatingOrder = false;
+    let animStrokeIdx = 0;
+    let animProgress = 0;
+    let animFrameId = null;
+
+    // Touch & pointer state
+    const CANVAS_SIZE = 340;
+    let isPointerDown = false;
+    let currentUserStroke = [];
+    let userDrawnStrokes = [];
+
+    const canvas = document.getElementById('hanzi-canvas');
+    const ctx = canvas.getContext('2d');
+    const containerEl = document.getElementById('tianzige-container');
+    const touchBadgeEl = document.getElementById('touch-status-badge');
+
+    // =========================================================================
+    // 5. LANGUAGE SWITCHING & LOCALIZATION UPDATER
+    // =========================================================================
+    function t() {
+      return I18N[currentLang];
+    }
+
+    function setLanguage(lang) {
+      if (lang !== 'id' && lang !== 'en') return;
+      currentLang = lang;
+      SafeStorage.set('hsk1_lang', lang);
+      document.documentElement.lang = lang;
+
+      document.getElementById('lang-btn-id').classList.toggle('active', lang === 'id');
+      document.getElementById('lang-btn-en').classList.toggle('active', lang === 'en');
+
+      applyLocalization();
+    }
+
+    function applyLocalization() {
+      const dict = t();
+
+      document.getElementById('ui-app-title').textContent = dict.appTitle;
+      document.getElementById('ui-app-subtitle').textContent = dict.appSubtitle;
+      document.getElementById('ui-tab-practice').textContent = dict.tabPractice;
+      document.getElementById('ui-tab-vocab').textContent = dict.tabVocab;
+      document.getElementById('ui-tab-sheet').textContent = dict.tabSheet;
+
+      document.getElementById('ui-btn-prev').textContent = dict.btnPrev;
+      document.getElementById('ui-btn-next').textContent = dict.btnNext;
+      document.getElementById('ui-word-label').textContent = dict.wordLabel;
+      document.getElementById('ui-btn-pick-word').textContent = dict.btnPickWord;
+
+      document.getElementById('ui-btn-audio-normal').textContent = dict.btnAudioNormal;
+      document.getElementById('ui-btn-audio-slow').textContent = dict.btnAudioSlow;
+      document.getElementById('ui-char-order-label').textContent = dict.charOrderLabel;
+      document.getElementById('ui-mode-section-label').textContent = dict.modeSectionLabel;
+      document.getElementById('ui-mode-guided-title').textContent = dict.modeGuidedTitle;
+      document.getElementById('ui-mode-guided-desc').textContent = dict.modeGuidedDesc;
+      document.getElementById('ui-mode-recall-title').textContent = dict.modeRecallTitle;
+      document.getElementById('ui-mode-recall-desc').textContent = dict.modeRecallDesc;
+      document.getElementById('ui-mode-free-title').textContent = dict.modeFreeTitle;
+      document.getElementById('ui-mode-free-desc').textContent = dict.modeFreeDesc;
+      document.getElementById('ui-best-score-title').textContent = dict.bestScoreTitle;
+
+      document.getElementById('ui-btn-hint').textContent = dict.btnHint;
+      if (!isPointerDown) {
+        touchBadgeEl.textContent = dict.touchReady;
+      }
+      document.getElementById('ui-btn-watch').textContent = dict.btnWatch;
+      document.getElementById('ui-btn-skip').textContent = dict.btnSkip;
+      document.getElementById('ui-btn-reset-strokes').textContent = dict.btnResetStrokes;
+      document.getElementById('ui-btn-finish').textContent = dict.btnFinish;
+
+      // Vocab Tab
+      document.getElementById('ui-vocab-heading').textContent = dict.vocabHeading;
+      document.getElementById('ui-vocab-subheading').textContent = dict.vocabSubheading;
+      document.getElementById('vocab-search-input').placeholder = dict.searchPlaceholder;
+      document.getElementById('ui-batch-all').textContent = dict.batchAll;
+
+      // Sheet Tab
+      document.getElementById('ui-kpi-practiced').textContent = dict.kpiPracticed;
+      document.getElementById('ui-kpi-avg').textContent = dict.kpiAvg;
+      document.getElementById('ui-kpi-top').textContent = dict.kpiTop;
+      document.getElementById('ui-sheet-heading').textContent = dict.sheetHeading;
+      document.getElementById('ui-sheet-subheading').textContent = dict.sheetSubheading;
+      document.getElementById('ui-btn-csv').textContent = dict.btnCsv;
+      document.getElementById('ui-btn-copy').textContent = dict.btnCopy;
+      document.getElementById('ui-btn-reset-data').textContent = dict.btnResetData;
+      document.getElementById('ui-th-time').textContent = dict.thTime;
+      document.getElementById('ui-th-word').textContent = dict.thWord;
+      document.getElementById('ui-th-drawing').textContent = dict.thDrawing;
+      document.getElementById('ui-th-mode').textContent = dict.thMode;
+      document.getElementById('ui-th-score').textContent = dict.thScore;
+      document.getElementById('ui-th-grade').textContent = dict.thGrade;
+
+      // Modals
+      document.getElementById('ui-modal-eyebrow').textContent = dict.modalEyebrow;
+      document.getElementById('ui-modal-user-label').textContent = dict.modalUserLabel;
+      document.getElementById('ui-modal-ref-label').textContent = dict.modalRefLabel;
+      document.getElementById('ui-modal-score-label').textContent = dict.modalScoreLabel;
+      document.getElementById('ui-modal-retry').textContent = dict.modalRetry;
+      document.getElementById('ui-modal-save-next').textContent = dict.modalSaveNext;
+
+      document.getElementById('ui-reset-title').textContent = dict.resetTitle;
+      document.getElementById('ui-reset-desc').textContent = dict.resetDesc;
+      document.getElementById('ui-reset-cancel').textContent = dict.resetCancel;
+      document.getElementById('ui-reset-confirm').textContent = dict.resetConfirm;
+
+      updateActiveWordDisplay();
+      updateStrokePill();
+      updateVectorPill();
+      renderVocabList();
+      renderSheetTable();
+    }
+
+    function updateActiveWordDisplay() {
+      const word = HSK1_WORDS[currentWordIdx];
+      const dict = t();
+
+      document.getElementById('word-number-label').textContent = word.id;
+      document.getElementById('word-hanzi-display').textContent = word.hanzi;
+      document.getElementById('word-pinyin-display').textContent = word.pinyin;
+      document.getElementById('word-pos-display').textContent = dict.posMap[word.pos] || word.pos;
+
+      if (currentLang === 'id') {
+        document.getElementById('word-meaning-primary').textContent = word.idText;
+        document.getElementById('word-meaning-secondary').textContent = `EN: ${word.en}`;
+      } else {
+        document.getElementById('word-meaning-primary').textContent = word.en;
+        document.getElementById('word-meaning-secondary').textContent = `ID: ${word.idText}`;
+      }
+
+      const best = bestScores[word.hanzi];
+      document.getElementById('best-score-label').textContent = best
+        ? `${best.score} (${best.grade})`
+        : dict.bestScoreNone;
+    }
+
+    // =========================================================================
+    // 6. HIGH-DPI CANVAS & SAFARI IPADOS ZERO DEAD-ZONE TOUCH ENGINE
+    // =========================================================================
+    function setupHighDPICanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = CANVAS_SIZE * dpr;
+      canvas.height = CANVAS_SIZE * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function getCanvasCoords(e) {
+      const rect = containerEl.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length > 0 ? e.touches[0].clientY : e.clientY;
+      const x = Math.max(0, Math.min(CANVAS_SIZE, ((clientX - rect.left) / rect.width) * CANVAS_SIZE));
+      const y = Math.max(0, Math.min(CANVAS_SIZE, ((clientY - rect.top) / rect.height) * CANVAS_SIZE));
+      return { x, y };
+    }
+
+    function handleStrokeStart(e) {
+      if (e.cancelable) e.preventDefault();
+      if (isAnimatingOrder) stopStrokeAnimation();
+
+      const pt = getCanvasCoords(e);
+      isPointerDown = true;
+      currentUserStroke = [pt];
+
+      touchBadgeEl.textContent = t().touchWriting(Math.round(pt.x), Math.round(pt.y));
+      touchBadgeEl.classList.add('drawing');
+      renderCanvas();
+    }
+
+    function handleStrokeMove(e) {
+      if (!isPointerDown) return;
+      if (e.cancelable) e.preventDefault();
+
+      const pt = getCanvasCoords(e);
+      const last = currentUserStroke[currentUserStroke.length - 1];
+      if (!last || Math.hypot(pt.x - last.x, pt.y - last.y) >= 1.5) {
+        currentUserStroke.push(pt);
+      }
+      touchBadgeEl.textContent = t().touchWriting(Math.round(pt.x), Math.round(pt.y));
+      renderCanvas();
+    }
+
+    function handleStrokeEnd(e) {
+      if (!isPointerDown) return;
+      if (e && e.cancelable) e.preventDefault();
+      isPointerDown = false;
+
+      touchBadgeEl.textContent = t().touchReady;
+      touchBadgeEl.classList.remove('drawing');
+
+      if (currentUserStroke.length > 0) {
+        evaluateCompletedUserStroke(currentUserStroke);
+      }
+      currentUserStroke = [];
+      renderCanvas();
+    }
+
+    containerEl.addEventListener('pointerdown', handleStrokeStart, { passive: false });
+    containerEl.addEventListener('pointermove', handleStrokeMove, { passive: false });
+    window.addEventListener('pointerup', handleStrokeEnd, { passive: false });
+    window.addEventListener('pointercancel', handleStrokeEnd, { passive: false });
+
+    containerEl.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+    containerEl.addEventListener('touchmove', (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false });
+
+    // =========================================================================
+    // 7. CALLIGRAPHY VECTOR DATA & SMOOTH SPLINE INTERPOLATION
+    // =========================================================================
+    async function loadCharacterVectorData(char) {
+      if (vectorCache[char]) return vectorCache[char];
+
+      const pill = document.getElementById('vector-source-pill');
+      pill.textContent = t().vectorLoading;
+      pill.style.background = '#FFFBEB';
+      pill.style.color = '#92400E';
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        const url = `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(char)}.json`;
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (res.ok) {
+          const json = await res.json();
+          if (json && Array.isArray(json.strokes) && Array.isArray(json.medians)) {
+            const parsed = { strokes: json.strokes, medians: json.medians, isFallback: false };
+            vectorCache[char] = parsed;
+            return parsed;
+          }
+        }
+      } catch (err) {}
+
+      const fallbackData = {
+        strokes: [],
+        medians: [
+          [[220, 620], [512, 635], [800, 620]],
+          [[512, 780], [512, 480], [512, 160]],
+          [[460, 520], [320, 340], [200, 200]],
+          [[560, 520], [700, 340], [830, 200]]
+        ],
+        isFallback: true,
+        fallbackChar: char
+      };
+      vectorCache[char] = fallbackData;
+      return fallbackData;
+    }
+
+    function updateVectorPill() {
+      const pill = document.getElementById('vector-source-pill');
+      if (!activeVectorData) return;
+      if (activeVectorData.isFallback) {
+        pill.textContent = t().vectorOffline;
+        pill.style.background = '#F1F5F9';
+        pill.style.color = '#475569';
+      } else {
+        pill.textContent = t().vectorActive;
+        pill.style.background = '#ECFDF5';
+        pill.style.color = '#065F46';
+      }
+    }
+
+    function dataPointToCanvas([xData, yData]) {
+      const margin = CANVAS_SIZE * 0.13;
+      const drawArea = CANVAS_SIZE - margin * 2;
+      const x = margin + (xData / 1024) * drawArea;
+      const y = margin + ((900 - yData) / 1024) * drawArea;
+      return { x, y };
+    }
+
+    function smoothMedianPoints(rawMedian) {
+      const pts = rawMedian.map(dataPointToCanvas);
+      if (pts.length <= 2) return pts;
+
+      const smoothed = [];
+      const segmentsPerSpan = 10;
+
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i === 0 ? i : i - 1];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+
+        for (let step = 0; step < segmentsPerSpan; step++) {
+          const tVal = step / segmentsPerSpan;
+          const t2 = tVal * tVal;
+          const t3 = t2 * tVal;
+
+          const x = 0.5 * (
+            (2 * p1.x) +
+            (-p0.x + p2.x) * tVal +
+            (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 +
+            (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3
+          );
+          const y = 0.5 * (
+            (2 * p1.y) +
+            (-p0.y + p2.y) * tVal +
+            (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 +
+            (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3
+          );
+          smoothed.push({ x, y });
+        }
+      }
+      smoothed.push(pts[pts.length - 1]);
+      return smoothed;
+    }
+
+    // =========================================================================
+    // 8. RENDER TIANZIGE, PULSING YELLOW GUIDE (#F5B82E) & SMOOTH NUMBERED ARROWS
+    // =========================================================================
+    function drawTianzigeGrid() {
+      ctx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+      ctx.save();
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, 14, CANVAS_SIZE - 28, CANVAS_SIZE - 28);
+
+      ctx.strokeStyle = '#BAE6FD';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(CANVAS_SIZE / 2, 14);
+      ctx.lineTo(CANVAS_SIZE / 2, CANVAS_SIZE - 14);
+      ctx.moveTo(14, CANVAS_SIZE / 2);
+      ctx.lineTo(CANVAS_SIZE - 14, CANVAS_SIZE / 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#E0F2FE';
+      ctx.beginPath();
+      ctx.moveTo(14, 14);
+      ctx.lineTo(CANVAS_SIZE - 14, CANVAS_SIZE - 14);
+      ctx.moveTo(CANVAS_SIZE - 14, 14);
+      ctx.lineTo(14, CANVAS_SIZE - 14);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function applyVectorTransform() {
+      const margin = CANVAS_SIZE * 0.13;
+      const scale = (CANVAS_SIZE - margin * 2) / 1024;
+      ctx.translate(margin, margin + 900 * scale);
+      ctx.scale(scale, -scale);
+    }
+
+    function drawSmoothChevron(tipX, tipY, angleRad, size = 10) {
+      ctx.save();
+      ctx.translate(tipX, tipY);
+      ctx.rotate(angleRad);
+
+      ctx.beginPath();
+      ctx.moveTo(-size, -size * 0.65);
+      ctx.quadraticCurveTo(-size * 0.25, 0, 0, 0);
+      ctx.quadraticCurveTo(-size * 0.25, 0, -size, size * 0.65);
+
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.shadowColor = 'rgba(239, 68, 68, 0.35)';
+      ctx.shadowBlur = 6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSmoothNumberedArrowGuide(medianRaw, strokeNumber, progressLimit = 1) {
+      const smoothPts = smoothMedianPoints(medianRaw);
+      if (smoothPts.length < 2) return;
+
+      const maxIdx = Math.max(1, Math.floor((smoothPts.length - 1) * progressLimit));
+      const visiblePts = smoothPts.slice(0, maxIdx + 1);
+
+      // Dashed smooth path along stroke median
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(visiblePts[0].x, visiblePts[0].y);
+      for (let i = 1; i < visiblePts.length; i++) {
+        ctx.lineTo(visiblePts[i].x, visiblePts[i].y);
+      }
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.72)';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.setLineDash([5, 5]);
+      ctx.stroke();
+      ctx.restore();
+
+      // Mid-path smooth chevron
+      if (visiblePts.length >= 10) {
+        const midIdx = Math.floor(visiblePts.length * 0.55);
+        const pPrev = visiblePts[Math.max(0, midIdx - 2)];
+        const pMid = visiblePts[midIdx];
+        const midAngle = Math.atan2(pMid.y - pPrev.y, pMid.x - pPrev.x);
+        drawSmoothChevron(pMid.x, pMid.y, midAngle, 8);
+      }
+
+      // Tip smooth chevron
+      const endPt = visiblePts[visiblePts.length - 1];
+      const preEndPt = visiblePts[Math.max(0, visiblePts.length - 3)];
+      const endAngle = Math.atan2(endPt.y - preEndPt.y, endPt.x - preEndPt.x);
+      drawSmoothChevron(endPt.x, endPt.y, endAngle, 10.5);
+
+      // Smooth rounded pill badge with white bold stroke number at start point
+      const startPt = visiblePts[0];
+      const nextPt = visiblePts[Math.min(visiblePts.length - 1, 3)];
+      const startAngle = Math.atan2(nextPt.y - startPt.y, nextPt.x - startPt.x);
+
+      ctx.save();
+      ctx.translate(startPt.x, startPt.y);
+      ctx.shadowColor = 'rgba(239, 68, 68, 0.42)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetY = 2;
+
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.arc(0, 0, 12.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Directional pointer tip emerging from badge
+      ctx.save();
+      ctx.rotate(startAngle);
+      ctx.fillStyle = '#EF4444';
+      ctx.beginPath();
+      ctx.moveTo(16.5, 0);
+      ctx.lineTo(11.5, -4);
+      ctx.lineTo(11.5, 4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(strokeNumber), 0, 0.5);
+      ctx.restore();
+    }
+
+    function renderCanvas() {
+      drawTianzigeGrid();
+      if (!activeVectorData) return;
+
+      const showGhost = practiceMode === 'guided' || practiceMode === 'free' || temporaryHintVisible || isAnimatingOrder;
+      const highlightIdx = isAnimatingOrder ? animStrokeIdx : currentStrokeIdx;
+      const completedCount = isAnimatingOrder ? animStrokeIdx : currentStrokeIdx;
+      const pulseFactor = 0.5 + 0.5 * Math.sin(pulsePhase);
+
+      if (!activeVectorData.isFallback && activeVectorData.strokes.length > 0) {
+        // 1. Faint full-character silhouette
+        if (showGhost) {
+          ctx.save();
+          applyVectorTransform();
+          ctx.fillStyle = '#E2E8F0';
+          activeVectorData.strokes.forEach((svgPath) => {
+            ctx.fill(new Path2D(svgPath));
+          });
+          ctx.restore();
+        }
+
+        // 2. Completed strokes in dark calligraphy ink
+        if (practiceMode !== 'free') {
+          ctx.save();
+          applyVectorTransform();
+          ctx.fillStyle = '#1E293B';
+          for (let i = 0; i < Math.min(completedCount, activeVectorData.strokes.length); i++) {
+            ctx.fill(new Path2D(activeVectorData.strokes[i]));
+          }
+          ctx.restore();
+        }
+
+        // 3. Pulsing Yellow Guide (#F5B82E) + Smooth Numbered Direction Arrows (#EF4444)
+        const shouldShowActiveGuide =
+          (practiceMode === 'guided' || temporaryHintVisible || isAnimatingOrder) &&
+          highlightIdx < activeVectorData.strokes.length;
+
+        if (shouldShowActiveGuide) {
+          ctx.save();
+          applyVectorTransform();
+          const activeP2d = new Path2D(activeVectorData.strokes[highlightIdx]);
+          ctx.shadowColor = `rgba(245, 184, 46, ${(0.45 + 0.35 * pulseFactor).toFixed(2)})`;
+          ctx.shadowBlur = 12 + 8 * pulseFactor;
+          ctx.fillStyle = '#F5B82E';
+          ctx.fill(activeP2d);
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = `rgba(251, 191, 36, ${(0.82 + 0.16 * pulseFactor).toFixed(2)})`;
+          ctx.fill(activeP2d);
+          ctx.restore();
+
+          if (activeVectorData.medians[highlightIdx]) {
+            const prog = isAnimatingOrder ? animProgress : 1;
+            drawSmoothNumberedArrowGuide(activeVectorData.medians[highlightIdx], highlightIdx + 1, prog);
+          }
+        }
+      } else if (activeVectorData.isFallback) {
+        if (showGhost) {
+          ctx.save();
+          ctx.fillStyle = '#E2E8F0';
+          ctx.font = 'bold 230px "Noto Sans SC", "PingFang SC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(activeVectorData.fallbackChar, CANVAS_SIZE / 2, CANVAS_SIZE / 2 + 8);
+          ctx.restore();
+        }
+        if ((practiceMode === 'guided' || temporaryHintVisible) && highlightIdx < activeVectorData.medians.length) {
+          drawSmoothNumberedArrowGuide(activeVectorData.medians[highlightIdx], highlightIdx + 1, 1);
+        }
+      }
+
+      // 4. Freehand / active green ink trail
+      if (practiceMode === 'free' || activeVectorData.isFallback) {
+        userDrawnStrokes.forEach((strokePts) => drawGreenInkPolyline(strokePts));
+      }
+      if (currentUserStroke.length > 0) {
+        drawGreenInkPolyline(currentUserStroke);
+      }
+    }
+
+    function drawGreenInkPolyline(pts) {
+      if (!pts || pts.length === 0) return;
+      ctx.save();
+      ctx.strokeStyle = '#10B981';
+      ctx.fillStyle = '#10B981';
+      ctx.lineWidth = 14;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(pts[0].x, pts[0].y, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) {
+          ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function startYellowGuidePulseLoop() {
+      if (pulseRafId) cancelAnimationFrame(pulseRafId);
+      let lastT = performance.now();
+      function tick(now) {
+        const dt = (now - lastT) / 1000;
+        lastT = now;
+        pulsePhase += dt * 3.6;
+        if (!isPointerDown && !isAnimatingOrder) {
+          renderCanvas();
+        }
+        pulseRafId = requestAnimationFrame(tick);
+      }
+      pulseRafId = requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 9. STROKE VALIDATION & CHARACTER COMPLETION
+    // =========================================================================
+    function evaluateCompletedUserStroke(pts) {
+      userDrawnStrokes.push([...pts]);
+
+      if (practiceMode === 'free' || !activeVectorData) return;
+
+      const totalStrokes = activeVectorData.medians.length;
+      if (currentStrokeIdx >= totalStrokes) return;
+
+      const targetMedian = activeVectorData.medians[currentStrokeIdx].map(dataPointToCanvas);
+      const targetStart = targetMedian[0];
+      const targetEnd = targetMedian[targetMedian.length - 1];
+
+      const userStart = pts[0];
+      const userEnd = pts[pts.length - 1];
+
+      const distStart = Math.hypot(userStart.x - targetStart.x, userStart.y - targetStart.y);
+      const distEnd = Math.hypot(userEnd.x - targetEnd.x, userEnd.y - targetEnd.y);
+      const targetLength = Math.hypot(targetEnd.x - targetStart.x, targetEnd.y - targetStart.y);
+
+      const isShortDot = targetLength < 28;
+      const startOk = distStart <= (isShortDot ? 68 : 64);
+      const endOk = isShortDot ? distEnd <= 72 : distEnd <= 76;
+
+      let directionOk = true;
+      if (!isShortDot && pts.length >= 2) {
+        const vTarget = { x: targetEnd.x - targetStart.x, y: targetEnd.y - targetStart.y };
+        const vUser = { x: userEnd.x - userStart.x, y: userEnd.y - userStart.y };
+        directionOk = (vTarget.x * vUser.x + vTarget.y * vUser.y) > 0;
+      }
+
+      if (startOk && endOk && directionOk) {
+        currentStrokeIdx++;
+        temporaryHintVisible = false;
+        updateStrokePill();
+        if (currentStrokeIdx >= totalStrokes) {
+          setTimeout(() => completeCurrentCharacter(), 240);
+        }
+      } else {
+        charMistakes[currentCharIdx] = (charMistakes[currentCharIdx] || 0) + 1;
+        userDrawnStrokes.pop();
+        if (practiceMode === 'recall') {
+          temporaryHintVisible = true;
+        }
+        showToast(t().toastStrokeWrong);
+      }
+    }
+
+    function skipCurrentStroke() {
+      if (!activeVectorData || practiceMode === 'free') return;
+      const total = activeVectorData.medians.length;
+      if (currentStrokeIdx < total) {
+        charMistakes[currentCharIdx] = (charMistakes[currentCharIdx] || 0) + 1;
+        currentStrokeIdx++;
+        temporaryHintVisible = false;
+        updateStrokePill();
+        renderCanvas();
+        if (currentStrokeIdx >= total) {
+          setTimeout(() => completeCurrentCharacter(), 240);
+        }
+      }
+    }
+
+    function finishFreeModeCharacter() {
+      if (userDrawnStrokes.length === 0 && currentStrokeIdx === 0) {
+        showToast(t().toastWriteFirst);
+        return;
+      }
+      completeCurrentCharacter();
+    }
+
+    function captureUserHandwritingThumbnail() {
+      const thumbCanvas = document.createElement('canvas');
+      thumbCanvas.width = 140;
+      thumbCanvas.height = 140;
+      const tCtx = thumbCanvas.getContext('2d');
+
+      tCtx.fillStyle = '#FFFFFF';
+      tCtx.fillRect(0, 0, 140, 140);
+      tCtx.strokeStyle = '#E2E8F0';
+      tCtx.lineWidth = 1;
+      tCtx.setLineDash([3, 3]);
+      tCtx.beginPath();
+      tCtx.moveTo(70, 0); tCtx.lineTo(70, 140);
+      tCtx.moveTo(0, 70); tCtx.lineTo(140, 70);
+      tCtx.stroke();
+      tCtx.setLineDash([]);
+
+      const ratio = 140 / CANVAS_SIZE;
+      tCtx.strokeStyle = '#0F172A';
+      tCtx.fillStyle = '#0F172A';
+      tCtx.lineWidth = 6.5;
+      tCtx.lineCap = 'round';
+      tCtx.lineJoin = 'round';
+
+      if (userDrawnStrokes.length > 0) {
+        userDrawnStrokes.forEach((pts) => {
+          if (pts.length === 1) {
+            tCtx.beginPath();
+            tCtx.arc(pts[0].x * ratio, pts[0].y * ratio, 3.2, 0, Math.PI * 2);
+            tCtx.fill();
+          } else if (pts.length > 1) {
+            tCtx.beginPath();
+            tCtx.moveTo(pts[0].x * ratio, pts[0].y * ratio);
+            for (let i = 1; i < pts.length; i++) {
+              tCtx.lineTo(pts[i].x * ratio, pts[i].y * ratio);
+            }
+            tCtx.stroke();
+          }
+        });
+      } else if (activeVectorData && activeVectorData.strokes.length > 0) {
+        const margin = 140 * 0.13;
+        const scale = (140 - margin * 2) / 1024;
+        tCtx.translate(margin, margin + 900 * scale);
+        tCtx.scale(scale, -scale);
+        activeVectorData.strokes.forEach((svgP) => tCtx.fill(new Path2D(svgP)));
+      }
+
+      return thumbCanvas.toDataURL('image/png');
+    }
+
+    function completeCurrentCharacter() {
+      const word = HSK1_WORDS[currentWordIdx];
+      charThumbnails[currentCharIdx] = captureUserHandwritingThumbnail();
+      renderCharSwitcherPills();
+
+      if (currentCharIdx + 1 < word.chars.length) {
+        showToast(t().toastCharDone(word.chars[currentCharIdx]));
+        setTimeout(() => selectCharacterInWord(currentCharIdx + 1), 420);
+      } else {
+        openGradingModal();
+      }
+    }
+
+    // =========================================================================
+    // 10. STROKE ORDER ANIMATION
+    // =========================================================================
+    function playStrokeAnimation() {
+      if (!activeVectorData) return;
+      stopStrokeAnimation();
+
+      isAnimatingOrder = true;
+      animStrokeIdx = 0;
+      animProgress = 0;
+
+      const totalStrokes = activeVectorData.medians.length;
+      let lastTime = performance.now();
+
+      function step(now) {
+        if (!isAnimatingOrder) return;
+        const dt = (now - lastTime) / 1000;
+        lastTime = now;
+
+        animProgress += dt * 1.45;
+        if (animProgress >= 1) {
+          animStrokeIdx++;
+          animProgress = 0;
+          if (animStrokeIdx >= totalStrokes) {
+            stopStrokeAnimation();
+            renderCanvas();
+            return;
+          }
+        }
+        renderCanvas();
+        animFrameId = requestAnimationFrame(step);
+      }
+      animFrameId = requestAnimationFrame(step);
+    }
+
+    function stopStrokeAnimation() {
+      isAnimatingOrder = false;
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+    }
+
+    function triggerHint() {
+      temporaryHintVisible = true;
+      renderCanvas();
+      showToast(t().toastHintShown);
+    }
+
+    // =========================================================================
+    // 11. WORD & CHARACTER NAVIGATION
+    // =========================================================================
+    async function loadWord(idx) {
+      stopStrokeAnimation();
+      currentWordIdx = (idx + HSK1_WORDS.length) % HSK1_WORDS.length;
+      SafeStorage.set('hsk1_last_word_idx', currentWordIdx);
+
+      const word = HSK1_WORDS[currentWordIdx];
+      currentCharIdx = 0;
+      charMistakes = new Array(word.chars.length).fill(0);
+      charThumbnails = new Array(word.chars.length).fill('');
+
+      document.getElementById('quick-batch-select').value = String(Math.floor((word.id - 1) / 50) * 50);
+
+      updateActiveWordDisplay();
+      renderCharSwitcherPills();
+      await selectCharacterInWord(0);
+    }
+
+    function renderCharSwitcherPills() {
+      const word = HSK1_WORDS[currentWordIdx];
+      const box = document.getElementById('char-switcher-pills');
+      box.innerHTML = '';
+
+      word.chars.forEach((ch, i) => {
+        const isCurrent = i === currentCharIdx;
+        const isDone = Boolean(charThumbnails[i]);
+        const btn = document.createElement('button');
+        btn.onclick = () => selectCharacterInWord(i);
+        btn.className = `char-pill ${isCurrent ? 'active' : isDone ? 'done' : ''}`;
+        btn.innerHTML = `<span>${i + 1}:</span><span class="hanzi-font" style="font-size: 16px;">${ch}</span>${isDone ? '<span>✓</span>' : ''}`;
+        box.appendChild(btn);
+      });
+    }
+
+    async function selectCharacterInWord(charIdx) {
+      stopStrokeAnimation();
+      const word = HSK1_WORDS[currentWordIdx];
+      currentCharIdx = charIdx;
+      currentStrokeIdx = 0;
+      temporaryHintVisible = false;
+      userDrawnStrokes = [];
+      currentUserStroke = [];
+
+      renderCharSwitcherPills();
+
+      const targetChar = word.chars[charIdx];
+      activeVectorData = await loadCharacterVectorData(targetChar);
+
+      updateVectorPill();
+      updateStrokePill();
+      renderCanvas();
+    }
+
+    function updateStrokePill() {
+      const pill = document.getElementById('stroke-progress-pill');
+      if (!activeVectorData) return;
+      const total = activeVectorData.medians.length;
+      if (practiceMode === 'free') {
+        pill.textContent = t().freeModeCount(total);
+      } else {
+        pill.textContent = t().strokeCount(Math.min(currentStrokeIdx + 1, total), total);
+      }
+    }
+
+    function setPracticeMode(mode) {
+      practiceMode = mode;
+      ['guided', 'recall', 'free'].forEach((m) => {
+        document.getElementById(`mode-btn-${m}`).classList.toggle('active', m === mode);
+      });
+      document.getElementById('skip-stroke-btn').classList.toggle('hidden', mode === 'free');
+      resetCurrentCharacter();
+    }
+
+    function resetCurrentCharacter() {
+      stopStrokeAnimation();
+      currentStrokeIdx = 0;
+      charMistakes[currentCharIdx] = 0;
+      temporaryHintVisible = false;
+      userDrawnStrokes = [];
+      currentUserStroke = [];
+      updateStrokePill();
+      renderCanvas();
+    }
+
+    function prevWord() { loadWord(currentWordIdx - 1); }
+    function nextWord() { loadWord(currentWordIdx + 1); }
+    function jumpToBatch(startIdxStr) { loadWord(parseInt(startIdxStr, 10) || 0); }
+
+    function speakCurrentWord(rate = 1.0) {
+      const word = HSK1_WORDS[currentWordIdx];
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word.hanzi);
+      utter.lang = 'zh-CN';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    // =========================================================================
+    // 12. AUTO-GRADING MODAL & RECAP SHEET (.CSV)
+    // =========================================================================
+    async function buildCompositeWordThumbnail(thumbs) {
+      const valid = thumbs.filter(Boolean);
+      if (valid.length === 0) return '';
+      if (valid.length === 1) return valid[0];
+
+      return new Promise((resolve) => {
+        const size = 120;
+        const c = document.createElement('canvas');
+        c.width = size * valid.length;
+        c.height = size;
+        const cCtx = c.getContext('2d');
+        cCtx.fillStyle = '#FFFFFF';
+        cCtx.fillRect(0, 0, c.width, c.height);
+
+        let loaded = 0;
+        valid.forEach((src, idx) => {
+          const img = new Image();
+          img.onload = () => {
+            cCtx.drawImage(img, idx * size, 0, size, size);
+            loaded++;
+            if (loaded === valid.length) resolve(c.toDataURL('image/png'));
+          };
+          img.onerror = () => {
+            loaded++;
+            if (loaded === valid.length) resolve(c.toDataURL('image/png'));
+          };
+          img.src = src;
+        });
+      });
+    }
+
+    async function openGradingModal() {
+      const word = HSK1_WORDS[currentWordIdx];
+      const dict = t();
+      const totalMistakes = charMistakes.reduce((a, b) => a + b, 0);
+
+      let score = Math.max(60, 100 - totalMistakes * 7);
+      if (practiceMode === 'recall' && totalMistakes === 0) score = 100;
+
+      let grade = 'C';
+      let feedback = dict.feedbackC;
+      if (score >= 95) { grade = 'S'; feedback = dict.feedbackS; }
+      else if (score >= 85) { grade = 'A'; feedback = dict.feedbackA; }
+      else if (score >= 75) { grade = 'B'; feedback = dict.feedbackB; }
+
+      const compositeThumb = await buildCompositeWordThumbnail(charThumbnails);
+
+      pendingModalResult = {
+        timestamp: new Date().toLocaleString(currentLang === 'id' ? 'id-ID' : 'en-US', { dateStyle: 'short', timeStyle: 'short' }),
+        index: word.id,
+        hanzi: word.hanzi,
+        pinyin: word.pinyin,
+        meaningId: word.idText,
+        meaningEn: word.en,
+        modeKey: practiceMode,
+        score,
+        grade,
+        thumb: compositeThumb
+      };
+
+      document.getElementById('modal-word-title').textContent = `#${word.id} ${word.hanzi} (${word.pinyin})`;
+      document.getElementById('modal-standard-preview').textContent = word.hanzi;
+      document.getElementById('modal-user-preview').src = compositeThumb;
+      document.getElementById('modal-score-value').textContent = `${score} / 100`;
+      document.getElementById('modal-feedback-text').textContent = feedback;
+
+      const badgeEl = document.getElementById('modal-grade-badge');
+      badgeEl.textContent = grade;
+      badgeEl.className = `modal-rank-box grade-${grade}`;
+
+      document.getElementById('grading-modal').classList.remove('hidden');
+      speakCurrentWord(1.0);
+    }
+
+    function retryCurrentWordFromModal() {
+      document.getElementById('grading-modal').classList.add('hidden');
+      loadWord(currentWordIdx);
+    }
+
+    function saveAndNextWord() {
+      if (pendingModalResult) {
+        sheetRecords.unshift(pendingModalResult);
+        SafeStorage.set('hsk1_sheet_records', sheetRecords);
+
+        const prevBest = bestScores[pendingModalResult.hanzi];
+        if (!prevBest || pendingModalResult.score >= prevBest.score) {
+          bestScores[pendingModalResult.hanzi] = {
+            score: pendingModalResult.score,
+            grade: pendingModalResult.grade
+          };
+          SafeStorage.set('hsk1_best_scores', bestScores);
+        }
+
+        renderSheetTable();
+        renderVocabList();
+        showToast(t().toastSaved(pendingModalResult.hanzi, pendingModalResult.grade));
+        pendingModalResult = null;
+      }
+
+      document.getElementById('grading-modal').classList.add('hidden');
+      nextWord();
+    }
+
+    // =========================================================================
+    // 13. TABS, VOCABULARY SEARCH (ID + EN + PINYIN), & RECAP SHEET
+    // =========================================================================
+    function switchTab(tab) {
+      ['practice', 'vocab', 'sheet'].forEach((name) => {
+        document.getElementById(`view-${name}`).classList.toggle('hidden', name !== tab);
+        document.getElementById(`tab-btn-${name}`).classList.toggle('active', name === tab);
+      });
+      if (tab === 'vocab') renderVocabList();
+      if (tab === 'sheet') renderSheetTable();
+    }
+
+    function setBatchFilter(batch) {
+      vocabBatchFilter = batch;
+      document.querySelectorAll('.batch-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.batch === batch);
+      });
+      renderVocabList();
+    }
+
+    function stripToneMarks(str) {
+      return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function renderVocabList() {
+      const q = (document.getElementById('vocab-search-input').value || '').trim().toLowerCase();
+      const qNoTone = stripToneMarks(q);
+      const grid = document.getElementById('vocab-grid');
+      const dict = t();
+
+      const masteredCount = Object.keys(bestScores).length;
+      document.getElementById('vocab-mastery-summary').textContent = dict.vocabMastered(masteredCount);
+
+      const filtered = HSK1_WORDS.filter((w) => {
+        if (vocabBatchFilter !== 'ALL') {
+          const [min, max] = vocabBatchFilter.split('-').map(Number);
+          if (w.id < min || w.id > max) return false;
+        }
+        if (!q) return true;
+        return (
+          String(w.id).includes(q) ||
+          `#${w.id}`.includes(q) ||
+          w.hanzi.includes(q) ||
+          w.pinyin.toLowerCase().includes(q) ||
+          stripToneMarks(w.pinyin).includes(qNoTone) ||
+          w.idText.toLowerCase().includes(q) ||
+          w.en.toLowerCase().includes(q)
+        );
+      });
+
+      grid.innerHTML = filtered.map((w) => {
+        const best = bestScores[w.hanzi];
+        const primaryMeaning = currentLang === 'id' ? w.idText : w.en;
+        const badge = best
+          ? `<span class="badge-count">${best.grade} · ${best.score}</span>`
+          : `<span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">${dict.vocabUnrated}</span>`;
+
+        return `
+          <div class="vocab-item">
+            <div class="vocab-left">
+              <div class="vocab-hanzi-box hanzi-font">${w.hanzi}</div>
+              <div class="vocab-meta">
+                <div class="vocab-top-line">
+                  <span class="vocab-num">#${w.id}</span>
+                  <span class="vocab-pinyin">${w.pinyin}</span>
+                  ${badge}
+                </div>
+                <div class="vocab-meaning" title="${primaryMeaning}">${primaryMeaning}</div>
+              </div>
+            </div>
+            <button class="btn btn-soft-amber" style="padding: 8px 12px; min-height: 40px; font-size: 12px;" onclick="pickWordFromVocab(${w.id - 1})">
+              ✍️ ${dict.vocabPracticeBtn}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickWordFromVocab(idx) {
+      loadWord(idx);
+      switchTab('practice');
+    }
+
+    function renderSheetTable() {
+      const dict = t();
+      document.getElementById('sheet-count-badge').textContent = sheetRecords.length;
+      document.getElementById('stat-total-practiced').textContent = sheetRecords.length;
+
+      if (sheetRecords.length === 0) {
+        document.getElementById('stat-avg-score').textContent = '0';
+        document.getElementById('stat-top-grade').textContent = '-';
+        document.getElementById('sheet-table-body').innerHTML = `
+          <tr>
+            <td colspan="6" style="padding: 28px; text-align: center; color: var(--text-muted); font-weight: 600;">
+              ${dict.sheetEmpty}
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const avg = Math.round(sheetRecords.reduce((s, r) => s + r.score, 0) / sheetRecords.length);
+      const order = { S: 4, A: 3, B: 2, C: 1 };
+      const top = sheetRecords.reduce((best, r) => (order[r.grade] > order[best] ? r.grade : best), 'C');
+
+      document.getElementById('stat-avg-score').textContent = avg;
+      document.getElementById('stat-top-grade').textContent = top;
+
+      document.getElementById('sheet-table-body').innerHTML = sheetRecords.map((r) => {
+        const localizedMeaning = currentLang === 'id' ? (r.meaningId || r.meaning || '') : (r.meaningEn || r.meaning || '');
+        const localizedMode = dict.modeShort[r.modeKey] || r.mode || '-';
+        return `
+          <tr>
+            <td style="color: var(--text-muted); white-space: nowrap;">${r.timestamp}</td>
+            <td>
+              <div class="hanzi-font" style="font-weight: 800; font-size: 16px;">#${r.index} ${r.hanzi}</div>
+              <div style="font-size: 11px; color: var(--emerald); font-weight: 700;">${r.pinyin} · ${localizedMeaning}</div>
+            </td>
+            <td>
+              ${r.thumb ? `<img src="${r.thumb}" alt="${r.hanzi}" style="height: 44px; width: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff;" />` : '-'}
+            </td>
+            <td style="font-weight: 600; color: var(--text-muted);">${localizedMode}</td>
+            <td style="font-weight: 800;">${r.score}</td>
+            <td><span class="grade-pill grade-${r.grade}">${r.grade}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function downloadSheetCSV() {
+      const dict = t();
+      if (sheetRecords.length === 0) {
+        showToast(dict.toastSheetEmpty);
+        return;
+      }
+      const headers = ['No_HSK1', 'Timestamp', 'Hanzi', 'Pinyin', 'Meaning_ID', 'Meaning_EN', 'Mode', 'Score', 'Rank'];
+      const rows = sheetRecords.map((r) => [
+        r.index,
+        `"${r.timestamp}"`,
+        `"${r.hanzi}"`,
+        `"${r.pinyin}"`,
+        `"${(r.meaningId || '').replace(/"/g, '""')}"`,
+        `"${(r.meaningEn || '').replace(/"/g, '""')}"`,
+        `"${dict.modeShort[r.modeKey] || r.modeKey || ''}"`,
+        r.score,
+        r.grade
+      ]);
+      const csv = '\uFEFF' + [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Sheet_Menulis_HSK1_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(dict.toastCsvOk);
+    }
+
+    function copySheetReport() {
+      const dict = t();
+      if (sheetRecords.length === 0) {
+        showToast(dict.toastSheetEmpty);
+        return;
+      }
+      const title = currentLang === 'id' ? '📊 REKAP LATIHAN MENULIS HSK 1' : '📊 HSK 1 HANDWRITING PRACTICE RECAP';
+      const lines = [
+        title,
+        ...sheetRecords.map((r) => {
+          const m = currentLang === 'id' ? r.meaningId : r.meaningEn;
+          const modeLabel = dict.modeShort[r.modeKey] || r.modeKey;
+          return `#${r.index} ${r.hanzi} (${r.pinyin} — ${m}) | Score: ${r.score} [${r.grade}] (${modeLabel})`;
+        })
+      ];
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(dict.toastCopyOk);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function requestResetSheet() {
+      document.getElementById('confirm-reset-modal').classList.remove('hidden');
+    }
+    function closeConfirmReset() {
+      document.getElementById('confirm-reset-modal').classList.add('hidden');
+    }
+    function confirmClearSheet() {
+      sheetRecords = [];
+      bestScores = {};
+      SafeStorage.set('hsk1_sheet_records', []);
+      SafeStorage.set('hsk1_best_scores', {});
+      renderSheetTable();
+      renderVocabList();
+      closeConfirmReset();
+      showToast(t().toastResetOk);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      banner.textContent = msg;
+      banner.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove('show'), 2400);
+    }
+
+    // =========================================================================
+    // 14. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      setupHighDPICanvas();
+      document.getElementById('lang-btn-id').classList.toggle('active', currentLang === 'id');
+      document.getElementById('lang-btn-en').classList.toggle('active', currentLang === 'en');
+      applyLocalization();
+      loadWord(currentWordIdx);
+      startYellowGuidePulseLoop();
+    });
+  </script>
+</body>
+</html>
