@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Menulis HSK 1 — 300 Kosakata & 275 Kalimat</title>
   <!-- Google Fonts: Inter & Noto Serif SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,6 +145,12 @@
     @media (max-width: 639px) {
       .lvl-long { display: none; }
       #btnBackLevelsText { padding-left: .375rem; padding-right: .375rem; }
+    }
+
+    /* Zoom halaman diizinkan; cegah iOS memperbesar otomatis saat input disentuh */
+    button { touch-action: manipulation; }
+    @media (pointer: coarse) {
+      input, select, textarea { font-size: 16px !important; }
     }
   </style>
   <!-- Tailwind CSS (sudah dikompilasi, tanpa CDN). Buat ulang jika menambah class baru -->
@@ -546,43 +552,38 @@
   </div>
 
   <!-- ==================== MODAL PENILAIAN OTOMATIS (HASIL GORESAN MUNCUL DI AKHIR SAAT SAVE) ==================== -->
-  <div id="gradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-    <div class="theme-card w-full max-w-lg rounded-3xl p-5 sm:p-6 shadow-2xl text-center space-y-4 max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <span id="gradeModalTitle" class="text-sm sm:text-base font-extrabold">Hasil Penilaian Tulisan</span>
-        <span class="px-3 py-1 rounded-xl bg-emerald-600/15 text-emerald-600 text-sm font-black" id="gradeLetterBadge">Grade S · 96/100</span>
-      </div>
-
+  <div id="gradeModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="theme-card w-full max-w-md rounded-3xl p-6 shadow-2xl text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-600/15 text-emerald-600 text-3xl font-black" id="gradeLetterBadge" style="width:4rem;height:4rem;font-size:1.875rem;line-height:1">S</div>
       <div>
-        <p id="gradeTargetText" class="hanzi-font text-2xl sm:text-3xl font-bold text-emerald-600">爱 (ài)</p>
-        <p id="gradeSubInfoText" class="text-xs mt-0.5" style="color: var(--text-muted);">Perbandingan coretan kuas asli Anda dengan huruf standar</p>
+        <h3 id="gradeModalTitle" class="text-lg font-extrabold">Hasil Penilaian Tulisan</h3>
+        <p id="gradeTargetText" class="hanzi-font text-2xl font-bold text-emerald-600 mt-1">爱 (ài)</p>
       </div>
 
-      <!-- Perbandingan Berdampingan (Side-by-Side): Hasil Coretan Asli vs Huruf Standar -->
       <div class="p-3.5 rounded-2xl border theme-subtle space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div class="flex flex-col items-center">
-            <span id="lblUserStrokeCaption" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600 mb-1.5">Hasil Coretan Asli</span>
-            <div class="w-full max-w-[180px] aspect-square rounded-2xl border bg-white overflow-hidden flex items-center justify-center shadow-2xs" style="border-color: var(--border-color);">
-              <img id="gradeUserSnapshot" alt="Hasil Coretan Asli" class="w-full h-full object-contain" />
-            </div>
+        <div class="text-center">
+          <div id="lblScoreCaption" class="text-[11px] font-bold uppercase" style="color: var(--text-muted);">Skor Akurasi</div>
+          <div id="gradeScoreValue" class="text-2xl font-extrabold">96 / 100</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t" style="border-color: var(--border-color);">
+          <div class="text-center">
+            <div id="lblUserStrokeCaption" class="text-[10px] font-bold uppercase mb-1" style="color: var(--text-muted);">Hasil Coretan Asli</div>
+            <img id="gradeUserSnapshot" style="width:6rem;height:6rem;display:block;margin-left:auto;margin-right:auto" alt="Hasil Coretan Asli" class="w-24 h-24 mx-auto rounded-xl border bg-white object-contain" />
           </div>
-          <div class="flex flex-col items-center">
-            <span id="lblStandardCharCaption" class="text-[11px] font-extrabold uppercase tracking-wider mb-1.5" style="color: var(--text-muted);">Huruf Standar</span>
-            <div class="w-full max-w-[180px] aspect-square rounded-2xl border bg-white overflow-hidden flex items-center justify-center shadow-2xs" style="border-color: var(--border-color);">
-              <img id="gradeStandardSnapshot" alt="Huruf Standar" class="w-full h-full object-contain" />
-            </div>
+          <div class="text-center">
+            <div id="lblStandardCharCaption" class="text-[10px] font-bold uppercase mb-1" style="color: var(--text-muted);">Huruf Standar</div>
+            <img id="gradeStandardSnapshot" style="width:6rem;height:6rem;display:block;margin-left:auto;margin-right:auto" alt="Huruf Standar" class="w-24 h-24 mx-auto rounded-xl border bg-white object-contain" />
           </div>
         </div>
       </div>
 
-      <p id="gradeFeedbackText" class="text-xs sm:text-sm leading-relaxed font-medium" style="color: var(--text-muted);">Proporsi dan urutan tarikan sangat rapi!</p>
+      <p id="gradeFeedbackText" class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">Proporsi dan urutan tarikan sangat rapi!</p>
 
-      <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button onclick="closeGradeModal()" class="py-3 px-4 rounded-xl border theme-subtle text-xs sm:text-sm font-bold hover:opacity-85 transition">
+      <div class="grid grid-cols-2 gap-2.5 pt-2">
+        <button onclick="closeGradeModal()" class="py-3 px-4 rounded-xl border theme-subtle text-xs sm:text-sm font-bold hover:opacity-85">
           <span id="btnRetryModalText">Tutup / Ulangi</span>
         </button>
-        <button onclick="saveAndNextItem()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+        <button onclick="saveAndNextItem()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm">
           <span id="btnSaveNextText">💾 Simpan & Next →</span>
         </button>
       </div>
@@ -1553,7 +1554,8 @@
       selectedCategory: "all",
       recapRecords: JSON.parse(SafeStorage.get("hsk1_recap_v3", "[]")),
       bestScores: JSON.parse(SafeStorage.get("hsk1_best_scores", "{}")),
-      lastGradeResult: null
+      lastGradeResult: null,
+      rejectsByChar: {}
     };
 
     const I18N = {
@@ -1599,6 +1601,7 @@
         modalCatTitle: "Pilih Kategori Kalimat",
         modalCatSub: "Setiap kategori berisi 25 kalimat resmi berbasis kosakata HSK 1",
         gradeTitle: "Hasil Penilaian Tulisan",
+        scoreCaption: "Skor Akurasi",
         gradeSubInfo: "Perbandingan coretan kuas asli Anda dengan huruf standar",
         userStrokeCap: "Hasil Coretan Asli",
         stdCharCap: "Huruf Standar",
@@ -1613,7 +1616,8 @@
         feedbackS: "Luar biasa! Proporsi dan urutan goresan sangat presisi.",
         feedbackA: "Bagus sekali! Alur tarikan kuas sudah rapi dan seimbang.",
         feedbackB: "Cukup baik! Perhatikan panjang dan sudut setiap goresan.",
-        feedbackC: "Terus berlatih! Gunakan Lihat Urutan untuk memeriksa alur tarikan."
+        feedbackC: "Terus berlatih! Gunakan Lihat Urutan untuk memeriksa alur tarikan.",
+        feedbackD: "Belum sesuai. Ikuti posisi, arah, dan urutan tiap goresan pada panduan."
       },
       en: {
         backLevels: "← <span class=\"lvl-long\">All </span>Levels",
@@ -1657,6 +1661,7 @@
         modalCatTitle: "Select Sentence Category",
         modalCatSub: "Each category includes 25 HSK 1 vocabulary-based sentences",
         gradeTitle: "Handwriting Evaluation",
+        scoreCaption: "Accuracy Score",
         gradeSubInfo: "Side-by-side comparison of your original brush strokes & standard character",
         userStrokeCap: "Your Brush Strokes",
         stdCharCap: "Standard Character",
@@ -1671,7 +1676,8 @@
         feedbackS: "Outstanding! Stroke order and proportions are highly accurate.",
         feedbackA: "Great job! Your brush strokes look balanced and neat.",
         feedbackB: "Good effort! Pay closer attention to stroke angles and length.",
-        feedbackC: "Keep practicing! Tap Stroke Order to review the proper sequence."
+        feedbackC: "Keep practicing! Tap Stroke Order to review the proper sequence.",
+        feedbackD: "Not matching yet. Follow the position, direction and order of each stroke in the guide."
       }
     };
 
@@ -2321,6 +2327,7 @@
                 }, 400);
               }
             } else {
+              state.rejectsByChar[state.charIdx] = (state.rejectsByChar[state.charIdx] || 0) + 1;
               showToast(state.lang === "id" ? "Ikuti titik awal & arah panah merah" : "Follow the start dot & red arrow");
             }
           }
@@ -2410,6 +2417,7 @@
     }
 
     function clearCurrentChar() {
+      delete state.rejectsByChar[state.charIdx];
       state.completedByChar[state.charIdx] = [];
       state.userStrokesByChar[state.charIdx] = [];
       activeStrokePoints = [];
@@ -2499,36 +2507,119 @@
       };
     }
 
+    /* ===== PENILAIAN BENTUK GORESAN (dibandingkan dengan median huruf standar) ===== */
+    function resampleStroke(pts, n = 32) {
+      const cum = [0];
+      for (let i = 1; i < pts.length; i++) {
+        cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+      }
+      const total = cum[cum.length - 1];
+      const out = [];
+      let j = 1;
+      for (let k = 0; k < n; k++) {
+        const d = total * k / (n - 1);
+        while (j < pts.length - 1 && cum[j] < d) j++;
+        const a = pts[j - 1], b = pts[j] || a;
+        const seg = (cum[j] || 0) - cum[j - 1];
+        const r = seg > 0 ? Math.min(1, Math.max(0, (d - cum[j - 1]) / seg)) : 0;
+        out.push({ x: a.x + (b.x - a.x) * r, y: a.y + (b.y - a.y) * r });
+      }
+      return { pts: out, len: total };
+    }
+
+    // 1 bila kesalahan <= good, 0 bila >= bad
+    function errorToScore(err, good, bad) {
+      return Math.max(0, Math.min(1, (bad - err) / (bad - good)));
+    }
+
+    // user & ref: titik dalam satuan papan (0..1). Hasil 0..1
+    function scoreOneStroke(user, ref) {
+      const u = resampleStroke(user), r = resampleStroke(ref);
+      const n = u.pts.length;
+      const mean = list => ({
+        x: list.reduce((s, p) => s + p.x, 0) / list.length,
+        y: list.reduce((s, p) => s + p.y, 0) / list.length
+      });
+      const cu = mean(u.pts), cr = mean(r.pts);
+      let pos = 0, shape = 0, turn = 0;
+      for (let i = 0; i < n; i++) {
+        const a = u.pts[i], b = r.pts[i];
+        pos += Math.hypot(a.x - b.x, a.y - b.y);
+        shape += Math.hypot((a.x - cu.x) - (b.x - cr.x), (a.y - cu.y) - (b.y - cr.y));
+      }
+      for (let i = 0; i < n - 3; i++) {
+        const du = Math.atan2(u.pts[i + 3].y - u.pts[i].y, u.pts[i + 3].x - u.pts[i].x);
+        const dr = Math.atan2(r.pts[i + 3].y - r.pts[i].y, r.pts[i + 3].x - r.pts[i].x);
+        turn += Math.abs(Math.atan2(Math.sin(du - dr), Math.cos(du - dr)));
+      }
+      const parts = [
+        errorToScore(pos / n, 0.045, 0.17),
+        errorToScore(shape / n / Math.max(0.12, r.len), 0.08, 0.32),
+        errorToScore(Math.abs(Math.log(Math.max(0.01, u.len) / Math.max(0.01, r.len))), 0.22, 0.85),
+        errorToScore(turn / (n - 3), 0.3, 1.1)
+      ];
+      const avg = parts.reduce((s, v) => s + v, 0) / parts.length;
+      // Satu aspek yang sangat meleset ikut menjatuhkan nilai goresan
+      return 0.5 * avg + 0.5 * Math.min(...parts);
+    }
+
+    // Nilai satu karakter (0..100): goresan kurang/lebih dan urutan salah ikut mengurangi
+    function scoreCharacter(userStrokes, refStrokes, rejected = 0) {
+      if (!userStrokes.length) return 0;
+      const pairs = [];
+      userStrokes.forEach((u, i) => refStrokes.forEach((r, j) => {
+        const s = scoreOneStroke(u, r) * (i === j ? 1 : 0.6);
+        pairs.push({ i, j, s });
+      }));
+      pairs.sort((a, b) => b.s - a.s);
+      const usedUser = new Set(), usedRef = new Set();
+      let sum = 0;
+      pairs.forEach(p => {
+        if (usedUser.has(p.i) || usedRef.has(p.j)) return;
+        usedUser.add(p.i);
+        usedRef.add(p.j);
+        sum += p.s;
+      });
+      const raw = 100 * sum / Math.max(userStrokes.length, refStrokes.length);
+      return Math.max(0, raw - Math.min(20, rejected * 3));
+    }
+
     function finishAndGrade() {
       const t = I18N[state.lang];
-      // Hitung total goresan yang sudah direkam di seluruh karakter
-      let totalDrawnStrokes = 0;
-      for (let i = 0; i < state.charList.length; i++) {
-        totalDrawnStrokes += (state.userStrokesByChar[i] || []).length;
-      }
+      const chars = state.charList.map((ch, i) => ({
+        ch,
+        strokes: state.userStrokesByChar[i] || [],
+        rejected: state.rejectsByChar[i] || 0
+      }));
+      const boardSize = 340;
 
-      if (totalDrawnStrokes === 0) {
+      if (chars.every(c => c.strokes.length === 0)) {
         showToast(state.lang === "id" ? "Silakan tulis goresan di papan terlebih dahulu" : "Please write strokes on the board first");
         return;
       }
 
-      // Hitung total target goresan dari karakter-karakter yang ditulis
-      let totalTargetStrokes = 0;
-      for (let i = 0; i < state.charList.length; i++) {
-        const vec = VECTOR_CACHE[state.charList[i]];
-        totalTargetStrokes += vec ? vec.strokes.length : 4;
+      // Tanpa data goresan standar tulisan tidak bisa dinilai secara jujur
+      const noData = chars.some(c => c.strokes.length > 0 && (!VECTOR_CACHE[c.ch] || VECTOR_CACHE[c.ch].isFallback));
+      if (noData) {
+        showToast(state.lang === "id" ? "Data goresan belum termuat, nilai belum bisa dihitung. Cek koneksi." : "Stroke data not loaded, cannot grade yet. Check your connection.");
+        return;
       }
 
-      const ratio = Math.min(1, totalDrawnStrokes / Math.max(1, totalTargetStrokes));
-      const modeBonus = state.writingMode === "recall" ? 4 : 0;
-      const rawScore = Math.round(68 + ratio * 28 + modeBonus + (Math.random() * 3));
-      const score = Math.min(100, Math.max(65, rawScore));
+      // Karakter yang belum ditulis bernilai 0
+      const total = chars.reduce((sum, c) => {
+        if (c.strokes.length === 0) return sum;
+        const user = c.strokes.map(st => st.map(pt => ({ x: pt.x / boardSize, y: pt.y / boardSize })));
+        const ref = VECTOR_CACHE[c.ch].medians.map(m => m.map(pt => mapHanziPoint(pt, 1)));
+        return sum + scoreCharacter(user, ref, c.rejected);
+      }, 0);
+      const score = Math.round(total / chars.length);
 
-      let grade = "C";
-      let feedback = t.feedbackC;
-      if (score >= 93) { grade = "S"; feedback = t.feedbackS; }
-      else if (score >= 85) { grade = "A"; feedback = t.feedbackA; }
-      else if (score >= 76) { grade = "B"; feedback = t.feedbackB; }
+      let grade = "D";
+      let feedback = t.feedbackD;
+      if (score >= 90) { grade = "S"; feedback = t.feedbackS; }
+      else if (score >= 80) { grade = "A"; feedback = t.feedbackA; }
+      else if (score >= 65) { grade = "B"; feedback = t.feedbackB; }
+      else if (score >= 45) { grade = "C"; feedback = t.feedbackC; }
 
       // Render perbandingan berdampingan (Hasil Coretan Asli vs Huruf Standar) hanya di akhir saat mau save
       const { userSnapshotUrl, standardSnapshotUrl } = buildSideBySideComparisonSnapshots();
@@ -2567,7 +2658,8 @@
         timestamp: new Date().toLocaleString(state.lang === "id" ? "id-ID" : "en-US")
       };
 
-      document.getElementById("gradeLetterBadge").textContent = `Grade ${grade} · ${score}/100`;
+      document.getElementById("gradeLetterBadge").textContent = grade;
+      document.getElementById("gradeScoreValue").textContent = `${score} / 100`;
       document.getElementById("gradeTargetText").textContent = targetLabel;
       document.getElementById("gradeUserSnapshot").src = userSnapshotUrl;
       document.getElementById("gradeStandardSnapshot").src = standardSnapshotUrl;
@@ -2771,6 +2863,7 @@
       state.charIdx = 0;
       state.completedByChar = {};
       state.userStrokesByChar = {};
+      state.rejectsByChar = {};
       activeStrokePoints = [];
 
       document.getElementById("activeSentenceBanner").classList.add("hidden");
@@ -2801,6 +2894,7 @@
       state.charIdx = 0;
       state.completedByChar = {};
       state.userStrokesByChar = {};
+      state.rejectsByChar = {};
       activeStrokePoints = [];
 
       document.getElementById("wordNavigatorBar").classList.add("hidden");
@@ -2907,6 +3001,7 @@
       state.writingMode = mode;
       state.completedByChar = {};
       state.userStrokesByChar = {};
+      state.rejectsByChar = {};
       activeStrokePoints = [];
       ["guide", "recall", "free"].forEach(m => {
         const btn = document.getElementById(`modeBtn-${m}`);
@@ -3277,7 +3372,7 @@
       document.getElementById("modalCatTitle").textContent = t.modalCatTitle;
       document.getElementById("modalCatSub").textContent = t.modalCatSub;
       document.getElementById("gradeModalTitle").textContent = t.gradeTitle;
-      document.getElementById("gradeSubInfoText").textContent = t.gradeSubInfo;
+      document.getElementById("lblScoreCaption").textContent = t.scoreCaption;
       document.getElementById("lblUserStrokeCaption").textContent = t.userStrokeCap;
       document.getElementById("lblStandardCharCaption").textContent = t.stdCharCap;
       document.getElementById("btnRetryModalText").textContent = t.btnRetryModal;
