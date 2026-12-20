@@ -1427,8 +1427,8 @@
        4. STATE APLIKASI & LOKALISASI (ID / EN)
        ========================================================================= */
     const state = {
-      lang: SafeStorage.get("hsk1_lang", "id"),
-      theme: SafeStorage.get("hsk1_theme", "light"),
+      lang: /^en/i.test(String(SafeStorage.get("hsk1_lang", "id"))) ? "en" : "id",
+      theme: /^dark/i.test(String(SafeStorage.get("hsk1_theme", "light"))) ? "dark" : "light",
       activeTab: "home",
       writingMode: "guide", // 'guide' | 'recall' | 'free'
       practiceType: "word", // 'word' | 'sentence'
@@ -1440,8 +1440,8 @@
       completedByChar: {},     // { 0: [0,1,2], 1: [0,1] }
       userStrokesByChar: {},   // { 0: [ [ {x,y,p,t}, ... ], ... ], 1: [...] }
       selectedCategory: "all",
-      recapRecords: JSON.parse(SafeStorage.get("hsk1_recap_v3", "[]")),
-      bestScores: JSON.parse(SafeStorage.get("hsk1_best_scores", "{}")),
+      recapRecords: (() => { try { const v = JSON.parse(SafeStorage.get("hsk1_recap_v3", "[]")); return Array.isArray(v) ? v : []; } catch (e) { return []; } })(),
+      bestScores: (() => { try { const v = JSON.parse(SafeStorage.get("hsk1_best_scores", "{}")); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } })(),
       lastGradeResult: null,
       rejectsByChar: {}
     };
@@ -3188,6 +3188,7 @@
     }
 
     function setTheme(theme) {
+      theme = theme === "dark" ? "dark" : "light";
       state.theme = theme;
       SafeStorage.set("hsk1_theme", theme);
       const htmlEl = document.documentElement;
@@ -3211,6 +3212,7 @@
     }
 
     function setLang(lang) {
+      lang = lang === "en" ? "en" : "id";
       state.lang = lang;
       SafeStorage.set("hsk1_lang", lang);
       const btnID = document.getElementById("btnLangID");
