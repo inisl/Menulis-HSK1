@@ -1896,6 +1896,28 @@
       };
     }
 
+    /* Data goresan: pakai file lokal hanzi-data.json dulu (tanpa CDN), lalu jsdelivr, lalu fallback */
+    let LOCAL_HANZI_PROMISE = null;
+    function loadLocalHanziBundle() {
+      if (!LOCAL_HANZI_PROMISE) {
+        LOCAL_HANZI_PROMISE = fetch("hanzi-data.json")
+          .then(r => r.ok ? r.json() : {})
+          .catch(() => ({}));
+      }
+      return LOCAL_HANZI_PROMISE;
+    }
+    async function fetchHanziData(char) {
+      try {
+        const bundle = await loadLocalHanziBundle();
+        if (bundle && bundle[char] && Array.isArray(bundle[char].strokes)) return bundle[char];
+      } catch (e) {}
+      try {
+        const res = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(char)}.json`);
+        if (res.ok) return await res.json();
+      } catch (e) {}
+      return null;
+    }
+
     async function loadCharacterVector(char) {
       if (VECTOR_CACHE[char]) {
         currentVectorData = VECTOR_CACHE[char];
@@ -1905,9 +1927,7 @@
       }
 
       try {
-        const res = await fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(char)}.json`);
-        if (!res.ok) throw new Error("Not found");
-        const data = await res.json();
+        const data = await fetchHanziData(char);
         if (data && Array.isArray(data.strokes) && Array.isArray(data.medians)) {
           VECTOR_CACHE[char] = {
             isFallback: false,
@@ -2729,8 +2749,7 @@
         if (idx === 0) {
           loadCharacterVector(ch);
         } else if (!VECTOR_CACHE[ch]) {
-          fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(ch)}.json`)
-            .then(r => r.ok ? r.json() : null)
+          fetchHanziData(ch)
             .then(d => {
               if (d && Array.isArray(d.strokes)) {
                 VECTOR_CACHE[ch] = { isFallback: false, char: ch, strokes: d.strokes, medians: d.medians };
