@@ -1,37 +1,20 @@
-# 汉 Menulis HSK 1 — Aplikasi Latihan Menulis Hanzi & Kalimat Mandarin
+汉 Menulis HSK 1 — 300 Kosakata & 275 Kalimat
 
-Aplikasi web interaktif untuk berlatih menulis karakter Mandarin (**Hanzi**), mempelajari urutan goresan (*stroke order*), serta berlatih menyusun dan menulis kalimat dasar tingkat **HSK 1** [0.1.2].
+Aplikasi web interaktif untuk berlatih menulis karakter Mandarin (Hanzi) level HSK 1 secara bertahap. Dilengkapi papan kotak Tianzige, panduan urutan goresan (stroke order), pelafalan audio, serta latihan menulis dalam konteks kalimat sehari-hari.
+🌐 Demo Langsung: github.io
 
-🌐 **Live Demo:** [https://inisl.github.io/Menulis-HSK1/](https://inisl.github.io/Menulis-HSK1/) [0.1.2]
+✨ Fitur Utama
 
----
+• 300 Kosakata Resmi HSK 1 (#1 爱 – #300 做饭): Lengkap dengan Pinyin, kelas kata, serta terjemahan Bahasa Indonesia dan Bahasa Inggris.
+• 275 Latihan Kalimat (11 Kategori): Berlatih menulis karakter dalam kalimat utuh lengkap dengan rincian kosakata penyusunnya serta fitur Susun Kalimat Sendiri (maksimal 15 Hanzi).
+• Papan Tulis Tianzige Interaktif: Mendukung tiga mode latihan (Guide, Memory, dan Freehand), animasi urutan goresan, serta tampilan kaligrafi vektor.
+• Audio Pelafalan: Dilengkapi pemutar suara kecepatan normal (1.0x) dan mode lambat (0.65x) untuk membantu menyimak nada.
+• Sheet Rekap & Ekspor CSV: Menyimpan perbandingan coretan asli dengan huruf standar serta skor akurasi secara lokal di perangkat pengguna, lengkap dengan fitur unduh laporan .CSV.
+• Bilingual & Tema Adaptif: Mendukung antarmuka Bahasa Indonesia (ID) / Inggris (EN) serta mode tampilan Light dan Dark.
 
-## ✨ Fitur Utama (Key Features)
+📚 Sumber Data & Lisensi (Credits & Licenses)
 
-* **Perpustakaan 300 Kosakata HSK 1:** Lengkap dengan karakter Hanzi, Pinyin, jenis kata, arti dalam Bahasa Indonesia & Inggris, serta filter per 50 kata [0.1.2].
-* **275 Kalimat Latihan (11 Kategori):** Dilengkapi rincian kosakata per kalimat serta fitur **Susun Kalimat Sendiri** (hingga maksimal 15 Hanzi) [0.1.2].
-* **Papan Tulis Tianzige & Kaligrafi Vektor:** Mendukung pratinjau urutan goresan (*stroke order*) dan pelacakan koordinat goresan secara *real-time* [0.1.2].
-* **3 Mode Latihan Menulis:** 
-  * 🎯 **Guide:** Menulis dengan panduan garis goresan [0.1.2].
-  * 🧠 **Memory:** Menguji ingatan urutan goresan tanpa panduan langsung [0.1.2].
-  * ✍ **Freehand:** Menulis bebas di atas kotak Tianzige [0.1.2].
-* **Penilaian Tulisan & Sheet Rekap:** Evaluasi otomatis (skor & *grade*), perbandingan visual antara hasil coretan asli dengan huruf standar, serta ekspor riwayat latihan ke format **.CSV** [0.1.2].
-* **Pelafalan Audio (Text-to-Speech):** Mendukung pemutaran suara pelafalan dalam kecepatan normal (`1.0x`) dan lambat (`0.65x`) [0.1.2].
-* **Antarmuka Fleksibel:** Mendukung dwibahasa (**Indonesia / Inggris**) serta mode tampilan **Light** dan **Dark** [0.1.2].
-
----
-
-## 📚 Sumber & Referensi Materi (Credits & References)
-
-* **Daftar Kosakata & Kurikulum HSK 1:** Direferensikan dari [HSK1.org](https://hsk1.org) sebagai acuan 300 kosakata dasar Mandarin tingkat pemula.
-* **Data Goresan Karakter (Hanzi Stroke Order):** Menggunakan data urutan goresan standar untuk panduan kaligrafi vektor dan animasi tarikan kuas.
-* **Audio Pelafalan:** Menggunakan *Web Speech API* (Text-to-Speech) bawaan peramban (*browser*).
-
----
-
-## 🚀 Cara Penggunaan (How to Use)
-
-1. Buka aplikasi melalui tautan [Menulis HSK 1](https://inisl.github.io/Menulis-HSK1/) [0.1.2].
-2. Pilih menu **Menulis** untuk berlatih 300 kosakata HSK 1, atau menu **Kalimat** untuk berlatih 275 kalimat berdasarkan kategori [0.1.2].
-3. Pilih mode latihan (**Guide**, **Memory**, atau **Freehand**), lalu tulis karakter di papan Tianzige sesuai urutan goresan [0.1.2].
-4. Tekan **Selesai & Nilai Karakter Ini** untuk melihat skor penilaian dan menyimpan progres ke **Sheet Rekap** [0.1.2].
+Proyek ini menggunakan basis data terbuka (open-source) sesuai ketentuan lisensi masing-masing:
+• Daftar Kosakata HSK 1: Mengacu pada standar silabus HSK 3.0 melalui dataset terbuka Complete HSK Vocabulary (Lisensi MIT).
+• Kamus, Pinyin & Terjemahan: Menggunakan basis data kamus terbuka CC-CEDICT (Lisensi CC BY-SA 4.0).
+• Data Urutan Goresan (Stroke Order): Menggunakan dataset karakter dan vektor goresan dari Make Me a Hanzi (Lisensi Arphic Public License / LGPL-3.0).
